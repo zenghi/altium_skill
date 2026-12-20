@@ -1,0 +1,2 @@
+Footprint,LibraryRev,MPN,Family,Selection,ModelID,ModelRev,ModelRef,SizeSource,SizeX_mm,SizeY_mm,MinZ_mm,MaxZ_mm,ExceptionEvidence
+DEMO_0603,A,DEMO-R,R,USER_PCBLIB,Demo drawing,A,R_body,Mock package drawing A p2,1.65,0.85,0,0.55,

@@ -32,6 +32,8 @@
 - 接口针表与保护拓扑，详见 `Review/interfaces.csv`
 - 器件候选及封装状态，详见 `Review/parts.csv` 与 `Review/pins/`
 - 外形、缺口、贯穿挖孔和钻孔逐项填 `Review/outline.csv`。核对真实板形、3D、CAM 与 InteractiveHtmlBomForAD 的 Mechanical 1 输出
+- 按 `Review/layer-plan.csv` 建立机械层。M2 板尺寸，M9/10 外框，M11/12 装配，M13/14 实体，M15/16 庭院，M17/18 位号，M21/22 封装尺寸。按实际配置独立填 `Review/layers.csv` 和 `Review/library-layers.csv` 并留翻面证据
+- 阻容感先查 PCB_PassiveRes、PCB_PassiveCap、PCB_PassiveInd 三个标准库。原资料放 `Library/Models/RLC/`，模型和例外登记在 `Review/rlc.csv`，用 `--rlc` 和 `--standard` 核对
 - 每种封装、库修订和料号在 `Review/models.csv` 登记 STEP 或简化 3D Body。模型文件放 `Library/Models/`。逐项核对原点、高度、正反面和干涉
 - 关键连接，详见 `Review/connections.csv`
 - 驱动权、启动与掉电状态，详见 `Review/states.csv`。最坏边界与裕量入 `Review/budget.csv`

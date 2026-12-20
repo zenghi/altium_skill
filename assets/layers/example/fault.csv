@@ -1,0 +1,9 @@
+Role,Scope,LayerType,TopOrSingle,Bottom,Evidence
+profile,Single,Board Shape,1,,示例板 C 外形
+body_outline,Pair,Assembly,9,10,示例板 C 本体
+assembly,Pair,Assembly,12,11,示例板 C 装配
+body_3d,Pair,3D Body,1,14,示例板 C 合装
+courtyard,Pair,Courtyard,15,,示例板 C 庭院
+designator,Pair,Designator,17,18,?
+part_dims,Pair,Dimensions,21,22,示例板 C 尺寸
+extra,Single,N/A,37,,示例板 C 自定义层

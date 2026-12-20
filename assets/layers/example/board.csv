@@ -1,0 +1,10 @@
+Role,Scope,LayerType,TopOrSingle,Bottom,Evidence
+profile,Single,Board Shape,1,,示例板 A 外形核对图
+board_dims,Single,Dimensions,2,,示例板 A 尺寸图
+fab_notes,Single,Fab Notes,3,,示例板 A 制板说明
+body_outline,Pair,Component Outline,9,10,示例板 A 本体投影
+assembly,Pair,Assembly,11,12,示例板 A 装配图
+body_3d,Pair,3D Body,13,14,示例板 A 合装记录
+courtyard,Pair,Courtyard,15,16,示例板 A 庭院图
+designator,Pair,Designator,17,18,示例板 A 位号图
+part_dims,Pair,Dimensions,21,22,示例板 A 封装尺寸

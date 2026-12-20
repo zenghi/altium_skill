@@ -1,4 +1,4 @@
-# 2.3 版整合说明
+# 2.4 版整合说明
 
 这套工作流为 Altium Designer 与 InteractiveHtmlBomForAD 编写。参考下列公开项目的工程方法，检查脚本、表格和示例单独实现。没有安装、执行或打包这些第三方 Skill、EDA 插件、Gerber 和仿真环境。资料核对日期为 2026-12-20。
 
@@ -28,6 +28,10 @@
 ## 2.3 的机械层与三维模型
 
 [Mechanical 1 用途](mechanical.md) 和[实体封装 3D 覆盖要求](models.md) 是本 Skill 的新板约定。旧板核对实际层映射。插件界面及默认行为按 [InteractiveHtmlBomForAD 源码](ibom.md) 区分。简化模型按真实料号的机械图或受控尺寸生成，另在 AD 内进行整板装配验证。
+
+## 2.4 的机械层配对与标准阻容感
+
+[层号表](layers.md)为本 Skill 自定规范，名称、翻面和结构导入导出依据 Altium [Working with Mechanical Layers](https://www.altium.com/documentation/altium-designer/pcb/mechanical-layers)。[标准模型索引](rlc.md)基于用户指定的 [zenghi/AltiumDesigner_PcbLibrary 固定版本](https://github.com/zenghi/AltiumDesigner_PcbLibrary/tree/d72edba9eb7e9f5e5062e6f080d5ae86d5c54483)，记录三库中的来源标识、几何测量与疑点。原始 PcbLib、STEP 与提取环境不在发布包中。表内数据用于匹配和预审，元件装板适用性仍须实查。
 
 ## 资料优先级
 

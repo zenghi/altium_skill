@@ -25,13 +25,15 @@ def create(root, rev, variant, chosen):
     release = review / rev / variant
     outputs = root / "Outputs" / rev / variant
     pin_template = review / "pins" / "_template"
-    for directory in (root / "AD", root / "Library/Documents", root / "Library/Models",
+    for directory in (root / "AD", root / "Library/Documents", root / "Library/Models/RLC",
                       release, pin_template, *(outputs / name for name in
                       ("Fab", "Assembly", "IBOM", "Evidence"))):
         directory.mkdir(parents=True, exist_ok=True)
     for src in (ASSETS / "project").glob("*.csv"):
         dest = release if src.name == "assembly.csv" else review
         shutil.copyfile(src, dest / src.name)
+    shutil.copyfile(ASSETS / "knowledge/mechanical_layers.csv", review / "layer-plan.csv")
+    shutil.copyfile(ASSETS / "project/layers.csv", review / "library-layers.csv")
     for src in (ASSETS / "pins").glob("*.csv"):
         shutil.copyfile(src, pin_template / src.name)
     save(rows, release / "checks.csv")

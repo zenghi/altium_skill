@@ -1,0 +1,7 @@
+Role,Scope,LayerType,TopOrSingle,Bottom,Evidence
+body_outline,Pair,Component Outline,9,10,示例库 B 本体图
+assembly,Pair,Assembly,11,12,示例库 B 装配方向
+body_3d,Pair,3D Body,13,14,示例库 B 模型检查
+courtyard,Pair,Courtyard,15,16,示例库 B 庭院图
+designator,Pair,Designator,17,18,示例库 B 位号
+part_dims,Pair,Dimensions,21,22,示例库 B 尺寸图

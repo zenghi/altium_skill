@@ -1,0 +1,22 @@
+Role,Scope,LayerType,TopOrSingle,Bottom,Default,Use,Output
+profile,Single,Board Shape,1,,Required,板框与贯穿铣空的独立闭环,IBOM 板框与外形核对
+board_dims,Single,Dimensions,2,,Required,整板尺寸与孔槽定位,制板尺寸图
+fab_notes,Single,Fab Notes,3,,Optional,叠层和板厂工艺说明,制板图
+assembly_notes,Single,Assembly Notes,4,,Optional,板级装配顺序与注意事项,装配图
+v_cut,Single,V Cut,5,,Optional,经确认的拼板 V 槽,分板图
+route_path,Single,Route Tool Path,6,,Optional,板厂单独要求的铣刀路径,专项铣削资料
+board_ref,Single,Board,7,,Optional,结构基准和参考投影,结构评审
+sheet,Single,Sheet,8,,Optional,图框与标题栏,文档
+body_outline,Pair,Component Outline,9,10,Required,元件本体真实俯视外框,封装检查
+assembly,Pair,Assembly,11,12,Required,装配轮廓及极性和一脚方向,装配图
+body_3d,Pair,3D Body,13,14,Required,实体模型或简化包络,3D 与 STEP
+courtyard,Pair,Courtyard,15,16,Required,覆盖焊盘与本体并计入装配余量的庭院,布局检查
+designator,Pair,Designator,17,18,Required,装配位号 .Designator,装配图
+value,Pair,Value,19,20,Optional,装配参数 .Comment,选用装配图
+part_dims,Pair,Dimensions,21,22,Required,封装本体及焊盘尺寸与间距,封装尺寸图
+center,Pair,Component Center,23,24,Optional,贴装中心参考标志,装配检查
+glue,Pair,Glue Points,25,26,Optional,点胶位置,点胶资料
+coating,Pair,Coating,27,28,Optional,三防涂覆要求,涂覆图
+gold,Pair,Gold Plating,29,30,Optional,选择性镀金要求,表面处理图
+die,Pair,Die,31,32,Optional,裸片焊盘与实体,裸片装配
+bond,Pair,Wire Bonding,33,34,Optional,键合线,键合图

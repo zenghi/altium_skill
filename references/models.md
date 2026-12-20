@@ -22,6 +22,10 @@ python scripts/test_models.py
 
 退出码 0 表示登记覆盖且字段检查通过，1 表示差异或未验证，2 表示输入、表头或独立清单错误。修正库或装配版本后重新导出清单并复查。
 
+## 阻容感优先取用标准模型
+
+按[指定三库和异常条目](rlc.md)查询。将来源单独登记在 `rlc.csv`，执行 `check_models.py parts.csv models.csv --rlc rlc.csv --standard`。在实际 PcbLib 和测试板上按[机械层表](layers.md)核实 M13/M14 层对与模型翻面。标准模型不能覆盖最大包络时记录偏差并补建。
+
 ## 手册有尺寸但没有 STEP 时
 
 外形能用长方体合理表达的器件，可以在 AD 内建立拉伸体，或运行随附的 [STEP 简模生成器](../scripts/make_body_step.py)。以下参数仅用于复现虚构的 [DEMO_R 示例](../assets/models/example/DEMO_R.step)。在项目中把输出换成 `Library/Models/` 下的全新文件，脚本拒绝覆盖。不能把示例尺寸当成某种封装的通用值。

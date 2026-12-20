@@ -1,8 +1,8 @@
 # Altium PCB 中文 Skill
 
-**v2.3**　用于 Codex 和 Altium Designer。输入板卡需求、器件手册或已有工程，从原理图和封装开始，检查布局、供电、射频与装配数据。贴片图沿用 [InteractiveHtmlBomForAD](https://github.com/lianlian33/InteractiveHtmlBomForAD)。
+**v2.4**　用于 Codex 和 Altium Designer。输入板卡需求、器件手册或已有工程，从原理图和封装开始，检查布局、供电、射频与装配数据。贴片图沿用 [InteractiveHtmlBomForAD](https://github.com/lianlian33/InteractiveHtmlBomForAD)。
 
-[安装与提示词](QUICKSTART.md) · [Skill 入口](SKILL.md) · [75 项检查清单](assets/knowledge/checks.csv) · [参考资料与适用范围](references/sources.md)
+[安装与提示词](QUICKSTART.md) · [Skill 入口](SKILL.md) · [80 项检查清单](assets/knowledge/checks.csv) · [参考资料与适用范围](references/sources.md)
 
 ## 开工
 
@@ -12,10 +12,24 @@
 
 第一轮会生成设计依据、计算和摆放方案。接入 Windows 上的 AD 且具备相应操作能力时可继续原生编辑和导出。只有离线资料时，可核对导出物、计算与设计记录，AD 操作单独标记待验证。
 
-## v2.3 的机械层和 3D 封装
+## v2.4 · 统一机械层和阻容感标准模型
+
+| 板级单层或顶 / 底层对 | 用途 |
+|---|---|
+| M1、M2 | 板框与贯穿挖孔、板级尺寸 |
+| M9 / M10 | 封装本体外框 |
+| M11 / M12 | 装配轮廓、1 脚与极性 |
+| M13 / M14 | STEP 或简化 3D Body |
+| M15 / M16 | 装配庭院 |
+| M17 / M18、M19 / M20 | 装配位号、可选参数 |
+| M21 / M22 | 封装尺寸标注 |
+
+[完整层表与旧库迁移](references/layers.md) · [层表 CSV](assets/knowledge/mechanical_layers.csv) · [阻容感模型核对](references/rlc.md) · [逐条模型索引](assets/knowledge/rlc_catalog.csv)
+
+- **阻容感先查指定三库**。已核对 PCB_PassiveRes、PCB_PassiveCap 和 PCB_PassiveInd 的 23 个条目、21 个内嵌 STEP。IND_1008 与 IND_0805 共用模型，IND_1206 和 IND_1210 仅见模型，单列复核。旧 M14/M15 不直接套用新层号。
 
 - **Mechanical 1 默认专放板框和贯穿挖孔轮廓**。板边缺口并入外环，内部开窗逐孔闭合。核对 AD 真实板形、贴片图选层与加工数据，详见[板框与挖孔](references/mechanical.md)。
-- **每个实体封装至少有一个 3D 模型**。优先使用与料号匹配的 STEP，也可按手册建立简化 3D Body。小阻容、排针和其他手焊件均需覆盖。详见[建模与复核](references/library.md)。
+- **每个实体封装至少有一个 3D 模型**。优先使用匹配的标准模型或料号 STEP，缺失时按手册建立简化 3D Body。小阻容、排针和其他手焊件均需覆盖。详见[建模与复核](references/library.md)。
 - [3D 登记检查与 STEP 生成](references/models.md) 可检查清单缺项，并按尺寸输出简单的矩形包络。复杂结构仍需按实际图纸核对。[查看合成 STEP 示例](assets/models/example/DEMO_R.step)。
 
 ## 布线和功能丝印
@@ -49,11 +63,14 @@
 
 ```sh
 python -B scripts/selftest.py
-python -B scripts/check_models.py assets/models/example/parts.csv assets/models/example/models.csv
+python -B scripts/check_layers.py assets/layers/example/board.csv
+python -B scripts/check_layers.py assets/layers/example/library.csv --library
+python -B scripts/find_rlc.py RES_0603
+python -B scripts/check_models.py assets/models/example/parts.csv assets/models/example/models.csv --rlc assets/models/example/rlc.csv
 python -B scripts/check_routing.py assets/routing/example/pads.csv assets/routing/example/tracks.csv
 python -B scripts/check_silkscreen.py assets/silkscreen/example/expected.csv assets/silkscreen/example/actual.csv
 python -B scripts/plan_review.py --topics power,mcu,usb,analog,rf
 python -B scripts/check_placement.py assets/placement/example/constraints.csv assets/placement/example/actual.csv
 ```
 
-[开工指南](QUICKSTART.md) 提供生成新项目目录、比对网表和计算压降的命令。模板及测试使用合成数据，不含客户项目、Altium 软件或第三方插件。工具根据所给数据做局部检查。量产前仍需用具体料号手册、板厂叠层与工艺、AD 工程、实际装配文件和实测结果确认。
+[开工指南](QUICKSTART.md) 提供生成新项目目录、比对网表和计算压降的命令。随附公开标准库的核对索引与合成测试样本，不含客户项目、Altium 软件或第三方插件。工具根据所给数据做局部检查。量产前仍需用具体料号手册、板厂叠层与工艺、AD 工程、实际装配文件和实测结果确认。

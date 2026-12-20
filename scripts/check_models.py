@@ -2,11 +2,18 @@
 import argparse
 import csv
 import math
+import re
 from pathlib import Path
+
+if __package__:
+    from .find_rlc import catalog, check_selection
+else:
+    from find_rlc import catalog, check_selection
 
 KEY = ("Footprint", "LibraryRev", "MPN")
 SIZE = ("SizeX_mm", "SizeY_mm", "MinZ_mm", "MaxZ_mm")
 FIELDS = KEY + ("BodyKind", "ModelRef", "Source") + SIZE + ("OrientationDatum", "ADCheck", "Evidence")
+RLC_FIELDS = KEY + ("Family", "Selection", "ModelID", "ModelRev", "ModelRef", "SizeSource") + SIZE + ("ExceptionEvidence",)
 UNKNOWN = {"", "-", "?", "TBD", "TBC", "N/A", "NA", "NONE", "UNKNOWN", "待定", "待核", "待验证"}
 
 
@@ -22,10 +29,76 @@ def rows(path, fields):
             yield reader.line_num, {k: v.strip() for k, v in row.items()}
 
 
-def check(parts, models):
+def check_rlc(rlc, expected, registered, errors, standard=False):
+    snapshot = catalog() if standard else None
+    required, seen, standards = {}, set(), {}
+    for key, items in expected.items():
+        for item in items:
+            refs = item["Designators"].upper()
+            if refs in UNKNOWN:
+                errors.append(f"{' / '.join(key)} 缺 Designators，无法确认 RLC 范围")
+            for ref in re.split(r"[,;，；\s]+", refs):
+                if re.match(r"^[RLC](?:[0-9?]|$)", ref):
+                    required.setdefault(key, set()).add(ref[0])
+    for line, row in rows(rlc, RLC_FIELDS):
+        key = tuple(row[k] for k in KEY)
+        label = f"{rlc.name} 第 {line} 行 {' / '.join(key)}"
+        model = registered.get(key)
+
+        def issue(message):
+            errors.append(f"{label}  {message}")
+
+        if key in seen:
+            issue("RLC 重复登记")
+        seen.add(key)
+        if key not in expected or not model:
+            issue("RLC 与清单或模型的封装、版本、料号不符")
+            continue
+        if row["Family"] not in {"R", "L", "C"} or required.get(key, {row["Family"]}) != {row["Family"]}:
+            issue("Family 须为 R、L 或 C，且与常规位号一致")
+        selection = row["Selection"]
+        if selection == "EXCEPTION":
+            if row["ExceptionEvidence"].upper() in UNKNOWN:
+                issue("例外须记录偏离原因及替代依据")
+            else:
+                print(f"[RLC 例外] {label}  {row['ExceptionEvidence']}")
+        elif selection not in {"USER_STEP", "USER_PCBLIB"} or row["ExceptionEvidence"]:
+            issue("需指定用户标准来源，或明确登记例外")
+        if model["BodyKind"] == "BARE" or (selection == "USER_STEP" and model["BodyKind"] != "STEP"):
+            issue("模型类型与 RLC 来源不符")
+        for field in ("ModelID", "ModelRev", "ModelRef", "SizeSource"):
+            if row[field].upper() in UNKNOWN:
+                issue(f"缺少 {field}")
+        identity = row["ModelID"], row["ModelRev"]
+        if "ModelID" in model or "ModelRev" in model:
+            match = identity == (model.get("ModelID"), model.get("ModelRev"))
+        else:
+            match = model["Source"] == " ".join(identity)
+        if not match or row["ModelRef"] != model["ModelRef"]:
+            issue("ModelID、ModelRev 或 ModelRef 与模型登记不符")
+        try:
+            dims = tuple(float(row[k]) for k in SIZE)
+            if not all(map(math.isfinite, dims)) or dims != tuple(float(model[k]) for k in SIZE):
+                raise ValueError
+        except ValueError:
+            issue("标准包络尺寸缺失或与模型登记不符")
+            continue
+        if snapshot and selection != "EXCEPTION":
+            check_selection(snapshot, row, model, dims, issue)
+        signature = row["ModelRef"], dims
+        if standards.setdefault(identity, signature) != signature:
+            issue("同一模型 ID 和版本指向不同模型或尺寸")
+    for key in sorted(required.keys() - seen):
+        errors.append(f"缺少 RLC 标准登记 {' / '.join(key)}")
+    print(f"RLC 常规位号涉及 {len(required)} 种，含显式登记共 {len(seen)} 种")
+
+
+def check(parts, models, rlc=None, standard=False):
+    if standard and not rlc:
+        raise ValueError("--standard 需要指定 --rlc 登记表")
     errors = []
-    expected, seen = {}, set()
-    for line, row in rows(parts, KEY):
+    expected, seen = {}, {}
+    for line, row in rows(parts, KEY + ("Designators",) if rlc else KEY):
         key = tuple(row[k] for k in KEY)
         if any(v.upper() in UNKNOWN for v in key):
             errors.append(f"{parts.name} 第 {line} 行缺封装、库版本或明确 MPN")
@@ -41,7 +114,7 @@ def check(parts, models):
 
         if key in seen:
             issue("重复登记")
-        seen.add(key)
+        seen[key] = row
         if key not in expected:
             issue("清单无对应记录，请核对封装、库版本及 MPN")
         if row["ADCheck"] != "1":
@@ -81,8 +154,10 @@ def check(parts, models):
                     continue
                 if high < required:
                     issue(f"MaxZ_mm 未覆盖清单高度 {required:g} mm")
-    for key in sorted(expected.keys() - seen):
+    for key in sorted(expected.keys() - seen.keys()):
         errors.append(f"缺少登记 {' / '.join(key)}")
+    if rlc:
+        check_rlc(rlc, expected, seen, errors, standard)
     print(f"清单 {len(expected)} 种，登记 {len(seen)} 种，问题 {len(errors)} 项")
     for msg in errors:
         print(f"[复核] {msg}")
@@ -95,9 +170,11 @@ def main():
     parser = argparse.ArgumentParser(description="按封装、库版本和 MPN 对照 3D 登记")
     parser.add_argument("parts", type=Path)
     parser.add_argument("models", type=Path)
+    parser.add_argument("--rlc", type=Path, help="额外核对用户 R/L/C 标准模型登记")
+    parser.add_argument("--standard", action="store_true", help="用三套指定 PcbLib 的固定版本核对 --rlc")
     args = parser.parse_args()
     try:
-        return check(args.parts, args.models)
+        return check(args.parts, args.models, args.rlc, args.standard)
     except (OSError, ValueError, csv.Error) as error:
         parser.error(str(error))
 

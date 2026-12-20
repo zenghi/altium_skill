@@ -1,4 +1,4 @@
-"""Run from any directory. Synthetic fixtures only. No network, AD or user project."""
+"""Run offline with fixtures and bundled metadata. No AD or user project."""
 import contextlib
 import io
 import shutil
@@ -46,9 +46,14 @@ class Workflow(unittest.TestCase):
         start = root / "START.md"
         self.assertIn("示例板 · R1 · 快速验证", start.read_text(encoding="utf-8"))
         self.assertIn("Mechanical 1", start.read_text(encoding="utf-8"))
-        for name in ("outline.csv", "models.csv"):
+        for name in ("outline.csv", "models.csv", "layers.csv", "rlc.csv"):
             self.assertEqual((root / "Review" / name).read_bytes(), (ASSETS / "project" / name).read_bytes())
-        self.assertEqual(list((root / "Library/Models").iterdir()), [])
+        self.assertEqual(list((root / "Library/Models/RLC").iterdir()), [])
+        self.assertEqual((root / "Review/layer-plan.csv").read_bytes(),
+                         (ASSETS / "knowledge/mechanical_layers.csv").read_bytes())
+        self.assertEqual((root / "Review/library-layers.csv").read_bytes(),
+                         (ASSETS / "project/layers.csv").read_bytes())
+        self.run_script(2, "check_layers.py", root / "Review/layers.csv")
         start.write_text("keep", encoding="utf-8")
         self.run_script(2, *args)
         self.assertEqual(start.read_text(encoding="utf-8"), "keep")
