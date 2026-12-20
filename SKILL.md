@@ -55,7 +55,7 @@ description: 使用 Altium Designer 规划、创建、修改或审查 PCB 工程
 
 ## 设计前和改完后用同一份判据
 
-新板的 `Review/<修订>/<变体>/checks.csv` 由 [80 条检查项](assets/knowledge/checks.csv) 组合而成。已有项目用 `python scripts/plan_review.py --topics mcu,bus,analog` 查阅，加 `--out "<新表.csv>"` 另存。按实际范围替换模块。Guide 列指向 references 下同名 .md。设计前定 Target 和 SourceAndRevision，设计后填 Observed、Evidence、Status 和 Retest。通过需留依据，不适用需写理由，缺证据标待验证。不要根据新导出的结果改写原先预期。
+新板的 `Review/<修订>/<变体>/checks.csv` 由 [83 条检查项](assets/knowledge/checks.csv) 组合而成。已有项目用 `python scripts/plan_review.py --topics mcu,bus,analog` 查阅，加 `--out "<新表.csv>"` 另存。按实际范围替换模块。Guide 列指向 references 下同名 .md。设计前定 Target 和 SourceAndRevision，设计后填 Observed、Evidence、Status 和 Retest。通过需留依据，不适用需写理由，缺证据标待验证。不要根据新导出的结果改写原先预期。
 
 **原理图任务**先看用电设备和接收端要求，再从源头检查每段。完成以下动作。
 
@@ -77,6 +77,8 @@ description: 使用 Altium Designer 规划、创建、修改或审查 PCB 工程
 
 **每次布局、改针或发布**执行 SILK01–04。测试点、指定调试过孔和通孔信号排针须在实际使用面逐点逐针标功能。标清首针、行序、板端 TX/RX、供电电压和地。普通换层孔无需逐孔加字。用 `python scripts/check_silkscreen.py expected.csv actual.csv` 比对独立针表和实查表。核最终丝印 CAM、阻焊与装后可读性。缺字、错面、被遮挡或只有位号时单列，不按已标处理。
 
+顶针按[针头与套筒](references/silkscreen.md)分开核对。沿用夹具针距。没有指定时可从 2.54 mm 中心距和 Ø1.60 mm 圆形裸铜接触区试布，放大焊盘后复查开窗、禁锡膏、偏心、相邻器件及压测方向。
+
 **电源任务**按实际型号、封装和工作模式对照原厂布局。以逐引脚连接、局部摆放和复测条件一并交付。
 
 - 在 `power/loops.csv` 比较切换前后路径。常规 Buck 先看输入端换流，Boost 先看输出端，四开关两边都看。控制 SW 铜区，单独追踪自举、驱动返回、FB、感测正负端和地汇接。LDO 核压差、输入输出电容、反灌与散热。
@@ -84,6 +86,7 @@ description: 使用 Altium Designer 规划、创建、修改或审查 PCB 工程
 
 **射频任务**先辨认主板是否真的有射频馈线，按完整型号选择天线分支，再开展计算。
 
+- 对紧凑单端馈线，原厂允许时匹配 R/L/C 默认先选英制 0402（1005 公制），优先最短可行主路和最少必要器件。并联件信号焊盘直接落在主路，避免十字、T 形支线和空贴残桩。单层直线段用 [中心线检查](references/rf.md) 的 `check_feed.py` 复核，另查地回路和全带性能。
 - 明确裸芯片匹配、均匀受控段、天线调谐及各自参考面。在板框和层叠冻结前给每层及外壳禁入边界，列出馈点、地和例外。用 `check_keepout.py` 预筛有依据的包络，再对照实际 CAM/STEP。
 - 仅对适用结构用 `rf_calc.py line` 初算，AD 按实际叠层和阻焊建阻抗配置并核实 W/S。拿到复阻抗或已校准馈点 .s1p 后用 `rf_calc.py match` 比较直连和候选，用 `check_s11.py` 核对带边、步进和最差点。未给频段、参考面或层叠时，先交约束和待测清单，不提供虚构成品线宽和匹配料值。
 - 给出裸板与最终电池、外壳、线束状态的复测方案。阻抗条、端口回损、效率、链路和合规分别下结论。
