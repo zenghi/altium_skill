@@ -11,8 +11,11 @@ LIB01,base,封装,核完整料号后缀和映射,同脚数但不同编号或漏 
 LIB02,base,封装,按推荐焊盘图定义铜孔和开窗,钢网分窗仍叠整窗,回读各层并核总开口和通孔漏锡风险,library
 LIB03,base,封装,逐个实体封装建立匹配 STEP 或简化 3D Body,阻容或排针只有二维外形,按封装修订与实际料号比对 parts.csv 和 models.csv 并在库中逐个回读,models
 LIB04,base,结构,核对安装高度与突出特征并翻面复验,漏画插口定位柱或板下引脚,复测安装面及最坏包络并用整板 STEP 与外壳试装,library
-LIB05,base,封装,阻容感先查三套指定原库和实际模型 ID,按 0603 同名混用阻容感模型或错用 IND_1008,逐料号核对来源版本与实际尺寸并用三表对照固定索引,rlc
+LIB05,base,封装,阻容感核实际模型 ID,同名旧版模型混用,按实际来源版本及料号尺寸核三表,rlc
 LIB06,base,结构,核对模型及焊盘完整性与最大安装高度,将仅有 3D 的电感当完整封装或直接照抄旧库 Height,回读焊盘与安装面并逐项解释模型和实际料号高度差,rlc
+LIB07,base,选库,封装与模型先查 zenghi/altium_lib,未查集成库直接外搜,分别留存源路径版本与缺项依据,orientation
+LIB08,base,方向,按手册追踪正负端和 A/K 至实物焊盘,把 1 脚默认当正极,比对极性标记与实际网络及装配图,orientation
+LIB09,base,方向,核首脚及编号绕向和模型姿态,底视图直接照抄导致镜像,用相邻脚和非对称基准复核顶底贴片图与坐标,orientation
 MEC01,base,板框,默认用 Mechanical 1 画板框与贯穿挖孔的闭合线弧,封装外框混入板边或仅画线未挖空,逐环核对 Board Shape 与 Board Cutout 并在 3D 中检查真实开窗,mechanical
 MEC02,base,制造,核对 Mechanical 1 与贴片图及板厂钻铣数据,漏选 Include Cutouts 或将刀路偏移当成品边缘,检查插件轮廓来源和内孔数量并叠合 CAM 与 PTH 及 NPTH 文件,mechanical
 MEC03,base,建库,按层类型和用途分别清点板与封装库,旧 M14 和 M15 直接改号导致错层,用独立清点表核单层及顶底层对并复查旧图元迁移,layers

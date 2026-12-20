@@ -1,8 +1,8 @@
 # Altium PCB 中文 Skill
 
-**v2.4**　用于 Codex 和 Altium Designer。输入板卡需求、器件手册或已有工程，从原理图和封装开始，检查布局、供电、射频与装配数据。贴片图沿用 [InteractiveHtmlBomForAD](https://github.com/lianlian33/InteractiveHtmlBomForAD)。
+**v2.5**　用于 Codex 和 Altium Designer。输入板卡需求、器件手册或已有工程，从原理图和封装开始，检查布局、供电、射频与装配数据。贴片图沿用 [InteractiveHtmlBomForAD](https://github.com/lianlian33/InteractiveHtmlBomForAD)。
 
-[安装与提示词](QUICKSTART.md) · [Skill 入口](SKILL.md) · [83 项检查清单](assets/knowledge/checks.csv) · [参考资料与适用范围](references/sources.md)
+[安装与提示词](QUICKSTART.md) · [Skill 入口](SKILL.md) · [86 项检查清单](assets/knowledge/checks.csv) · [参考资料与适用范围](references/sources.md)
 
 ## 开工
 
@@ -17,7 +17,13 @@
 - [紧凑单端射频匹配](references/rf.md)默认先评估英制 0402，沿信号焊盘直通，分别核对芯片必需网络和天线调谐件。可用 [check_feed.py](scripts/check_feed.py) 检查单层馈线的 T 接、十字、断点和未经过的焊盘。
 - [顶针接触区](references/silkscreen.md)按针头和套筒分别核余量。2.54 mm 针距、Ø1.60 mm 开窗是便于制作常见夹具的起点，实际尺寸以夹具和工艺要求为准。
 
-## v2.4 · 统一机械层和阻容感标准模型
+## v2.5 · 自有库与方向检查
+
+封装与 3D 模型优先使用 [zenghi/altium_lib](https://github.com/zenghi/altium_lib)，分别核对，有缺项时先查库内 IntLib，确认无适配项后才外查缺失部分。 运行 `python scripts/find_library.py RES_0603` 检索独立封装库。已建立 22 个 PcbLib 的 1,331 条记录索引，同名候选按来源分别列出。使用前核对正负极、首脚、编号绕向、3D、装配和贴片方向。
+
+[查库和方向验收](references/orientation.md) · [方向记录表](assets/project/orientation.csv) · [自有库索引](assets/knowledge/altium_lib.csv)
+
+## 机械层和阻容感模型
 
 | 板级单层或顶 / 底层对 | 用途 |
 |---|---|
@@ -29,9 +35,9 @@
 | M17 / M18、M19 / M20 | 装配位号、可选参数 |
 | M21 / M22 | 封装尺寸标注 |
 
-[完整层表与旧库迁移](references/layers.md) · [层表 CSV](assets/knowledge/mechanical_layers.csv) · [阻容感模型核对](references/rlc.md) · [逐条模型索引](assets/knowledge/rlc_catalog.csv)
+[完整层表与旧库迁移](references/layers.md) · [层表 CSV](assets/knowledge/mechanical_layers.csv) · [阻容感模型核对](references/rlc.md) · [历史模型索引](assets/knowledge/rlc_catalog.csv)
 
-- **阻容感先查指定三库**。已核对 PCB_PassiveRes、PCB_PassiveCap 和 PCB_PassiveInd 的 23 个条目、21 个内嵌 STEP。IND_1008 与 IND_0805 共用模型，IND_1206 和 IND_1210 仅见模型，单列复核。旧 M14/M15 不直接套用新层号。
+- **历史三库仅供旧项目比对**。已核对 PCB_PassiveRes、PCB_PassiveCap 和 PCB_PassiveInd 的 23 个条目、21 个内嵌 STEP。IND_1008 与 IND_0805 共用模型，IND_1206 和 IND_1210 仅见模型，单列复核。旧 M14/M15 不直接套用新层号。
 
 - **Mechanical 1 默认专放板框和贯穿挖孔轮廓**。板边缺口并入外环，内部开窗逐孔闭合。核对 AD 真实板形、贴片图选层与加工数据，详见[板框与挖孔](references/mechanical.md)。
 - **每个实体封装至少有一个 3D 模型**。优先使用匹配的标准模型或料号 STEP，缺失时按手册建立简化 3D Body。小阻容、排针和其他手焊件均需覆盖。详见[建模与复核](references/library.md)。
@@ -70,7 +76,7 @@
 python -B scripts/selftest.py
 python -B scripts/check_layers.py assets/layers/example/board.csv
 python -B scripts/check_layers.py assets/layers/example/library.csv --library
-python -B scripts/find_rlc.py RES_0603
+python -B scripts/find_library.py RES_0603
 python -B scripts/check_models.py assets/models/example/parts.csv assets/models/example/models.csv --rlc assets/models/example/rlc.csv
 python -B scripts/check_routing.py assets/routing/example/pads.csv assets/routing/example/tracks.csv
 python -B scripts/check_silkscreen.py assets/silkscreen/example/expected.csv assets/silkscreen/example/actual.csv

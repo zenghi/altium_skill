@@ -78,7 +78,7 @@ def check_selection(data, row, model, dims, issue):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="只读查询指定的三套 R/C/L 库或比对原文件 SHA-256")
+    parser = argparse.ArgumentParser(description="只读查询历史版本的三套 R/C/L 库或比对原文件 SHA-256")
     parser.add_argument("footprint", nargs="?", help="完整源封装名，例如 RES_0603")
     parser.add_argument("--verify-dir", type=Path, help="存放三套原始 PcbLib 的本地目录")
     args = parser.parse_args()

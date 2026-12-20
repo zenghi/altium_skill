@@ -171,7 +171,7 @@ def main():
     parser.add_argument("parts", type=Path)
     parser.add_argument("models", type=Path)
     parser.add_argument("--rlc", type=Path, help="额外核对用户 R/L/C 标准模型登记")
-    parser.add_argument("--standard", action="store_true", help="用三套指定 PcbLib 的固定版本核对 --rlc")
+    parser.add_argument("--standard", action="store_true", help="仅用历史三库快照核对 --rlc")
     args = parser.parse_args()
     try:
         return check(args.parts, args.models, args.rlc, args.standard)
