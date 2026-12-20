@@ -2,7 +2,7 @@
 
 **v2.5**　用于 Codex 和 Altium Designer。输入板卡需求、器件手册或已有工程，从原理图和封装开始，检查布局、供电、射频与装配数据。贴片图沿用 [InteractiveHtmlBomForAD](https://github.com/lianlian33/InteractiveHtmlBomForAD)。
 
-[安装与提示词](QUICKSTART.md) · [Skill 入口](SKILL.md) · [83 项检查清单](assets/knowledge/checks.csv) · [参考资料与适用范围](references/sources.md)
+[安装与提示词](QUICKSTART.md) · [Skill 入口](SKILL.md) · [86 项检查清单](assets/knowledge/checks.csv) · [参考资料与适用范围](references/sources.md)
 
 ## 开工
 
@@ -11,6 +11,11 @@
 > $altium-pcb 做一块 12 V 输入的无线采集板，3.3 V 供电，有 USB、SPI 存储和模拟输入。先看当前目录的手册与结构图，算电源和采样误差，给首个单元的逐脚接线。画顶底面分区，比较主控朝向，先试电源换流和最难的通道，核天线与机壳净空。最后按变体导出并核对交互贴片图。
 
 第一轮会生成设计依据、计算和摆放方案。接入 Windows 上的 AD 且具备相应操作能力时可继续原生编辑和导出。只有离线资料时，可核对导出物、计算与设计记录，AD 操作单独标记待验证。
+
+## 射频匹配与顶针测试
+
+- [紧凑单端射频匹配](references/rf.md)默认先评估英制 0402，沿信号焊盘直通，分别核对芯片必需网络和天线调谐件。可用 [check_feed.py](scripts/check_feed.py) 检查单层馈线的 T 接、十字、断点和未经过的焊盘。
+- [顶针接触区](references/silkscreen.md)按针头和套筒分别核余量。2.54 mm 针距、Ø1.60 mm 开窗是便于制作常见夹具的起点，实际尺寸以夹具和工艺要求为准。
 
 ## v2.5 · 自有库与方向检查
 

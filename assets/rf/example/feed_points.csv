@@ -1,0 +1,7 @@
+Frame,Net,Layer,Role,Ref,X_mm,Y_mm
+Demo,RF_IN,Top,START,U1.1,0,0
+Demo,RF_IN,Top,SHUNT,C1.1,0.8,0
+Demo,RF_IN,Top,END,L1.1,1.6,0
+Demo,RF_OUT,Top,START,L1.2,2.6,0
+Demo,RF_OUT,Top,SHUNT,C2.1,3.4,0
+Demo,RF_OUT,Top,END,AE1.1,4.4,1

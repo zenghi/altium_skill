@@ -80,6 +80,7 @@ py -3 -X utf8 scripts/check_models.py assets/models/example/parts.csv assets/mod
 py -3 -X utf8 scripts/check_nets.py assets/nets/expected.csv assets/nets/actual.net
 py -3 -X utf8 scripts/check_placement.py assets/placement/example/constraints.csv assets/placement/example/actual.csv
 py -3 -X utf8 scripts/check_routing.py assets/routing/example/pads.csv assets/routing/example/tracks.csv
+py -3 -X utf8 scripts/check_feed.py assets/rf/example/feed_points.csv assets/rf/example/feed_tracks.csv
 py -3 -X utf8 scripts/via_calc.py --span-mm 1.6 --plating-um 20 --temp-c 80 --current-a 3 --via 0.20 1 --via 0.20 2 --via 0.30 1
 py -3 -X utf8 scripts/check_silkscreen.py assets/silkscreen/example/expected.csv assets/silkscreen/example/actual.csv
 py -3 -X utf8 scripts/check_silkscreen.py --html assets/silkscreen/example/demo.html
@@ -88,7 +89,7 @@ py -3 -X utf8 scripts/check_keepout.py assets/clearance/good
 py -3 -X utf8 scripts/check_s11.py assets/rf/demo.s1p --band-mhz 2400 2500 --limit-db -10 --max-step-mhz 25
 ```
 
-第一条会在指定位置建立新目录，已存在则拒绝覆盖。第二条只读显示组合检查清单。find_library 查询指定库的实际索引，其余示例使用合成数据。压降示例故意超标，预期往返 44.53 mV，返回 1。开工时按实际任务选择 `power` 电源、`mcu` 主控、`usb`、`bus` 总线、`analog` 模拟、`rf` 天线射频。通用项自动加入，`all` 选全部 83 项。默认含 50 项通用检查及机械层目标表、板与封装库清点表、板框孔槽、阻容感标准登记、3D 登记、布局、坐标、布线、过孔和丝印表。含 power 时加入换流和压降表，含 rf 时加入净空和射频记录表。示例数据单独保存。
+第一条会在指定位置建立新目录，已存在则拒绝覆盖。第二条只读显示组合检查清单。find_library 查询指定库的实际索引，其余示例使用合成数据。压降示例故意超标，预期往返 44.53 mV，返回 1。开工时按实际任务选择 `power` 电源、`mcu` 主控、`usb`、`bus` 总线、`analog` 模拟、`rf` 天线射频。通用项自动加入，`all` 选全部 86 项。默认含 51 项通用检查及机械层目标表、板与封装库清点表、板框孔槽、阻容感标准登记、3D 登记、布局、坐标、布线、过孔和丝印表。含 power 时加入换流和压降表，含 rf 时加入净空和射频记录表。示例数据单独保存。
 
 | 要解决的问题 | 读哪份说明 |
 |---|---|
