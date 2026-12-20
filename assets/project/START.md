@@ -37,6 +37,8 @@
 - 若含 rf 模块，先画分层净空图，再填同一变体目录中的 `clearance/`、`rf/paths.csv` 和 `rf/tuning.csv`。原始测量另存输出目录的 RF 子目录
 - 层叠候选、规则和可制造性，详见 `Review/rules.csv`
 - 先在 `Review/layout.csv` 记录固定件、分区、朝向、近邻、返回路径、热源和试布顺序。将独立目标和实际坐标分别写入变体目录中的 `placement/constraints.csv` 与 `placement/actual.csv`
+- 变体目录中的 `routing/pads.csv` 和 `routing/tracks.csv` 分别记录独立出线目标与实际线段。`routing/vias.csv` 对比孔组，`routing/review.csv` 记录改前改后及保留绕行的原因。复核两端中心直出、电源首宽和最窄位置
+- 测试点、调试过孔、通孔排针按使用面逐针标功能。变体目录的 `silkscreen/expected.csv` 由独立针表与测点表建立，`silkscreen/actual.csv` 由实际板端网络、丝印 CAM 及装配视图复核
 - 若含 power 模块，逐状态登记 `power/loops.csv`。单路供电往返压降用 `power/path.csv`，多路按电源轨和工况另存。附最小换流环、敏感采样路径和板层截图
 - 当前最重要的待决事项与下一步
 

@@ -1,0 +1,7 @@
+Frame,Ref,Pin,Side,Net,Text,FirstMark,Readable,Clear,Visible,Evidence
+BOARD_A,TP1,1,F,VREF_ADC,VREF,0,1,1,1,合成顶面
+BOARD_A,V8,1,B,MCU_NRST,nRST,0,1,1,1,合成底面
+BOARD_A,J3,1,F,VDD_3V3,3V3,1,1,1,1,合成顶面
+BOARD_A,J3,2,F,UART_TX,TX,0,1,1,1,合成顶面
+BOARD_A,J3,3,F,UART_RX,RX,0,1,1,1,合成顶面
+BOARD_A,J3,4,F,GND,GND,0,1,1,1,合成顶面

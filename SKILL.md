@@ -1,9 +1,9 @@
 ---
 name: altium-pcb
-description: 使用 Altium Designer 规划、创建、修改或审查 PCB 工程。涵盖新板开工、器件选型、SchLib 符号、SchDoc 原理图、PcbLib 焊盘封装、STEP 与 3D Body、PrjPcb、PcbDoc、叠层、约束、布局布线、ERC、ECO、DRC、变体、OutJob、BOM、贴片坐标及 InteractiveHtmlBomForAD 交互贴片图导出与对账。用于 AD 设计、改板、建库与投板复核。包括 PCB 分区与元件摆放、芯片朝向、去耦与试布、DC-DC 电源芯片布局走线、Buck、Boost、Buck-Boost、LDO、换流回路、Kelvin 取样、压降与散热、MCU、USB-C、I²C、SAR ADC、原理图状态与网表审查、射频 RF、PCB 天线、阻抗匹配、微带、GCPW、分层及 3D 净空、VNA 与 S11 调谐。
+description: 使用 Altium Designer 规划、创建、修改或审查 PCB 工程。涵盖新板开工、器件选型、SchLib 符号、SchDoc 原理图、PcbLib 焊盘封装、STEP 与 3D Body、PrjPcb、PcbDoc、叠层、约束、布局布线、最短可行路径、焊盘居中直出、电源并联过孔与增径、测试点和通孔信号排针逐针功能丝印、ERC、ECO、DRC、变体、OutJob、BOM、贴片坐标及 InteractiveHtmlBomForAD 交互贴片图导出与对账。用于 AD 设计、改板、建库与投板复核。包括 PCB 分区与元件摆放、芯片朝向、去耦与试布、DC-DC 电源芯片布局走线、Buck、Boost、Buck-Boost、LDO、换流回路、Kelvin 取样、压降与散热、MCU、USB-C、I²C、SAR ADC、原理图状态与网表审查、射频 RF、PCB 天线、阻抗匹配、微带、GCPW、分层及 3D 净空、VNA 与 S11 调谐。
 ---
 
-# Altium PCB 设计工作流 · 2.1
+# Altium PCB 设计工作流 · 2.2
 
 默认以中文交付，保留实际 AD 英文菜单、参数和文件名。以电路能工作、板能制造、料能贴对、首板能测为目标。只做当前任务相关的步骤。用户说“直接开工”时，先给能画、能算、能检查的设计结果。
 
@@ -22,6 +22,8 @@ description: 使用 Altium Designer 规划、创建、修改或审查 PCB 工程
 | 画原理图、审图 | [原理图设计](references/schematic.md)、[常用电路](references/circuits.md) 与 [计算](references/calculations.md) | 分页、逐针连接、状态矩阵、最坏值、器件依据与实测方法 |
 | 改板、检查断路或错网 | [改版复核](references/ad-review.md)、[端点对比](references/netcheck.md) | 改前基线、预期与实际端点差异、受影响分支及复测 |
 | 整板布局、器件摆放、局部试布 | [布局与试布](references/placement.md)、[坐标检查](references/placement-check.md) | 固定件、分区、芯片朝向、成组外围、去耦回流、最难通道与装配空间 |
+| 走线、扇出、清线、过孔 | [出线与最短路径](references/routing.md) 和 [电源过孔](references/power-vias.md) | 焊盘中心与首段、路径对比、过孔方案、回流和改前改后复核 |
+| 测试点、调试孔、通孔排针及丝印 | [功能丝印](references/silkscreen.md) | 逐点逐针功能、首针与方向、双面实查、装后可见性和未覆盖项 |
 | 电源芯片布局布线、掉压、过热 | [电源局部](references/power-layout.md)、[压降计算](references/power-path.md) 与 [电路选型](references/circuits.md) | 按工况画换流和驱动环、开关区、采样及地汇接，计算往返压降并安排实测 |
 | 天线、射频、阻抗、净空 | [天线与布局](references/antenna.md)、[馈线与匹配](references/rf.md) | 端口分段、净空定位图、叠层假设、实际 W/S 与回流、测量方案 |
 | 装机和射频验证 | [几何预筛](references/keepout.md)、[S11 数据](references/s11.md) | 分层冲突、测量面、扫频覆盖与最差点、剩余 OTA 验证 |
@@ -43,7 +45,7 @@ description: 使用 Altium Designer 规划、创建、修改或审查 PCB 工程
 
 ## 设计前和改完后用同一份判据
 
-新板的 `Review/<修订>/<变体>/checks.csv` 由 [57 条检查项](assets/knowledge/checks.csv) 组合而成。已有项目用 `python scripts/plan_review.py --topics mcu,bus,analog` 查阅，加 `--out "<新表.csv>"` 另存。按实际范围替换模块。Guide 列指向 references 下同名 .md。设计前定 Target 和 SourceAndRevision，设计后填 Observed、Evidence、Status 和 Retest。通过需留依据，不适用需写理由，缺证据标待验证。不要根据新导出的结果改写原先预期。
+新板的 `Review/<修订>/<变体>/checks.csv` 由 [71 条检查项](assets/knowledge/checks.csv) 组合而成。已有项目用 `python scripts/plan_review.py --topics mcu,bus,analog` 查阅，加 `--out "<新表.csv>"` 另存。按实际范围替换模块。Guide 列指向 references 下同名 .md。设计前定 Target 和 SourceAndRevision，设计后填 Observed、Evidence、Status 和 Retest。通过需留依据，不适用需写理由，缺证据标待验证。不要根据新导出的结果改写原先预期。
 
 **原理图任务**先看用电设备和接收端要求，再从源头检查每段。完成以下动作。
 
@@ -55,6 +57,15 @@ description: 使用 Altium Designer 规划、创建、修改或审查 PCB 工程
 
 - 给出顶底面方向和基准。在 `Review/layout.csv` 记录每组的锚点、近邻、避让、回流和热路径。比较芯片允许朝向，按焊盘方向摆去耦与保护，先试最难扇出和最窄通道。缺尺寸时交相对摆放草图，注明待定尺寸。
 - 由独立结构要求与 PCB 实测点运行 `python scripts/check_placement.py constraints.csv actual.csv`。检查原点、板面、角度和同面焊盘中心距。再在 AD 逐层核对实际铜、参考面、插拔、工具与探针空间。更改位置后重跑受影响的检查并更新贴片图。
+
+**每次布线或改线**执行 ROUTE01–10。以[布线规范](references/routing.md)为默认，设计前落实到作用域，布线后按相同目标验收。
+
+- 在间距、回流、阻抗、时序、安规与必要分支均满足时，选最短可行路径。优先直连和 45° 转向，减少多余折角、凹折、碎线和换层。优先调整可移动件和出线方向，保留必要的等长与避障。
+- 芯片焊盘沿出线边的中心轴直出，盘外保留一段再转弯。普通信号可窄于焊盘，电源及大电流优先与焊盘出线边等宽，出盘后平滑过渡。同排同类脚尽量对齐。实测首宽、中心偏移和盘外直段。特殊扇出按厂家要求记录例外。
+- 按电流、层跨、最小孔铜、压降和温升比较增加并联孔或增大成品孔径。用 `via_calc.py` 初估直流损耗。同时查进出铜颈、孔环、散热、回流和盘中孔工艺。不得按固定安培数配孔。
+- 有起点、目标和有序线段时运行 `python scripts/check_routing.py pads.csv tracks.csv`。仅凭截图先指出位置和取证方法。最后逐层整理线组与孔列，核实原搭接、重铺、实际铜连通性及 DRC。
+
+**每次布局、改针或发布**执行 SILK01–04。测试点、指定调试过孔和通孔信号排针须在实际使用面逐点逐针标功能。标清首针、行序、板端 TX/RX、供电电压和地。普通换层孔无需逐孔加字。用 `python scripts/check_silkscreen.py expected.csv actual.csv` 比对独立针表和实查表。核最终丝印 CAM、阻焊与装后可读性。缺字、错面、被遮挡或只有位号时单列，不按已标处理。
 
 **电源任务**按实际型号、封装和工作模式对照原厂布局。以逐引脚连接、局部摆放和复测条件一并交付。
 

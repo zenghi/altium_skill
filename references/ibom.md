@@ -29,6 +29,8 @@ AD [脚本文档](https://www.altium.com/documentation/altium-designer/scripting
 - 两版解析 Top/Bottom Overlay，`fabrication.F/B` 输出为空。重要极性和方向要有清晰可读的丝印并配套正式装配图。检查自定义焊盘、异形孔、上下形状不同的焊盘及中文字符。与 AD/CAM 不一致时不以 HTML 判定加工尺寸。
 - `F` 为顶面，`B` 为底面。网页底面已有水平镜像。用不对称缺口、连接器方向和底面 IC 的 1 脚交叉验证，勿额外镜像坐标。高亮逻辑为 `"A1".indexOf(焊盘名)`，连名为 `A` 的焊盘也可能高亮。以器件手册、引脚映射、实物标志和装配图核对 K/A、正负极、1 脚与插合面。
 
+测试点和通孔信号排针按[功能丝印核对](silkscreen.md)另查。可运行 `python scripts/check_silkscreen.py --html "<贴片图>"` 读取已导出的文字。HTML 中有同名文字仍须确认对应的是哪一针，以及最终印刷和装后可见性。
+
 ## 4. 按变体对账
 
 1. 以该变体批准的装配 BOM 建立实装、DNP、手焊、非贴装对象清单，注明每个例外的理由。两版过滤逻辑都未直接按 AD 的 Not Fitted 或自定义 DNP 字段筛选。仅切换变体或改 HTML 文件名不会自动得到匹配的贴片图。

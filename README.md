@@ -1,8 +1,8 @@
 # Altium PCB 中文 Skill
 
-**v2.1**　用于 Codex 和 Altium Designer。输入板卡需求、器件手册或已有工程，从原理图和封装开始，检查布局、供电、射频与装配数据。贴片图沿用 [InteractiveHtmlBomForAD](https://github.com/lianlian33/InteractiveHtmlBomForAD)。
+**v2.2**　用于 Codex 和 Altium Designer。输入板卡需求、器件手册或已有工程，从原理图和封装开始，检查布局、供电、射频与装配数据。贴片图沿用 [InteractiveHtmlBomForAD](https://github.com/lianlian33/InteractiveHtmlBomForAD)。
 
-[安装与提示词](QUICKSTART.md) · [Skill 入口](SKILL.md) · [57 项检查清单](assets/knowledge/checks.csv) · [参考资料与适用范围](references/sources.md)
+[安装与提示词](QUICKSTART.md) · [Skill 入口](SKILL.md) · [71 项检查清单](assets/knowledge/checks.csv) · [参考资料与适用范围](references/sources.md)
 
 ## 开工
 
@@ -11,6 +11,14 @@
 > $altium-pcb 做一块 12 V 输入的无线采集板，3.3 V 供电，有 USB、SPI 存储和模拟输入。先看当前目录的手册与结构图，算电源和采样误差，给首个单元的逐脚接线。画顶底面分区，比较主控朝向，先试电源换流和最难的通道，核天线与机壳净空。最后按变体导出并核对交互贴片图。
 
 第一轮会生成设计依据、计算和摆放方案。接入 Windows 上的 AD 且具备相应操作能力时可继续原生编辑和导出。只有离线资料时，可核对导出物、计算与设计记录，AD 操作单独标记待验证。
+
+## v2.2 的布线和功能丝印
+
+![焊盘出线与转角的正确和错误示例](assets/routing/example/exits.svg)
+
+- [布线规则与几何检查](references/routing.md) 让信号居中直出，电源优先等宽引出。按实际端点复查偏心、过早转向、缩颈和绕行。
+- [电源过孔比较](references/power-vias.md) 用实际层跨与孔铜估算并孔、增径后的直流压降，并列出制造与温升复核项。
+- [测试点与排针丝印](references/silkscreen.md) 逐个核对调试孔和测试点，通孔排针逐针标功能。检查首针、TX/RX、供电和地，另查装后遮挡。支持从 InteractiveHtmlBomForAD 的 HTML 列出双面文字。
 
 ## 先用一个布局问题试试
 
@@ -35,6 +43,8 @@
 
 ```sh
 python -B scripts/selftest.py
+python -B scripts/check_routing.py assets/routing/example/pads.csv assets/routing/example/tracks.csv
+python -B scripts/check_silkscreen.py assets/silkscreen/example/expected.csv assets/silkscreen/example/actual.csv
 python -B scripts/plan_review.py --topics power,mcu,usb,analog,rf
 python -B scripts/check_placement.py assets/placement/example/constraints.csv assets/placement/example/actual.csv
 ```

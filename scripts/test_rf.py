@@ -54,10 +54,15 @@ class RF(unittest.TestCase):
 class Planning(unittest.TestCase):
     def test_knowledge(self):
         rows = checks(topics("all"))
-        self.assertEqual(len(rows), 57)
+        self.assertEqual(len(rows), 71)
         self.assertTrue(all(r["Status"] == "待验证" for r in rows))
-        self.assertEqual(len(checks(topics("usb,power,power"))), 39)
-        self.assertEqual(len(checks(topics("base"))), 24)
+        self.assertEqual(len(checks(topics("usb,power,power"))), 53)
+        base = checks(topics("base"))
+        self.assertEqual(len(base), 38)
+        self.assertEqual({r["ID"] for r in base if r["ID"].startswith("SILK")},
+                         {f"SILK{i:02d}" for i in range(1, 5)})
+        self.assertEqual({r["ID"] for r in base if r["ID"].startswith("ROUTE")},
+                         {f"ROUTE{i:02d}" for i in range(1, 11)})
         with tempfile.TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()):
             path = Path(tmp) / "checks.csv"
             save(rows, path)
@@ -72,10 +77,15 @@ class Planning(unittest.TestCase):
             self.assertTrue((variant / "expected.csv").is_file())
             self.assertTrue((root / "Review/layout.csv").is_file())
             for sub in ("power/loops.csv", "power/path.csv",
+                        "silkscreen/expected.csv", "silkscreen/actual.csv",
+                        "routing/pads.csv", "routing/tracks.csv",
+                        "routing/vias.csv", "routing/review.csv",
                         "placement/constraints.csv", "placement/actual.csv"):
                 self.assertEqual(len((variant / sub).read_text(encoding="utf-8-sig").splitlines()), 1)
             self.assertFalse((variant / "power/example").exists())
             self.assertFalse((variant / "placement/example").exists())
+            self.assertFalse((variant / "routing/example").exists())
+            self.assertFalse((variant / "silkscreen/example").exists())
             self.assertTrue((variant / "rf/paths.csv").is_file())
             self.assertFalse((variant / "rf/demo.s1p").exists())
             with (variant / "checks.csv").open(encoding="utf-8-sig", newline="") as f:

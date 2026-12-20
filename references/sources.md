@@ -1,4 +1,4 @@
-# 2.1 版整合说明
+# 2.2 版整合说明
 
 这套工作流为 Altium Designer 与 InteractiveHtmlBomForAD 编写。参考下列公开项目的工程方法，检查脚本、表格和示例单独实现。没有安装、执行或打包这些第三方 Skill、EDA 插件、Gerber 和仿真环境。资料核对日期为 2026-12-20。
 
@@ -20,6 +20,10 @@
 | [lpp12138/ee-design-skills 的 ee-power-emi](https://github.com/lpp12138/ee-design-skills/blob/9f5493300b3d6ad112d7271d7f4736b7111e8cd2/ee-power-emi/references/rail.md) | 分开稳态、瞬态和纹波测量窗口 | [压降计算](power-path.md) 沿实际供电和回程分段，留出动态偏差、带宽和温度验证 |
 
 两张表共涉及八个公开项目。统一的回路边长、占用率、温升或避让距离无法覆盖不同芯片、工艺与装机状态。模板保留项目依据，合成案例的门限只用于重现实验。
+
+## 2.2 增补的工程偏好与依据
+
+默认采用居中直出、最短可行路径、电源等宽引出及逐针功能标注。实现与边界分别见 [AD 交互布线与 SMT 规则](routing.md)、[孔壁模型及工艺](power-vias.md) 和 [双面丝印](silkscreen.md)。示意图、走线和丝印测试数据均为虚构案例。数值按实际工艺、板层和厂家约束确定。
 
 ## 资料优先级
 

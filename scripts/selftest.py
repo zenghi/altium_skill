@@ -39,6 +39,7 @@ class Workflow(unittest.TestCase):
         self.run_script(0, *args)
         self.assertTrue((root / "Review/R1/快速验证/assembly.csv").is_file())
         self.assertTrue((root / "Review/R1/快速验证/placement/actual.csv").is_file())
+        self.assertTrue((root / "Review/R1/快速验证/routing/pads.csv").is_file())
         self.assertFalse((root / "Review/R1/快速验证/power").exists())
         self.assertFalse((root / "Review/R1/快速验证/rf").exists())
         self.assertTrue((root / "Outputs/R1/快速验证/IBOM").is_dir())

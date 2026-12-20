@@ -1,4 +1,4 @@
-# Altium PCB 中文 Skill 2.1 · 开工指南
+# Altium PCB 中文 Skill 2.2 · 开工指南
 
 用于 Codex，配合你已有的 Altium Designer 和 InteractiveHtmlBomForAD。可以从一句板卡需求、一个元件手册、一套已有工程或一份贴片图开始。
 
@@ -20,7 +20,7 @@ $skills = Join-Path $HOME '.agents\skills'
 $target = Join-Path $skills 'altium-pcb'
 if (Test-Path -LiteralPath $target) { throw '已有 altium-pcb，请检查并备份原版本' }
 New-Item -ItemType Directory -Force -Path $skills | Out-Null
-Expand-Archive -LiteralPath '.\altium-pcb-v2.1.zip' -DestinationPath $skills
+Expand-Archive -LiteralPath '.\altium-pcb-v2.2.zip' -DestinationPath $skills
 Test-Path -LiteralPath (Join-Path $target 'SKILL.md')
 ```
 
@@ -37,6 +37,10 @@ Test-Path -LiteralPath (Join-Path $target 'SKILL.md')
 **整板布局**　可提供板框、结构图、STEP、网表、器件封装及固定件要求。资料不全时先做分区。
 
 > $altium-pcb 给这块带 USB、采样前端和无线模组的板做布局。把连接器、孔、天线窗口和外壳位置定下来，比较主控朝向，逐脚摆去耦，检查模拟区的热源和回流。给我一张有基准的顶底面布局草图和最难通道的试布记录。改动后查固定坐标和探针可达性。
+
+**布线和丝印复核**　可提供走线端点与焊盘数据、顶底面丝印和阻焊、网表与排针针表。只有截图时先给局部建议。
+
+> $altium-pcb 把关键走线整理到最短可行路径。先沿芯片焊盘中心直出一段，普通信号按规则取宽，电源优先等宽引出。检查多余折角、偏移和缩颈，按电流比较并孔和加大孔径。逐点检查测试点、调试过孔和排针功能丝印，列出漏标、错针、装后遮挡及复测依据。
 
 **电源芯片与走线**　提供芯片完整型号及后缀、工作电压、持续与峰值负载和板厂叠层。有板子时附局部铜层及相邻参考层。
 
@@ -63,18 +67,24 @@ py -3 -X utf8 scripts/new_project.py "D:\PCB\RadioBoard" --rev A --variant Base 
 py -3 -X utf8 scripts/plan_review.py --topics "power,mcu,usb,bus,rf"
 py -3 -X utf8 scripts/check_nets.py assets/nets/expected.csv assets/nets/actual.net
 py -3 -X utf8 scripts/check_placement.py assets/placement/example/constraints.csv assets/placement/example/actual.csv
+py -3 -X utf8 scripts/check_routing.py assets/routing/example/pads.csv assets/routing/example/tracks.csv
+py -3 -X utf8 scripts/via_calc.py --span-mm 1.6 --plating-um 20 --temp-c 80 --current-a 3 --via 0.20 1 --via 0.20 2 --via 0.30 1
+py -3 -X utf8 scripts/check_silkscreen.py assets/silkscreen/example/expected.csv assets/silkscreen/example/actual.csv
+py -3 -X utf8 scripts/check_silkscreen.py --html assets/silkscreen/example/demo.html
 py -3 -X utf8 scripts/check_power_path.py assets/power/example/path.csv --current-a 2 --copper-c 85 --budget-mv 40
 py -3 -X utf8 scripts/check_keepout.py assets/clearance/good
 py -3 -X utf8 scripts/check_s11.py assets/rf/demo.s1p --band-mhz 2400 2500 --limit-db -10 --max-step-mhz 25
 ```
 
-第一条会在指定位置建立新目录，已存在则拒绝覆盖。第二条只读显示组合检查清单。其余命令使用合成数据。压降示例故意超标，预期往返 44.53 mV，返回 1。开工时按实际任务选择 `power` 电源、`mcu` 主控、`usb`、`bus` 总线、`analog` 模拟、`rf` 天线射频。通用项自动加入，`all` 选全部 57 项。默认含 24 项通用检查、布局分组表和坐标表。含 power 时加入换流和压降表，含 rf 时加入净空和射频记录表。示例数据单独保存。
+第一条会在指定位置建立新目录，已存在则拒绝覆盖。第二条只读显示组合检查清单。其余命令使用合成数据。压降示例故意超标，预期往返 44.53 mV，返回 1。开工时按实际任务选择 `power` 电源、`mcu` 主控、`usb`、`bus` 总线、`analog` 模拟、`rf` 天线射频。通用项自动加入，`all` 选全部 71 项。默认含 38 项通用检查及布局、坐标、布线、过孔和丝印表。含 power 时加入换流和压降表，含 rf 时加入净空和射频记录表。示例数据单独保存。
 
 | 要解决的问题 | 读哪份说明 |
 |---|---|
 | 如何画图、选外围件、审电路 | [原理图设计](references/schematic.md) · [分电路实例](references/circuits.md) · [电气计算](references/calculations.md) |
 | 如何查端点接错、走线修改丢支路 | [网表比较](references/netcheck.md) · [AD 改板流程](references/ad-review.md) |
 | 如何摆元件、试密脚扇出、检查固定坐标 | [整板布局](references/placement.md) · [坐标与去耦](references/placement-check.md) |
+| 如何居中直出、比较线长、核对过孔 | [布线与转角](references/routing.md) · [并孔和增径](references/power-vias.md) |
+| 测试点、调试孔和排针有无功能标注 | [逐针丝印核查](references/silkscreen.md) |
 | 电源芯片摆放与走线怎么核对 | [五款原厂实例](references/power-layout.md) · [供电回程与窄颈定位](references/power-path.md) |
 | 如何定天线位置、各层和壳内净空 | [天线类型与 AD 操作](references/antenna.md) · [坐标与立体包络检查](references/keepout.md) |
 | 如何初算线宽、选匹配元件、读 VNA 文件 | [射频与 L 型匹配](references/rf.md) · [S11 复核](references/s11.md) |

@@ -36,7 +36,7 @@ def create(root, rev, variant, chosen):
         shutil.copyfile(src, pin_template / src.name)
     save(rows, release / "checks.csv")
     shutil.copyfile(ASSETS / "nets/endpoints.csv", release / "expected.csv")
-    folders = ["placement"]
+    folders = ["placement", "routing", "silkscreen"]
     if "power" in chosen:
         folders.append("power")
     if "rf" in chosen:
