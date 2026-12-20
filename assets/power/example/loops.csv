@@ -1,0 +1,2 @@
+Rail,Ref,Topology,Mode,Transition,StateAPath,StateBPath,CommutationPath,HF_Cap_Pads,SwitchNode,ReturnPath,BootOrGate,SensePlus,SenseMinus,NoisyCopper,NoGoRegion,SourceFigure,ADView,Validation,Status
+3V3,U1 TPS62160 DSG,同步 Buck,正向连续导通,高侧至低侧,C1+ → VIN2 → 上管 → SW7 → L1 → 输出 → PGND1 → C1−,PGND1 → 下管 → SW7 → L1 → 输出 → PGND1,C1+ → VIN2 → 上管 → SW7 → 下管反向差分支路 → PGND1 → C1−,C1+ 与 C1−,SW7 至 L1 输入端,PGND1 至 C1−,内部驱动,VOS6 自 C2+ 单独引出且分压上端取输出,分压下端至 AGND4,SW7 铜及 L1,FB 与分压避开开关区,TI SLVSAM2E 图 42 及 ADI AN-139 图 1,示例无实板,待复核两端去回铜并测启动与阶跃,待验证

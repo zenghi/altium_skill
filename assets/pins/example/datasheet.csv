@@ -1,0 +1,8 @@
+Pad,Name,ExpectedPin
+1,VCC,
+2,DATA,
+3,NC,
+4,GND,
+5,EP,EP
+S,SHIELD,
+S,SHIELD,

@@ -1,0 +1,89 @@
+# Altium PCB 中文 Skill 2.1 · 开工指南
+
+用于 Codex，配合你已有的 Altium Designer 和 InteractiveHtmlBomForAD。可以从一句板卡需求、一个元件手册、一套已有工程或一份贴片图开始。
+
+## 安装或升级
+
+本版保留 `$altium-pcb` 调用名。上一版用户先将旧文件夹移动到所有 `.agents/skills` 目录以外留档，再解压新版。已有项目不需重建。保留自定义库、规则和项目资料，先检查本地修改再合并。
+
+把压缩包内的整个 `altium-pcb` 文件夹放到以下任一位置，任选一种，避免重复安装。
+
+- 所有项目共用，放在 `%USERPROFILE%\.agents\skills\altium-pcb\`。
+- 只在某个工程使用，放在 `<工程根目录>\.agents\skills\altium-pcb\`。
+
+最终应能看到 `altium-pcb\SKILL.md`，旁边有 `agents`、`assets`、`references` 和 `scripts`。不要多套一层同名目录。在 Codex 新会话中输入 `$altium-pcb` 选择，未出现时重启客户端。也可以先把整个文件夹放在工作区，直接指示 Codex “读取 altium-pcb/SKILL.md 并按其中流程工作”。参见 [Codex 官方安装位置](https://developers.openai.com/codex/skills/)。
+
+Windows 上可在**压缩包所在目录**打开 PowerShell 执行以下命令，已有同名安装时先保留旧版。
+
+```powershell
+$skills = Join-Path $HOME '.agents\skills'
+$target = Join-Path $skills 'altium-pcb'
+if (Test-Path -LiteralPath $target) { throw '已有 altium-pcb，请检查并备份原版本' }
+New-Item -ItemType Directory -Force -Path $skills | Out-Null
+Expand-Archive -LiteralPath '.\altium-pcb-v2.1.zip' -DestinationPath $skills
+Test-Path -LiteralPath (Join-Path $target 'SKILL.md')
+```
+
+## 直接复制到 Codex
+
+**从头做板**　把下例换成自己的参数。没有定下来的内容可留空。
+
+> $altium-pcb 帮我开工做一块 24 V 输入、5 V 1 A 输出的控制板，带 RS-485、调试口和状态灯，板框 60 × 40 mm。先检查当前目录，在新目录 Control 建立 Rev A 资料。先算电源，列保护方案、连接器针表、核心料号和待核项，给出原理图分图、首个电路单元、层叠方案与布局顺序。最终用 InteractiveHtmlBomForAD 做双面贴片图。
+
+**原理图专项**　可从厂家手册、原理图 PDF、原生工程或网表开始。
+
+> $altium-pcb 按评审模式检查这份原理图，先查供电和复位，再查电压域、启动绑带、I²C 上拉、ADC 采样和选装变体。逐项给图页、位号、脚号、最坏值、出处和复测办法。把我给的预期端点和实际 .Net 对比。
+
+**整板布局**　可提供板框、结构图、STEP、网表、器件封装及固定件要求。资料不全时先做分区。
+
+> $altium-pcb 给这块带 USB、采样前端和无线模组的板做布局。把连接器、孔、天线窗口和外壳位置定下来，比较主控朝向，逐脚摆去耦，检查模拟区的热源和回流。给我一张有基准的顶底面布局草图和最难通道的试布记录。改动后查固定坐标和探针可达性。
+
+**电源芯片与走线**　提供芯片完整型号及后缀、工作电压、持续与峰值负载和板厂叠层。有板子时附局部铜层及相邻参考层。
+
+> $altium-pcb 复核 TPS62160 DSG 的 12 V 转 3.3 V 电路。按照原厂引脚和参考布局，先画高侧和低侧两态，告诉我 C1 方向、地回程、SW、电感、VOS 和 FB 分别怎么摆怎么走。再核压降、启动、尖峰与散热。缺图的项目标待核。
+
+**天线与射频**　优先提供完整料号、天线位置、板框、层叠和外壳结构。已有 VNA 数据时附原始 .s1p 与校准说明。
+
+> $altium-pcb 做一块 ESP32-S3 无线采集板，USB-C 供电，带 I²C 传感器。先比较自带 PCB 天线和外接天线模组。给出原理图、分层净空、壳内电池与螺钉的限制、装机测试计划。只有主板确实有射频馈线时才求阻抗与线宽。
+
+**建库**　把手册、STEP 和目标库放在工作区。
+
+> $altium-pcb 根据这份手册和模型建库。先核对完整料号与封装后缀，给出 SchLib 引脚、Pin Map、PcbLib 焊盘坐标和孔槽参数、阻焊与钢网方案、1 脚标记、吸取原点和 STEP 对齐步骤。逐脚核对后列出待实测尺寸。
+
+**投板前检查**　可先只提供 HTML。拿到批准的装配基准、实装 BOM 与坐标后再做交叉核对。
+
+> $altium-pcb 审查当前目录 Rev B 的量产变体。读取 InteractiveHtmlBomForAD 导出的 HTML，核对顶底面、漏件、DNP、手焊、混料和坐标。按严重度给出位号、影响、改法与复测证据，未验证项单列。
+
+## 可直接运行的工具
+
+以下从 Skill 目录运行。Codex 可替你执行，无需手动建立表格。Windows 示例使用 Python 启动器，其他系统可把 `py -3 -X utf8` 换成 `python3`。
+
+```powershell
+py -3 -X utf8 scripts/new_project.py "D:\PCB\RadioBoard" --rev A --variant Base --topics "power,mcu,usb,bus,rf"
+py -3 -X utf8 scripts/plan_review.py --topics "power,mcu,usb,bus,rf"
+py -3 -X utf8 scripts/check_nets.py assets/nets/expected.csv assets/nets/actual.net
+py -3 -X utf8 scripts/check_placement.py assets/placement/example/constraints.csv assets/placement/example/actual.csv
+py -3 -X utf8 scripts/check_power_path.py assets/power/example/path.csv --current-a 2 --copper-c 85 --budget-mv 40
+py -3 -X utf8 scripts/check_keepout.py assets/clearance/good
+py -3 -X utf8 scripts/check_s11.py assets/rf/demo.s1p --band-mhz 2400 2500 --limit-db -10 --max-step-mhz 25
+```
+
+第一条会在指定位置建立新目录，已存在则拒绝覆盖。第二条只读显示组合检查清单。其余命令使用合成数据。压降示例故意超标，预期往返 44.53 mV，返回 1。开工时按实际任务选择 `power` 电源、`mcu` 主控、`usb`、`bus` 总线、`analog` 模拟、`rf` 天线射频。通用项自动加入，`all` 选全部 57 项。默认含 24 项通用检查、布局分组表和坐标表。含 power 时加入换流和压降表，含 rf 时加入净空和射频记录表。示例数据单独保存。
+
+| 要解决的问题 | 读哪份说明 |
+|---|---|
+| 如何画图、选外围件、审电路 | [原理图设计](references/schematic.md) · [分电路实例](references/circuits.md) · [电气计算](references/calculations.md) |
+| 如何查端点接错、走线修改丢支路 | [网表比较](references/netcheck.md) · [AD 改板流程](references/ad-review.md) |
+| 如何摆元件、试密脚扇出、检查固定坐标 | [整板布局](references/placement.md) · [坐标与去耦](references/placement-check.md) |
+| 电源芯片摆放与走线怎么核对 | [五款原厂实例](references/power-layout.md) · [供电回程与窄颈定位](references/power-path.md) |
+| 如何定天线位置、各层和壳内净空 | [天线类型与 AD 操作](references/antenna.md) · [坐标与立体包络检查](references/keepout.md) |
+| 如何初算线宽、选匹配元件、读 VNA 文件 | [射频与 L 型匹配](references/rf.md) · [S11 复核](references/s11.md) |
+| 外部 Skill 如何整合 | [八个仓库及采用范围](references/sources.md) |
+
+## 第一次运行的预期
+
+新板会有 `START.md`、`AD/`、`Library/`、`Review/`、`Outputs/`。设计依据、逐脚记录与变体清单放在 Review。正式图纸和导出按修订及变体区分。先看 [开工模板](assets/project/START.md)、[封装与 3D](references/library.md)、[贴片图操作](references/ibom.md) 和 [装配对账](references/assembly.md)。
+
+在能运行 Python 3.9+ 的机器上，Codex 可直接调用配套工具，无第三方依赖。手动自测可在 Skill 目录执行 `py -3 -X utf8 -B scripts/selftest.py`。内附两个版本的合成样本和故障测试，不包含真实生产资料或第三方插件。
+
+**能力边界**　这是 Codex 工作流和检查工具。AD 原生编辑、运行插件、ERC、DRC 及 3D 实机验证需要相应的 Windows AD 环境与可用操作权限。未连接时仍能完成设计计算、工程资料、可执行操作步骤以及已有导出物的核对。交互贴片图用于辅助装配，生产放行要回到同版源工程、正式输出和实际复核证据。

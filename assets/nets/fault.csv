@@ -1,0 +1,9 @@
+Net,Designator,Pin
+3V3,J1,1
+3V3,U1,1
+GND,C1,1
+GND,J1,2
+GND,U1,2
+GND,C1,2
+TX,U1,3
+TX,J1,3

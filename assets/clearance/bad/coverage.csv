@@ -1,0 +1,21 @@
+﻿Layer,Kind,Count,Source
+L1,FILL,0,虚构分层对象清单 A
+L1,TRACK,2,虚构分层对象清单 A
+L1,VIA,1,虚构分层对象清单 A
+L1,PAD,0,虚构分层对象清单 A
+L2,FILL,1,虚构分层对象清单 A
+L2,TRACK,0,虚构分层对象清单 A
+L2,VIA,1,虚构分层对象清单 A
+L2,PAD,0,虚构分层对象清单 A
+L3,FILL,1,虚构分层对象清单 A
+L3,TRACK,0,虚构分层对象清单 A
+L3,VIA,1,虚构分层对象清单 A
+L3,PAD,0,虚构分层对象清单 A
+L4,FILL,0,虚构分层对象清单 A
+L4,TRACK,0,虚构分层对象清单 A
+L4,VIA,1,虚构分层对象清单 A
+L4,PAD,1,虚构分层对象清单 A
+SPACE,COMPONENT,1,虚构结构件清单 A
+SPACE,BATTERY,1,虚构结构件清单 A
+SPACE,CASE,1,虚构结构件清单 A
+SPACE,SCREW,1,虚构结构件清单 A

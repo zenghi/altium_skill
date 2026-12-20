@@ -1,0 +1,4 @@
+﻿Zone,Mode,Layers,Forbid,XMin,XMax,YMin,YMax,ZMin,ZMax,Source
+ANT_CU,XY,BOARD,COPPER,12,20,0,5,-,-,虚构天线图 A 图2
+ANT_PARTS,XY,SPACE,COMPONENT,12,20,0,5,-,-,虚构天线图 A 图2
+ANT_SPACE,XYZ,SPACE,CASE|SCREW|BATTERY,12,20,0,5,-4,6,虚构结构图 A 图3

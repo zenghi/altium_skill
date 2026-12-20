@@ -1,0 +1,8 @@
+Leg,Segment,From,To,Kind,Length_mm,Width_mm,Thickness_um,Hot_mOhm,Source
+OUT,F1,U1.OUT,P1,CU,13,2,35,,示例 L1 供电干线
+OUT,F2,P1,J2.1,CU,3,0.25,35,,示例 L1 焊盘入口窄颈
+OUT,F3,J2.1,LOAD.VDD,R,,,,3,示例正端接触热态电阻
+RET,B1,LOAD.GND,J2.2,R,,,,3,示例回流接触热态电阻
+RET,B2,J2.2,V1.TOP,CU,2,1,35,,示例 L1 回流段
+RET,B3,V1.TOP,V1.BOT,R,,,,0.7,示例过孔热态等效值
+RET,B4,V1.BOT,U1.GND,CU,14,3,35,,示例 L4 回流干线

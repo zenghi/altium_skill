@@ -1,0 +1,9 @@
+! SYNTHETIC sweep for check_s11.py only. No PCB, antenna or VNA data.
+# MHz S DB R 50
+2375 -7 50
+2400 -11 30
+2425 -15 20
+2450 -20 0 ! Lowest sampled S11 in the example band.
+2475 -14 -30
+2500 -12 -45
+2525 -8 -60

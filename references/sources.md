@@ -1,0 +1,30 @@
+# 2.1 版整合说明
+
+这套工作流为 Altium Designer 与 InteractiveHtmlBomForAD 编写。参考下列公开项目的工程方法，检查脚本、表格和示例单独实现。没有安装、执行或打包这些第三方 Skill、EDA 插件、Gerber 和仿真环境。资料核对日期为 2026-12-20。
+
+| 参考项目与阅读位置 | 采用的做法 | 本版本中的变化 |
+|---|---|---|
+| [pyl312/pcb-knowledge-agent](https://github.com/pyl312/pcb-knowledge-agent/tree/520aa88857800a600cb3229bfc8223d1f6255095) 的 knowledge、agent/retrieval.py、首个 LDO 案例及 [DC-DC 回路](https://github.com/pyl312/pcb-knowledge-agent/blob/520aa88857800a600cb3229bfc8223d1f6255095/knowledge/power/power-dcdc-loop-001.md) | 设计前找适用规则，设计后用反例与同一判据复查 | [检查库](../assets/knowledge/checks.csv) 组合多个模块，按目标、证据和实测归档。保留明确待核项，不移植嘉立创 EDA 命令 |
+| [Daiwei191413/altium17-pcb-workflow](https://github.com/Daiwei191413/altium17-pcb-workflow/tree/1efb0cc5ed116dc3ea36d932dd21ed0db6651416) 的 SKILL、rf-evb-review、routing-cleanup、netlist_diff | 预期端点、改线中途搭接、射频过渡与地回路、交接证据 | [改版复核](ad-review.md) 对 AD 26 约束和多份网表分别处理。保留未接脚和独立铜岛，拒绝含混导入 |
+| [Keitark/pcba-design-skills](https://github.com/Keitark/pcba-design-skills/tree/d41e9996f052016727403236cf0f7476f8f23a1b/.agents/skills) 的 design-and-review-circuit、schematic-humanizer、pcb-layout-review | 可读性和电气正确性分开，先看状态和可布性 | [原理图](schematic.md) 增加关电 SPI 和 ADC 例，板上先试密脚逃线，核插接和运动包络 |
+| [ScottJeong/altium-claude-skills](https://github.com/ScottJeong/altium-claude-skills/tree/586ca3db7a9ee3dc5935c38a0a89c7704b6b6b1f) 的 altium-schematic-review、altium-pcb-placement | 先查多部件、内部拉阻和实际引脚。对比器件朝向 | [电路审查](schematic.md) 用电气表复判。机械和零度按实物和插合图验证 |
+| [lpp12138/ee-design-skills 的 ee-rf](https://github.com/lpp12138/ee-design-skills/blob/9f5493300b3d6ad112d7271d7f4736b7111e8cd2/ee-rf/SKILL.md) | 分清端口、参考面、去嵌和测量结果的适用范围 | [射频](rf.md) 区分芯片匹配、均匀段、天线和整机。接收已校准的单端口数据 |
+| [Arctic2520/lceda-antenna-design](https://github.com/Arctic2520/lceda-antenna-design/blob/f66f46f6a4645ec5adfd405d601fefd1089d4d3f/SKILL.md) 的天线样板、优化与扫参复核 | 比较改板前后、直连与匹配、频带最差值和复算稳定性 | [匹配与实测](rf.md) 在原始采样点回代 LC 候选与公差端点，未移植全波仿真或自动绘板 |
+
+## 2.1 增补的整板与电源经验
+
+| 参考位置 | 采用的做法 | 在本版中的应用 |
+|---|---|---|
+| [ChengminLi/AI-PCB-layout](https://github.com/ChengminLi/AI-PCB-layout/blob/e1b9a64ac9ac306647fa30094932fb792d17e373/power-pcb-design/references/electrical-layout.md) 的电源布局 | 比较两状态、分开换流与驱动回路、双端 Kelvin 采样 | [五款芯片实例](power-layout.md) 逐一核对厂商图号、不同地脚和取样点。闭环和开关区以实际铜层复核 |
+| [studio-edul/pcb-layout-skill](https://github.com/studio-edul/pcb-layout-skill/blob/62921624db3dffdb0afa097f6b270f68acde3c4d/skills/pcb-layout-design/SKILL.md) 与 [power_thermal](https://github.com/studio-edul/pcb-layout-skill/blob/62921624db3dffdb0afa097f6b270f68acde3c4d/skills/pcb-layout-design/references/power_thermal.md) | 分面估算占用、器件近邻、热源和锁定基线 | [整板布局](placement.md) 把禁区、最窄通道、器件朝向和重摆后的坐标复核放到试布阶段 |
+| [lpp12138/ee-design-skills 的 ee-power-emi](https://github.com/lpp12138/ee-design-skills/blob/9f5493300b3d6ad112d7271d7f4736b7111e8cd2/ee-power-emi/references/rail.md) | 分开稳态、瞬态和纹波测量窗口 | [压降计算](power-path.md) 沿实际供电和回程分段，留出动态偏差、带宽和温度验证 |
+
+两张表共涉及八个公开项目。统一的回路边长、占用率、温升或避让距离无法覆盖不同芯片、工艺与装机状态。模板保留项目依据，合成案例的门限只用于重现实验。
+
+## 资料优先级
+
+- **元件和原理图**以当前订购后缀的手册、电气保证值、勘误和对应参考板为依据。参见 [TI、ST、乐鑫算例](circuits.md)、[数字与 ADC 反例](schematic.md) 和 [I²C 计算](calculations.md)。
+- **板层和净空**按厂商具体天线、评估板、主板和装机边界核查。[天线指南](antenna.md) 列出乐鑫、TI、Johanson、Taoglas、u-blox 和 NXP 的图号与链接。
+- **工具行为**按安装版本和实际导出确认。AD 当前操作见 [设计与发布](design.md)。贴片图沿用上一版核过的 [InteractiveHtmlBomForAD 两个快照](ibom.md)。其他分支先用小板核对分组、字段、过滤及底面逻辑。
+
+外部项目的测试成绩、仿真结果和许可证声明仅适用于其各自仓库。本版离线测试使用自带合成样例，不代表用户的板已经通过 AD 验证、制板或无线性能测试。

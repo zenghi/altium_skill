@@ -1,0 +1,11 @@
+﻿Object,Kind,Layers,XMin,XMax,YMin,YMax,ZMin,ZMax,Source
+FEED1,TRACK,L1,15.8,16.2,4,7,-,-,虚构板 L1 段01
+CLK1,TRACK,L1,11,12,2,3,-,-,虚构板 L1 段02
+GND2,FILL,L2,4,18,4.9,10,-,-,虚构板 L2 区01
+VCC3,FILL,L3,4,11,0,10,-,-,虚构板 L3 区01
+V1,VIA,L1|L2|L3|L4,19.7,20.8,2,2.6,-,-,虚构板通孔01
+TP1,PAD,L4,12.2,12.7,1,1.5,-,-,虚构板 L4 盘01
+U1,COMPONENT,SPACE,17,18,4.5,7,0,1,虚构板顶面 U1
+BAT1,BATTERY,SPACE,13,14,1,3,6,9,虚构结构图 电池包络
+BOSS1,CASE,SPACE,10,12.5,3,4,-2,0,虚构结构图 外壳凸台
+SCR1,SCREW,SPACE,19.8,22,3,4,-3,5,虚构结构图 螺钉头与杆

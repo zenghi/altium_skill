@@ -1,0 +1,5 @@
+Designator,Footprint,Center X,Center Y,Layer,Rotation
+U1,SOIC8,12.5mm,9.0mm,TopLayer,90
+C1,C0603_IN,10mm,12mm,Top,0
+C2,C0603_IN,20mm,12mm,T,180
+D1,SOD123,3mm,4mm,Bottom,270

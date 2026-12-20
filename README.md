@@ -1,0 +1,42 @@
+# Altium PCB 中文 Skill
+
+**v2.1**　用于 Codex 和 Altium Designer。输入板卡需求、器件手册或已有工程，从原理图和封装开始，检查布局、供电、射频与装配数据。贴片图沿用 [InteractiveHtmlBomForAD](https://github.com/lianlian33/InteractiveHtmlBomForAD)。
+
+[安装与提示词](QUICKSTART.md) · [Skill 入口](SKILL.md) · [57 项检查清单](assets/knowledge/checks.csv) · [参考资料与适用范围](references/sources.md)
+
+## 开工
+
+将含 `SKILL.md` 的目录命名为 `altium-pcb`，放到 `~/.agents/skills/` 或项目的 `.agents/skills/`。从 GitHub 下载源码 ZIP 时，先找到真正含有 `SKILL.md` 的那一层目录。已有版本先备份。新开 Codex 会话，输入以下需求并换成自己的参数。
+
+> $altium-pcb 做一块 12 V 输入的无线采集板，3.3 V 供电，有 USB、SPI 存储和模拟输入。先看当前目录的手册与结构图，算电源和采样误差，给首个单元的逐脚接线。画顶底面分区，比较主控朝向，先试电源换流和最难的通道，核天线与机壳净空。最后按变体导出并核对交互贴片图。
+
+第一轮会生成设计依据、计算和摆放方案。接入 Windows 上的 AD 且具备相应操作能力时可继续原生编辑和导出。只有离线资料时，可核对导出物、计算与设计记录，AD 操作单独标记待验证。
+
+## 先用一个布局问题试试
+
+![采集板顶视分区示意，四根 SPI 线需要 1.00 mm 通道，示例中仅有 0.86 mm](assets/placement/example/floorplan.svg)
+
+这块虚构采集板的 USB 连接器已经固定。按实际引脚组的去向比较四种摆法，先试主控逆时针 270°。下方的测试焊盘让 SPI 通道少了 0.14 mm。移开它之后，还要复查探针可达性、回流与真实扇出。详见[摆放推导](references/placement.md)和[分组记录](assets/placement/example/layout.csv)。
+
+## 设计和审查
+
+| 任务 | 可以交付的内容 |
+|---|---|
+| [原理图](references/schematic.md) · [电路实例](references/circuits.md) · [端点比较](references/netcheck.md) | 分页、逐脚连接、启动和掉电状态、最坏值计算、网表差异 |
+| [封装与 3D](references/library.md) · [引脚核对](references/pins.md) | SchLib 与 PcbLib 映射、焊盘与工艺层、STEP 对齐和结构核查 |
+| [整板布局](references/placement.md) · [坐标检查](references/placement-check.md) | 固定件、主控朝向、去耦两端、密脚试布、热源、双面装配和测试空间 |
+| [电源芯片布线](references/power-layout.md) · [往返压降](references/power-path.md) | 同步和异步 Buck、Boost、四开关升降压、LDO 五款实例，逐一核换流、驱动、采样与温升 |
+| [天线](references/antenna.md) · [射频与阻抗](references/rf.md) · [S11](references/s11.md) | 分层及机壳净空、馈线参考面、微带与 GCPW 初算、匹配候选和 VNA 全频带复核 |
+| [AD 工程与发布](references/design.md) · [交互贴片图](references/ibom.md) · [装配对账](references/assembly.md) | 规则、ECO、DRC 与 CAM 核查流程，按位号核 HTML、BOM、装配面、DNP 和贴片坐标 |
+
+## 离线自测
+
+只需 Python 3.9 及以上版本的标准库。在本目录运行以下命令。Windows 上可将 `python` 换成 `py -3 -X utf8`。
+
+```sh
+python -B scripts/selftest.py
+python -B scripts/plan_review.py --topics power,mcu,usb,analog,rf
+python -B scripts/check_placement.py assets/placement/example/constraints.csv assets/placement/example/actual.csv
+```
+
+[开工指南](QUICKSTART.md) 提供生成新项目目录、比对网表和计算压降的命令。模板及测试使用合成数据，不含客户项目、Altium 软件或第三方插件。工具根据所给数据做局部检查。量产前仍需用具体料号手册、板厂叠层与工艺、AD 工程、实际装配文件和实测结果确认。

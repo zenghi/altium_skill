@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="690" viewBox="0 0 1180 690" role="img" aria-labelledby="title desc">
+<title id="title">采集板的分区与通道试算</title>
+<desc id="desc">虚构的七十乘四十五毫米采集板顶视规划。主控逆时针旋转二百七十度，USB 在上，模拟输入在左，晶体在右，SPI 在下。四线通道少零点一四毫米。</desc>
+<defs>
+  <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse" x="70" y="148">
+    <path d="M0 0H50 M0 0V50" stroke="#c5dfd4" stroke-width="1.6" fill="none"/>
+  </pattern>
+  <pattern id="block" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <path d="M0 0V9" stroke="#b8c3ca" stroke-width="4"/>
+  </pattern>
+  <style>
+    text{font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fill:#19314a;font-size:18px}
+    .h{font-weight:700;font-size:28px}
+    .s{font-size:16px}
+    .w{fill:white;font-weight:700}
+    .dim{fill:#4c6374;font-size:16px}
+    .small{font-size:14px}
+    .number{font-family:"DejaVu Sans Mono",monospace;font-weight:bold}
+  </style>
+</defs>
+<rect width="1180" height="690" rx="20" fill="#f8fafb"/>
+<text x="55" y="57" class="h">采集板布局试验</text>
+<text x="55" y="92" class="dim">顶视图  /  左下角原点  /  网格 5 mm  /  器件框只表示相对位置</text>
+<text x="1120" y="58" text-anchor="end" style="font-size:18px;letter-spacing:2px;fill:#136f65;font-weight:bold">ALTIUM PCB   ·   2.1</text>
+<rect x="70" y="148" width="700" height="450" rx="15" fill="#e2f2ea" stroke="#317f68" stroke-width="2.5"/>
+<rect x="70" y="148" width="700" height="450" rx="15" fill="url(#grid)"/>
+<g fill="#fff" stroke="#549681" stroke-width="3">
+<circle cx="100" cy="178" r="10"/><circle cx="740" cy="178" r="10"/><circle cx="100" cy="568" r="10"/><circle cx="740" cy="568" r="10"/>
+</g>
+<g fill="none" stroke="#607981" stroke-width="1.5">
+<path d="M70 611V634 M70 623H770 M770 611V634 M45 148V598 M33 148H56 M33 598H56"/>
+</g>
+<text x="420" y="649" text-anchor="middle" class="dim">70 mm  ·  +X →</text>
+<text transform="translate(30 373) rotate(-90)" text-anchor="middle" class="dim">45 mm  ·  +Y →</text>
+<text x="68" y="653" class="dim">(0, 0)</text>
+<g text-anchor="middle">
+<text x="420" y="133" class="s">插合面中心 (35, 45)</text>
+<path d="M412 194V315 M428 194V315" stroke="#267eaf" stroke-width="6"/>
+<rect x="356" y="148" width="128" height="58" rx="5" fill="#286489"/>
+<text x="420" y="183" class="w">J1  USB</text>
+<rect x="385" y="222" width="70" height="33" fill="#32749c" rx="6"/>
+<text x="420" y="245" class="s w">TVS</text>
+<text x="504" y="289" class="s" style="fill:#185881">差分通道</text>
+<path d="M115 378H358" stroke="#199485" stroke-width="12"/>
+<rect x="70" y="329" width="61" height="98" rx="5" fill="#08766b"/>
+<text x="100" y="385" class="w">J2</text>
+<rect x="158" y="348" width="139" height="61" rx="8" fill="#08766b"/>
+<text x="227" y="385" class="w">保护与前端</text>
+<text x="224" y="324" class="s" style="fill:#065b52">模拟采样</text>
+<path d="M480 368H546 M480 388H546" stroke="#7966a8" stroke-width="5"/>
+<rect x="538" y="348" width="123" height="60" rx="9" fill="#685293"/>
+<text x="599" y="385" class="w">Y1  晶体</text>
+<text x="605" y="435" class="s" style="fill:#5d4389">保持参考地</text>
+<path d="M394 438V516 M411 438V516 M429 438V516 M446 438V516" stroke="#ae6914" stroke-width="5"/>
+<rect x="345" y="307" width="150" height="142" rx="11" fill="#19314a"/>
+<text class="w" x="420" y="347">U1 主控</text>
+<text x="420" y="390" class="w number" style="font-size:33px">270°</text>
+<text x="420" y="424" class="s" style="fill:#cddfea">(35, 22)</text>
+<rect x="349" y="512" width="142" height="55" rx="8" fill="#915520"/>
+<text x="420" y="546" class="w">U2  SPI</text>
+<rect x="375" y="458" width="90" height="41" fill="#fce6d4" fill-opacity="0.35" stroke="#b94124" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="457" cy="479" r="10" fill="#c4462f" stroke="#fff" stroke-width="2"/>
+<path d="M469 479H530" stroke="#b94124" stroke-width="2"/>
+<text x="540" y="486" style="fill:#962c18" text-anchor="start">测试焊盘占道</text>
+</g>
+<rect x="802" y="148" width="342" height="450" rx="15" fill="#fff" stroke="#d6dfe4" stroke-width="2"/>
+<text x="832" y="192" style="font-size:23px;font-weight:bold">SPI 通道宽度</text>
+<text x="832" y="224" class="dim">四根同层单端线  ·  示例值</text>
+<g transform="translate(832 249)">
+<rect width="281" height="68" fill="#f7f7f4"/>
+<path d="M0 0H20V68H0Z M260 0H281V68H260Z" fill="url(#block)"/>
+<path d="M68 0V68 M116 0V68 M164 0V68 M212 0V68" stroke="#ae6914" stroke-width="24"/>
+<path d="M20 0V78 M260 0V78 M20 75H260" stroke="#526577" fill="none"/>
+</g>
+<text x="972" y="350" class="s" text-anchor="middle">需求 1.00 mm</text>
+<g class="dim">
+<text x="832" y="390">4 × 0.10 mm  线宽</text>
+<text x="832" y="423">3 × 0.10 mm  线间隙</text>
+<text x="832" y="456">2 × 0.15 mm  侧向净距</text>
+</g>
+<path d="M832 479H1114" stroke="#d6dfe4"/>
+<text x="832" y="515" style="font-size:20px;fill:#962c18;font-weight:bold">仅 0.86 mm，缺 0.14 mm</text>
+<text x="832" y="549" class="s">先移开测试点，再复核扇出、</text>
+<text x="832" y="575" class="s">参考层和探针可达性。</text>
+<text x="1126" y="650" text-anchor="end" class="dim">虚构案例  ·  未验证实际封装和铜层</text>
+</svg>

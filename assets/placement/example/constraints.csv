@@ -1,0 +1,5 @@
+Frame,Mode,RefA,PadA,RefB,PadB,Side,X_mm,Y_mm,PosTol_mm,Angle_deg,AngleTol_deg,Min_mm,Max_mm,Source
+DEMO_A_Base_BL_XR_YU_TOP_CCW,PLACE,J1,,,,F,5,10,0.10,0,1,,,示例机械图 A
+DEMO_A_Base_BL_XR_YU_TOP_CCW,PAIR,U1,1,C1,1,F,,,,,,,1.20,示例布局 VIN
+DEMO_A_Base_BL_XR_YU_TOP_CCW,PAIR,U1,2,C1,2,F,,,,,,,1.20,示例布局 PGND
+DEMO_A_Base_BL_XR_YU_TOP_CCW,PAIR,U1,3,R1,1,F,,,,,,2.5,,示例布局 SW 与 FB

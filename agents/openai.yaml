@@ -1,0 +1,6 @@
+interface:
+  display_name: "Altium PCB · 从原理图到贴片图"
+  short_description: "原理图、封装与 3D、整板布局、电源走线、天线匹配与交互贴片图"
+  default_prompt: "使用 $altium-pcb 检查当前资料，从最关键的电路单元开始。给出原理图连接、封装和分区摆放，先试电源换流、采样及回流。涉及无线时核实天线净空与阻抗，装配阶段用 InteractiveHtmlBomForAD 核对。"
+policy:
+  allow_implicit_invocation: true

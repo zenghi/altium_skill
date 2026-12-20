@@ -1,0 +1,4 @@
+Zone,RefOrGroup,InterfaceOrAnchor,Face,Orientation,Near,KeepAway,RoutingChannel,ReturnPath,HeatPath,ToolAccess,LockedReason,Source,TrialRoute,Evidence,Status
+上边接口,J1 和 TVS,USB 开口中心 (35 45) mm,F,插口向上,J1 信号脚至 TVS,保护前后段避免并行,至 U1 的差分对,入口放电路径和连续参考地,查线缆供电接点,插拔和卡扣,结构给定功能点,虚构采集板,待叠层与封装,无实板,待验证
+中心,U1,库原点候选 (35 22) mm,F,逆时针 270°,右侧晶体与逐脚去耦,左侧 ADC 避开开关区,上 USB 下 SPI,各电源与地脚就近闭合,核背面热源,保留调试口,未锁定,虚构采集板方向表,SPI 估算需 1.00 mm 仅剩 0.86 mm,见布局指南第 5 节,需调整
+下方,U2 与测试点,按 U1 的 SPI 引脚位置,F,引脚面向 U1,SPI 对端,探针勿堵扇出,先移测试焊盘再试通道,邻层完整参考地,查邻近电源铜,新探点核治具,未锁定,虚构采集板,待复查走线与测试覆盖,无实板,待验证
