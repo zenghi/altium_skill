@@ -46,7 +46,7 @@ class Workflow(unittest.TestCase):
         start = root / "START.md"
         self.assertIn("示例板 · R1 · 快速验证", start.read_text(encoding="utf-8"))
         self.assertIn("Mechanical 1", start.read_text(encoding="utf-8"))
-        for name in ("outline.csv", "models.csv", "layers.csv", "rlc.csv"):
+        for name in ("outline.csv", "models.csv", "layers.csv", "rlc.csv", "orientation.csv"):
             self.assertEqual((root / "Review" / name).read_bytes(), (ASSETS / "project" / name).read_bytes())
         self.assertEqual(list((root / "Library/Models/RLC").iterdir()), [])
         self.assertEqual((root / "Review/layer-plan.csv").read_bytes(),

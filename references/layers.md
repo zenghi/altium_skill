@@ -44,7 +44,7 @@
 
 ## 旧库迁移
 
-[指定的阻容感库说明](https://github.com/zenghi/AltiumDesigner_PcbLibrary/blob/d72edba9eb7e9f5e5062e6f080d5ae86d5c54483/README.md) 允许 M13 混放元件图形及 3D Body，旧 M14/M15 是一组顶底层。**不能直接把旧 M14 当底面模型，或把旧 M15 当庭院。**
+[历史阻容感库说明](https://github.com/zenghi/AltiumDesigner_PcbLibrary/blob/d72edba9eb7e9f5e5062e6f080d5ae86d5c54483/README.md) 允许 M13 混放元件图形及 3D Body，旧 M14/M15 是一组顶底层。**不能直接把旧 M14 当底面模型，或把旧 M15 当庭院。**
 
 - 保存旧库、测试板、层表和输出快照。在副本中清点对象类型、面别与用途。目标层已占用时先转存冲突图元到空闲临时层并保留映射，确认无遗漏才重配层对。不要清空原库或整层交换。
 - 保留真正的顶面 3D Body 在 M13，按所处面将本体线、装配方向、位号和尺寸拆入各自层对。未知图元逐个确认。依据实际焊盘重新检查庭院。原库只有 3D 的条目要另外建焊盘并按手册复核，见[阻容感核对](rlc.md)。

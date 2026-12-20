@@ -1,4 +1,4 @@
-# Altium PCB 中文 Skill 2.4 · 开工指南
+# Altium PCB 中文 Skill 2.5 · 开工指南
 
 用于 Codex，配合你已有的 Altium Designer 和 InteractiveHtmlBomForAD。可以从一句板卡需求、一个元件手册、一套已有工程或一份贴片图开始。
 
@@ -20,7 +20,7 @@ $skills = Join-Path $HOME '.agents\skills'
 $target = Join-Path $skills 'altium-pcb'
 if (Test-Path -LiteralPath $target) { throw '已有 altium-pcb，请检查并备份原版本' }
 New-Item -ItemType Directory -Force -Path $skills | Out-Null
-Expand-Archive -LiteralPath '.\altium-pcb-v2.4.zip' -DestinationPath $skills
+Expand-Archive -LiteralPath '.\altium-pcb-v2.5.zip' -DestinationPath $skills
 Test-Path -LiteralPath (Join-Path $target 'SKILL.md')
 ```
 
@@ -54,9 +54,9 @@ Test-Path -LiteralPath (Join-Path $target 'SKILL.md')
 
 > $altium-pcb 将板框和贯穿挖孔轮廓放在 Mechanical 1，核实 Board Shape、Board Cutout 和钻孔文件。导出 InteractiveHtmlBomForAD 时选机械 1 层，对照外形、内孔、缺口及最终 CAM。
 
-**层表和阻容感**　指定的三套标准库已有固定版本索引。原文件用于读取实际模型。
+**层表和阻容感**　封装和模型按[自有库与方向检查](references/orientation.md)处理。原文件用于读取实际模型。
 
-> $altium-pcb 按层表统一板和库，板尺寸放 M2，封装尺寸放 M21/M22。阻容感优先查 PCB_PassiveRes、PCB_PassiveCap、PCB_PassiveInd。按料号检查模型尺寸、焊盘与翻面，单列异常，保留旧库。
+> $altium-pcb 按层表统一板和库，板尺寸放 M2，封装尺寸放 M21/M22。所有封装及 3D 先用 zenghi/altium_lib，缺项才外查，核正负极和 1 脚。按料号检查模型尺寸、焊盘与翻面，单列异常，保留旧库。
 
 **建库**　把手册、已有 STEP 和目标库放在工作区。每个有实体的封装至少配一个简化模型。
 
@@ -75,7 +75,7 @@ py -3 -X utf8 scripts/new_project.py "D:\PCB\RadioBoard" --rev A --variant Base 
 py -3 -X utf8 scripts/plan_review.py --topics "power,mcu,usb,bus,rf"
 py -3 -X utf8 scripts/check_layers.py assets/layers/example/board.csv
 py -3 -X utf8 scripts/check_layers.py assets/layers/example/library.csv --library
-py -3 -X utf8 scripts/find_rlc.py RES_0603
+py -3 -X utf8 scripts/find_library.py RES_0603
 py -3 -X utf8 scripts/check_models.py assets/models/example/parts.csv assets/models/example/models.csv --rlc assets/models/example/rlc.csv
 py -3 -X utf8 scripts/check_nets.py assets/nets/expected.csv assets/nets/actual.net
 py -3 -X utf8 scripts/check_placement.py assets/placement/example/constraints.csv assets/placement/example/actual.csv
@@ -88,13 +88,13 @@ py -3 -X utf8 scripts/check_keepout.py assets/clearance/good
 py -3 -X utf8 scripts/check_s11.py assets/rf/demo.s1p --band-mhz 2400 2500 --limit-db -10 --max-step-mhz 25
 ```
 
-第一条会在指定位置建立新目录，已存在则拒绝覆盖。第二条只读显示组合检查清单。find_rlc 查询指定库的实际索引，其余示例使用合成数据。压降示例故意超标，预期往返 44.53 mV，返回 1。开工时按实际任务选择 `power` 电源、`mcu` 主控、`usb`、`bus` 总线、`analog` 模拟、`rf` 天线射频。通用项自动加入，`all` 选全部 80 项。默认含 47 项通用检查及机械层目标表、板与封装库清点表、板框孔槽、阻容感标准登记、3D 登记、布局、坐标、布线、过孔和丝印表。含 power 时加入换流和压降表，含 rf 时加入净空和射频记录表。示例数据单独保存。
+第一条会在指定位置建立新目录，已存在则拒绝覆盖。第二条只读显示组合检查清单。find_library 查询指定库的实际索引，其余示例使用合成数据。压降示例故意超标，预期往返 44.53 mV，返回 1。开工时按实际任务选择 `power` 电源、`mcu` 主控、`usb`、`bus` 总线、`analog` 模拟、`rf` 天线射频。通用项自动加入，`all` 选全部 83 项。默认含 50 项通用检查及机械层目标表、板与封装库清点表、板框孔槽、阻容感标准登记、3D 登记、布局、坐标、布线、过孔和丝印表。含 power 时加入换流和压降表，含 rf 时加入净空和射频记录表。示例数据单独保存。
 
 | 要解决的问题 | 读哪份说明 |
 |---|---|
 | 如何用 Mechanical 1 保存外形和挖孔 | [机械层约定](references/mechanical.md) · [插件板框选项](references/ibom.md) |
 | 机械层怎么配对、尺寸和装配图怎么出 | [M1 至 M34 层表与迁移](references/layers.md) |
-| 电阻、电容、电感哪些 3D 可以优先用 | [指定三库的版本和异常条目](references/rlc.md) |
+| 电阻、电容、电感哪些 3D 可以优先用 | [阻容感登记与历史三库](references/rlc.md) |
 | 如何检查封装漏模和生成简化 STEP | [封装建模](references/library.md) · [3D 登记及生成示例](references/models.md) |
 | 如何画图、选外围件、审电路 | [原理图设计](references/schematic.md) · [分电路实例](references/circuits.md) · [电气计算](references/calculations.md) |
 | 如何查端点接错、走线修改丢支路 | [网表比较](references/netcheck.md) · [AD 改板流程](references/ad-review.md) |

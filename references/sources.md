@@ -1,4 +1,6 @@
-# 2.4 版整合说明
+# 2.5 版整合说明
+
+当前首选源为 [zenghi/altium_lib 固定快照](https://github.com/zenghi/altium_lib/tree/18d912dfd7383c6296cdac320efdc57bf455d167)。[检索与方向核查](orientation.md)优先于下文历史库记录。索引从 22 个独立 PcbLib 提取，包含重复名称，未展开 IntLib。只记录候选，不代表逐件验收。
 
 这套工作流为 Altium Designer 与 InteractiveHtmlBomForAD 编写。参考下列公开项目的工程方法，检查脚本、表格和示例单独实现。没有安装、执行或打包这些第三方 Skill、EDA 插件、Gerber 和仿真环境。资料核对日期为 2026-12-20。
 

@@ -24,7 +24,7 @@ python scripts/test_models.py
 
 ## 阻容感优先取用标准模型
 
-按[指定三库和异常条目](rlc.md)查询。将来源单独登记在 `rlc.csv`，执行 `check_models.py parts.csv models.csv --rlc rlc.csv --standard`。在实际 PcbLib 和测试板上按[机械层表](layers.md)核实 M13/M14 层对与模型翻面。标准模型不能覆盖最大包络时记录偏差并补建。
+先按[自有库与方向验收](orientation.md)核实封装及模型。阻容感按[登记说明](rlc.md)执行 `check_models.py parts.csv models.csv --rlc rlc.csv`。仅旧三库使用 `--standard`。按[层表](layers.md)核 M13/M14 和翻面。
 
 ## 手册有尺寸但没有 STEP 时
 
