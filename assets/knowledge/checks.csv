@@ -9,6 +9,10 @@ SCH05,base,原理图,逐脚查 NC 和保留脚及外部激励,无驱动一律放
 SCH06,base,原理图,按单元核对版面和可读性,标签压线或分支假接点,导出整页及局部 PDF 并确认整理前后端点一致,schematic
 LIB01,base,封装,核完整料号后缀和映射,同脚数但不同编号或漏 EP,四表检查与实际 ECO 焊盘网络互证,pins
 LIB02,base,封装,按推荐焊盘图定义铜孔和开窗,钢网分窗仍叠整窗,回读各层并核总开口和通孔漏锡风险,library
+LIB03,base,封装,逐个实体封装建立匹配 STEP 或简化 3D Body,阻容或排针只有二维外形,按封装修订与实际料号比对 parts.csv 和 models.csv 并在库中逐个回读,models
+LIB04,base,结构,核对安装高度与突出特征并翻面复验,漏画插口定位柱或板下引脚,复测安装面及最坏包络并用整板 STEP 与外壳试装,library
+MEC01,base,板框,默认用 Mechanical 1 画板框与贯穿挖孔的闭合线弧,封装外框混入板边或仅画线未挖空,逐环核对 Board Shape 与 Board Cutout 并在 3D 中检查真实开窗,mechanical
+MEC02,base,制造,核对 Mechanical 1 与贴片图及板厂钻铣数据,漏选 Include Cutouts 或将刀路偏移当成品边缘,检查插件轮廓来源和内孔数量并叠合 CAM 与 PTH 及 NPTH 文件,mechanical
 LAY01,base,布局,验证原点旋转和 3D 装配空间,插座转了 180 度外框却相同,对插实物视角加定位柱和开口方向三点合验,library
 LAY02,base,布局,先试布密脚区域与参考回路,密排连接器地脚无法引出,逐个电源地脚确认铜宽与回流并留测试位,placement
 LAY03,base,布局,从功能点换算固定件原点并锁定,把插合面当元件原点导致错位,按共同坐标核顶底面角度与位置并查开口和插拔行程,placement-check

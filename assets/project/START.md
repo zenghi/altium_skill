@@ -8,7 +8,7 @@
 
 1. 确认设计目标、供电、外部接口、板框及工艺边界。先算电源预算和关键接口，再确定核心料号及封装。
 2. 在 AD 新建或从已批准模板创建 PCB Project，保存到 `AD/`。首张图画系统框图和跨页接口，随后完成电源、控制、接口、调试页。按实际复杂度合并小板图页。
-3. 先把最难的器件放入测试电路，验证映射、叠层、逃线和结构。方案可行后再展开全板。用本项目选定的约束入口建立规则。
+3. 默认用 Mechanical 1 保存成品板框和贯穿挖孔轮廓，另建真实 Board Shape 和 Board Cutout。每个实体封装至少配一个有尺寸依据的 3D 模型。先把最难的器件放入测试电路，验证映射、叠层、逃线和结构。方案可行后再展开全板。用本项目选定的约束入口建立规则。
 4. 对应变体的核对表在 `Review/{{rev}}/{{variant}}/`。实际导出到 `Outputs/{{rev}}/{{variant}}/` 各子目录。换版或换变体时另建目录。
 
 ## 设计输入
@@ -31,6 +31,8 @@
 - 电源树与热预算，详见 `Review/power.csv`
 - 接口针表与保护拓扑，详见 `Review/interfaces.csv`
 - 器件候选及封装状态，详见 `Review/parts.csv` 与 `Review/pins/`
+- 外形、缺口、贯穿挖孔和钻孔逐项填 `Review/outline.csv`。核对真实板形、3D、CAM 与 InteractiveHtmlBomForAD 的 Mechanical 1 输出
+- 每种封装、库修订和料号在 `Review/models.csv` 登记 STEP 或简化 3D Body。模型文件放 `Library/Models/`。逐项核对原点、高度、正反面和干涉
 - 关键连接，详见 `Review/connections.csv`
 - 驱动权、启动与掉电状态，详见 `Review/states.csv`。最坏边界与裕量入 `Review/budget.csv`
 - 独立预期端点填 `Review/{{rev}}/{{variant}}/expected.csv`。导出实际网表另存，不从实际结果反推预期

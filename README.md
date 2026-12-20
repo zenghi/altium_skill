@@ -1,8 +1,8 @@
 # Altium PCB 中文 Skill
 
-**v2.2**　用于 Codex 和 Altium Designer。输入板卡需求、器件手册或已有工程，从原理图和封装开始，检查布局、供电、射频与装配数据。贴片图沿用 [InteractiveHtmlBomForAD](https://github.com/lianlian33/InteractiveHtmlBomForAD)。
+**v2.3**　用于 Codex 和 Altium Designer。输入板卡需求、器件手册或已有工程，从原理图和封装开始，检查布局、供电、射频与装配数据。贴片图沿用 [InteractiveHtmlBomForAD](https://github.com/lianlian33/InteractiveHtmlBomForAD)。
 
-[安装与提示词](QUICKSTART.md) · [Skill 入口](SKILL.md) · [71 项检查清单](assets/knowledge/checks.csv) · [参考资料与适用范围](references/sources.md)
+[安装与提示词](QUICKSTART.md) · [Skill 入口](SKILL.md) · [75 项检查清单](assets/knowledge/checks.csv) · [参考资料与适用范围](references/sources.md)
 
 ## 开工
 
@@ -12,7 +12,13 @@
 
 第一轮会生成设计依据、计算和摆放方案。接入 Windows 上的 AD 且具备相应操作能力时可继续原生编辑和导出。只有离线资料时，可核对导出物、计算与设计记录，AD 操作单独标记待验证。
 
-## v2.2 的布线和功能丝印
+## v2.3 的机械层和 3D 封装
+
+- **Mechanical 1 默认专放板框和贯穿挖孔轮廓**。板边缺口并入外环，内部开窗逐孔闭合。核对 AD 真实板形、贴片图选层与加工数据，详见[板框与挖孔](references/mechanical.md)。
+- **每个实体封装至少有一个 3D 模型**。优先使用与料号匹配的 STEP，也可按手册建立简化 3D Body。小阻容、排针和其他手焊件均需覆盖。详见[建模与复核](references/library.md)。
+- [3D 登记检查与 STEP 生成](references/models.md) 可检查清单缺项，并按尺寸输出简单的矩形包络。复杂结构仍需按实际图纸核对。[查看合成 STEP 示例](assets/models/example/DEMO_R.step)。
+
+## 布线和功能丝印
 
 ![焊盘出线与转角的正确和错误示例](assets/routing/example/exits.svg)
 
@@ -43,6 +49,7 @@
 
 ```sh
 python -B scripts/selftest.py
+python -B scripts/check_models.py assets/models/example/parts.csv assets/models/example/models.csv
 python -B scripts/check_routing.py assets/routing/example/pads.csv assets/routing/example/tracks.csv
 python -B scripts/check_silkscreen.py assets/silkscreen/example/expected.csv assets/silkscreen/example/actual.csv
 python -B scripts/plan_review.py --topics power,mcu,usb,analog,rf

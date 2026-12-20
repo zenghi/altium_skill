@@ -45,6 +45,10 @@ class Workflow(unittest.TestCase):
         self.assertTrue((root / "Outputs/R1/快速验证/IBOM").is_dir())
         start = root / "START.md"
         self.assertIn("示例板 · R1 · 快速验证", start.read_text(encoding="utf-8"))
+        self.assertIn("Mechanical 1", start.read_text(encoding="utf-8"))
+        for name in ("outline.csv", "models.csv"):
+            self.assertEqual((root / "Review" / name).read_bytes(), (ASSETS / "project" / name).read_bytes())
+        self.assertEqual(list((root / "Library/Models").iterdir()), [])
         start.write_text("keep", encoding="utf-8")
         self.run_script(2, *args)
         self.assertEqual(start.read_text(encoding="utf-8"), "keep")

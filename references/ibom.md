@@ -25,7 +25,9 @@ AD [脚本文档](https://www.altium.com/documentation/altium-designer/scripting
 
 ## 3. 板框、丝印与方向
 
-- 两版只从 **Mechanical 1 或 Keep-Out** 读取线和圆弧绘制板框，Board Shape 只提供包围框。选择已有干净轮廓的层。若只有 Board Shape，可在导出副本的 2D 模式用 **Design → Board Shape → Create Primitives From Board Shape** 生成到空闲的 Mechanical 1，再在插件选择该层。逐一对照开槽、圆角、缺口。不要覆盖既有机械用途，或为显示板框向正式工程添加禁布限制。
+- 新板默认遵循[机械层 1 的板框与挖孔约定](mechanical.md)。首次用 `startWin()` 在 **General → Pcb outline layer → Mechanical 1** 选择机械 1 层，生成后复核插件根目录 `config.ini` 的 `[General]` 下为 `PcbOutlineMech1=1`。两版缺省或为 0 时可能读取 Keep Out Layer。选项按实际层号识别，改层名无法替代选层。
+- 两版只从选中层收集 Track 与 Arc，Board Shape 只提供包围框。原生 Board Cutout 不会自动变成 HTML 的边线。由板形生成线弧时开启 **Include Cutouts**，关闭 **Route Tool Outline**。逐个对照外形、缺口、内环和圆角。孔槽另核钻铣文件。已有项目若 M1 被占用，保留原用途，在导出副本处理，勿为显示板框给正式工程增加禁布限制。
+- 代码依据见[发布版边线提取](https://github.com/lianlian33/InteractiveHtmlBomForAD/blob/v0.3.17/ecad/AD10.js#L546-L603)、[新版边线提取](https://github.com/lianlian33/InteractiveHtmlBomForAD/blob/c6a420dfae0229e606df986e10aa06465374e591/ecad/AD10.js#L600-L657) 和[界面设置](https://github.com/lianlian33/InteractiveHtmlBomForAD/blob/c6a420dfae0229e606df986e10aa06465374e591/dist/mainWin.js#L182-L186)。
 - 两版解析 Top/Bottom Overlay，`fabrication.F/B` 输出为空。重要极性和方向要有清晰可读的丝印并配套正式装配图。检查自定义焊盘、异形孔、上下形状不同的焊盘及中文字符。与 AD/CAM 不一致时不以 HTML 判定加工尺寸。
 - `F` 为顶面，`B` 为底面。网页底面已有水平镜像。用不对称缺口、连接器方向和底面 IC 的 1 脚交叉验证，勿额外镜像坐标。高亮逻辑为 `"A1".indexOf(焊盘名)`，连名为 `A` 的焊盘也可能高亮。以器件手册、引脚映射、实物标志和装配图核对 K/A、正负极、1 脚与插合面。
 

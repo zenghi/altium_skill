@@ -1,4 +1,4 @@
-# Altium PCB 中文 Skill 2.2 · 开工指南
+# Altium PCB 中文 Skill 2.3 · 开工指南
 
 用于 Codex，配合你已有的 Altium Designer 和 InteractiveHtmlBomForAD。可以从一句板卡需求、一个元件手册、一套已有工程或一份贴片图开始。
 
@@ -20,7 +20,7 @@ $skills = Join-Path $HOME '.agents\skills'
 $target = Join-Path $skills 'altium-pcb'
 if (Test-Path -LiteralPath $target) { throw '已有 altium-pcb，请检查并备份原版本' }
 New-Item -ItemType Directory -Force -Path $skills | Out-Null
-Expand-Archive -LiteralPath '.\altium-pcb-v2.2.zip' -DestinationPath $skills
+Expand-Archive -LiteralPath '.\altium-pcb-v2.3.zip' -DestinationPath $skills
 Test-Path -LiteralPath (Join-Path $target 'SKILL.md')
 ```
 
@@ -50,9 +50,13 @@ Test-Path -LiteralPath (Join-Path $target 'SKILL.md')
 
 > $altium-pcb 做一块 ESP32-S3 无线采集板，USB-C 供电，带 I²C 传感器。先比较自带 PCB 天线和外接天线模组。给出原理图、分层净空、壳内电池与螺钉的限制、装机测试计划。只有主板确实有射频馈线时才求阻抗与线宽。
 
-**建库**　把手册、STEP 和目标库放在工作区。
+**板框与挖孔**　新板默认用 Mechanical 1 作为轮廓层。可提供受控的板图、DXF 或结构 STEP。
 
-> $altium-pcb 根据这份手册和模型建库。先核对完整料号与封装后缀，给出 SchLib 引脚、Pin Map、PcbLib 焊盘坐标和孔槽参数、阻焊与钢网方案、1 脚标记、吸取原点和 STEP 对齐步骤。逐脚核对后列出待实测尺寸。
+> $altium-pcb 将板框和贯穿挖孔轮廓放在 Mechanical 1，核实 Board Shape、Board Cutout 和钻孔文件。导出 InteractiveHtmlBomForAD 时选机械 1 层，对照外形、内孔、缺口及最终 CAM。
+
+**建库**　把手册、已有 STEP 和目标库放在工作区。每个有实体的封装至少配一个简化模型。
+
+> $altium-pcb 根据这份手册和模型建库。先核对完整料号与封装后缀，给出 SchLib 引脚、Pin Map、PcbLib 焊盘坐标和孔槽参数、阻焊与钢网方案、1 脚标记、吸取原点和 STEP 对齐步骤。无 STEP 时按图纸尺寸生成简化包络或在 AD 建立分块 3D Body，逐封装核对后列出待实测尺寸。
 
 **投板前检查**　可先只提供 HTML。拿到批准的装配基准、实装 BOM 与坐标后再做交叉核对。
 
@@ -65,6 +69,7 @@ Test-Path -LiteralPath (Join-Path $target 'SKILL.md')
 ```powershell
 py -3 -X utf8 scripts/new_project.py "D:\PCB\RadioBoard" --rev A --variant Base --topics "power,mcu,usb,bus,rf"
 py -3 -X utf8 scripts/plan_review.py --topics "power,mcu,usb,bus,rf"
+py -3 -X utf8 scripts/check_models.py assets/models/example/parts.csv assets/models/example/models.csv
 py -3 -X utf8 scripts/check_nets.py assets/nets/expected.csv assets/nets/actual.net
 py -3 -X utf8 scripts/check_placement.py assets/placement/example/constraints.csv assets/placement/example/actual.csv
 py -3 -X utf8 scripts/check_routing.py assets/routing/example/pads.csv assets/routing/example/tracks.csv
@@ -76,10 +81,12 @@ py -3 -X utf8 scripts/check_keepout.py assets/clearance/good
 py -3 -X utf8 scripts/check_s11.py assets/rf/demo.s1p --band-mhz 2400 2500 --limit-db -10 --max-step-mhz 25
 ```
 
-第一条会在指定位置建立新目录，已存在则拒绝覆盖。第二条只读显示组合检查清单。其余命令使用合成数据。压降示例故意超标，预期往返 44.53 mV，返回 1。开工时按实际任务选择 `power` 电源、`mcu` 主控、`usb`、`bus` 总线、`analog` 模拟、`rf` 天线射频。通用项自动加入，`all` 选全部 71 项。默认含 38 项通用检查及布局、坐标、布线、过孔和丝印表。含 power 时加入换流和压降表，含 rf 时加入净空和射频记录表。示例数据单独保存。
+第一条会在指定位置建立新目录，已存在则拒绝覆盖。第二条只读显示组合检查清单。其余命令使用合成数据。压降示例故意超标，预期往返 44.53 mV，返回 1。开工时按实际任务选择 `power` 电源、`mcu` 主控、`usb`、`bus` 总线、`analog` 模拟、`rf` 天线射频。通用项自动加入，`all` 选全部 75 项。默认含 42 项通用检查及板框孔槽、3D 登记、布局、坐标、布线、过孔和丝印表。含 power 时加入换流和压降表，含 rf 时加入净空和射频记录表。示例数据单独保存。
 
 | 要解决的问题 | 读哪份说明 |
 |---|---|
+| 如何用 Mechanical 1 保存外形和挖孔 | [机械层约定](references/mechanical.md) · [插件板框选项](references/ibom.md) |
+| 如何检查封装漏模和生成简化 STEP | [封装建模](references/library.md) · [3D 登记及生成示例](references/models.md) |
 | 如何画图、选外围件、审电路 | [原理图设计](references/schematic.md) · [分电路实例](references/circuits.md) · [电气计算](references/calculations.md) |
 | 如何查端点接错、走线修改丢支路 | [网表比较](references/netcheck.md) · [AD 改板流程](references/ad-review.md) |
 | 如何摆元件、试密脚扇出、检查固定坐标 | [整板布局](references/placement.md) · [坐标与去耦](references/placement-check.md) |

@@ -1,6 +1,6 @@
 interface:
   display_name: "Altium PCB · 从原理图到贴片图"
   short_description: "原理图、封装与 3D、布局布线、电源过孔、天线匹配、功能丝印与交互贴片图"
-  default_prompt: "使用 $altium-pcb 检查当前资料，从最关键的电路单元开始。给出原理图连接、封装和分区摆放，按焊盘中心直出，比较最短可行路径与电源过孔，逐针核功能丝印。涉及无线时核实天线净空与阻抗，装配阶段用 InteractiveHtmlBomForAD 核对。"
+  default_prompt: "使用 $altium-pcb 检查当前资料，从最关键的电路单元开始。板框和挖孔默认放 Mechanical 1，每个实体封装配 3D 模型。给出原理图连接、封装和分区摆放，按焊盘中心直出，比较最短可行路径与电源过孔，逐针核功能丝印。涉及无线时核实天线净空与阻抗，装配阶段用 InteractiveHtmlBomForAD 核对。"
 policy:
   allow_implicit_invocation: true

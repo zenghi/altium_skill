@@ -1,9 +1,9 @@
 ---
 name: altium-pcb
-description: 使用 Altium Designer 规划、创建、修改或审查 PCB 工程。涵盖新板开工、器件选型、SchLib 符号、SchDoc 原理图、PcbLib 焊盘封装、STEP 与 3D Body、PrjPcb、PcbDoc、叠层、约束、布局布线、最短可行路径、焊盘居中直出、电源并联过孔与增径、测试点和通孔信号排针逐针功能丝印、ERC、ECO、DRC、变体、OutJob、BOM、贴片坐标及 InteractiveHtmlBomForAD 交互贴片图导出与对账。用于 AD 设计、改板、建库与投板复核。包括 PCB 分区与元件摆放、芯片朝向、去耦与试布、DC-DC 电源芯片布局走线、Buck、Boost、Buck-Boost、LDO、换流回路、Kelvin 取样、压降与散热、MCU、USB-C、I²C、SAR ADC、原理图状态与网表审查、射频 RF、PCB 天线、阻抗匹配、微带、GCPW、分层及 3D 净空、VNA 与 S11 调谐。
+description: 使用 Altium Designer 规划、创建、修改或审查 PCB 工程。涵盖新板开工、器件选型、SchLib 符号、SchDoc 原理图、PcbLib 焊盘封装、简化 3D 封装、STEP 与 3D Body、机械层 1（Mechanical 1）板框和挖孔、PrjPcb、PcbDoc、叠层、约束、布局布线、最短可行路径、焊盘居中直出、电源并联过孔与增径、测试点和通孔信号排针逐针功能丝印、ERC、ECO、DRC、变体、OutJob、BOM、贴片坐标及 InteractiveHtmlBomForAD 交互贴片图导出与对账。用于 AD 设计、改板、建库与投板复核。包括 PCB 分区与元件摆放、芯片朝向、去耦与试布、DC-DC 电源芯片布局走线、Buck、Boost、Buck-Boost、LDO、换流回路、Kelvin 取样、压降与散热、MCU、USB-C、I²C、SAR ADC、原理图状态与网表审查、射频 RF、PCB 天线、阻抗匹配、微带、GCPW、分层及 3D 净空、VNA 与 S11 调谐。
 ---
 
-# Altium PCB 设计工作流 · 2.2
+# Altium PCB 设计工作流 · 2.3
 
 默认以中文交付，保留实际 AD 英文菜单、参数和文件名。以电路能工作、板能制造、料能贴对、首板能测为目标。只做当前任务相关的步骤。用户说“直接开工”时，先给能画、能算、能检查的设计结果。
 
@@ -27,9 +27,15 @@ description: 使用 Altium Designer 规划、创建、修改或审查 PCB 工程
 | 电源芯片布局布线、掉压、过热 | [电源局部](references/power-layout.md)、[压降计算](references/power-path.md) 与 [电路选型](references/circuits.md) | 按工况画换流和驱动环、开关区、采样及地汇接，计算往返压降并安排实测 |
 | 天线、射频、阻抗、净空 | [天线与布局](references/antenna.md)、[馈线与匹配](references/rf.md) | 端口分段、净空定位图、叠层假设、实际 W/S 与回流、测量方案 |
 | 装机和射频验证 | [几何预筛](references/keepout.md)、[S11 数据](references/s11.md) | 分层冲突、测量面、扫频覆盖与最差点、剩余 OTA 验证 |
-| 建库、替代料、核封装、3D | [元件库与结构](references/library.md) 和 [逐脚核对](references/pins.md) | 器件证据、映射、焊盘和工艺层、原点、极性、3D 高度及复验 |
+| 板框、挖孔、铣槽或 Mechanical 1 | [机械层 1 约定](references/mechanical.md) 与 [贴片图导出](references/ibom.md) | 外环与内环、真实板形及挖空、钻铣与贴片图核对 |
+| 建库、替代料、核封装、3D | [元件库与结构](references/library.md)、[逐脚核对](references/pins.md) 与 [3D 覆盖核查](references/models.md) | 器件证据、映射、焊盘和工艺层、原点、极性、3D 高度及复验 |
 | 导出或排查交互贴片图 | [插件实操](references/ibom.md) | 插件快照和配置、实际 HTML 或导出步骤、漏件与错装风险 |
 | 已有 HTML、BOM、坐标或投板前复核 | [离线对账](references/assembly.md) 和 [设计与发布](references/design.md) 第 6 节 | 分变体差异、阻塞项、验收证据和复测动作 |
+
+## 板框和封装默认约定
+
+- **新板 Mechanical 1 专放板框和贯穿挖孔轮廓**。外形与各内孔分别闭合，边缘缺口并入外环。落实 Board Shape 和 Board Cutout，钻孔及焊盘槽按钻铣属性处理。尺寸、封装图元、3D Body 和禁布另层。已有工程先核层映射，保护旧数据。按 [Mechanical 1 操作](references/mechanical.md)同步、核查和导出。
+- **每个实体封装至少有一个尺寸有据的 3D 模型**，小阻容、排针、手焊件和备选料均须覆盖。优先匹配的 STEP，否则建立 AD 简化 3D Body。简单矩形可用 `make_body_step.py` 生成包络。关键凸起、沉板与插拔空间按实物另建。纯铜无实体须说明。用 `python scripts/check_models.py parts.csv models.csv` 清点，再在 AD 核实模型、定位、板面和干涉。未完成的封装列为待补，不能按已建模交付。
 
 ## 新板默认动作
 
@@ -45,7 +51,7 @@ description: 使用 Altium Designer 规划、创建、修改或审查 PCB 工程
 
 ## 设计前和改完后用同一份判据
 
-新板的 `Review/<修订>/<变体>/checks.csv` 由 [71 条检查项](assets/knowledge/checks.csv) 组合而成。已有项目用 `python scripts/plan_review.py --topics mcu,bus,analog` 查阅，加 `--out "<新表.csv>"` 另存。按实际范围替换模块。Guide 列指向 references 下同名 .md。设计前定 Target 和 SourceAndRevision，设计后填 Observed、Evidence、Status 和 Retest。通过需留依据，不适用需写理由，缺证据标待验证。不要根据新导出的结果改写原先预期。
+新板的 `Review/<修订>/<变体>/checks.csv` 由 [75 条检查项](assets/knowledge/checks.csv) 组合而成。已有项目用 `python scripts/plan_review.py --topics mcu,bus,analog` 查阅，加 `--out "<新表.csv>"` 另存。按实际范围替换模块。Guide 列指向 references 下同名 .md。设计前定 Target 和 SourceAndRevision，设计后填 Observed、Evidence、Status 和 Retest。通过需留依据，不适用需写理由，缺证据标待验证。不要根据新导出的结果改写原先预期。
 
 **原理图任务**先看用电设备和接收端要求，再从源头检查每段。完成以下动作。
 
@@ -81,7 +87,7 @@ description: 使用 Altium Designer 规划、创建、修改或审查 PCB 工程
 ## 核对与放行
 
 - 元件逐脚核对用 `python scripts/check_pins.py "<单料号四表目录>"`。核对表来自四个独立来源，另验实际网络、极性、几何与机械配合。
-- 贴片图默认用用户的 **InteractiveHtmlBomForAD**。先辨认发布版与分支。优先按板号、修订和变体逐位号对照。插件过滤、板框来源、分组、底面和坐标语义见插件实操。不要假定它识别 AD 的 Not Fitted 或会按 MPN 拆行。
+- 贴片图默认用用户的 **InteractiveHtmlBomForAD**。先辨认发布版与分支。新板在插件中明确选择 Mechanical 1，逐个核外形、缺口、内孔和圆弧。优先按板号、修订和变体逐位号对照。插件过滤、板框来源、分组、底面和坐标语义见插件实操。不要假定它识别 AD 的 Not Fitted 或会按 MPN 拆行。
 - 有 HTML 时运行 `python scripts/check_assembly.py --html "<贴片图>" --list`。有独立基准时加上 `assembly.csv` 位置参数及可用的 `--bom`、`--pnp`。按位号解释差异，修正源数据后重新导出。HTML 自查通过仍需核物料与实际方向。
 - 工程验证、ECO、批量 DRC、3D、CAM 及装配检查逐项记录。用 [复核记录](assets/project/review.md) 区分裸板、装配和首板测试结论。涉及错误接线、未知安全间距、漏网、干涉、不可制造或错料错装时，标出受影响范围与阻塞项。没有证据就标待验证。
 - 每次交付先写完成了什么、文件在哪里，再列关键假设、实测或计算结果、未验证事项和下一步。审查任务按后果排序，定位到文件、图页、位号或网络，给证据、改法及复测方法。未经要求不替用户下单或向外发送设计资料。

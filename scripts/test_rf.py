@@ -54,11 +54,12 @@ class RF(unittest.TestCase):
 class Planning(unittest.TestCase):
     def test_knowledge(self):
         rows = checks(topics("all"))
-        self.assertEqual(len(rows), 71)
+        self.assertEqual(len(rows), 75)
         self.assertTrue(all(r["Status"] == "待验证" for r in rows))
-        self.assertEqual(len(checks(topics("usb,power,power"))), 53)
+        self.assertEqual(len(checks(topics("usb,power,power"))), 57)
         base = checks(topics("base"))
-        self.assertEqual(len(base), 38)
+        self.assertEqual(len(base), 42)
+        self.assertTrue({"MEC01", "MEC02", "LIB03", "LIB04"} <= {r["ID"] for r in base})
         self.assertEqual({r["ID"] for r in base if r["ID"].startswith("SILK")},
                          {f"SILK{i:02d}" for i in range(1, 5)})
         self.assertEqual({r["ID"] for r in base if r["ID"].startswith("ROUTE")},

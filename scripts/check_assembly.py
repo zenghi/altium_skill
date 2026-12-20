@@ -96,7 +96,7 @@ def check_html(board, plan, errors, list_rows=False):
     if not isinstance(footprints, list):
         raise ValueError("缺少 footprints")
     if not isinstance(board.get("edges"), list) or not board["edges"]:
-        errors.append("HTML 无板框线段，请复核 Mechanical 1 / Keep-Out 及导出配置")
+        errors.append("HTML 无板框线段，请先核 Mechanical 1 的板框及内孔线弧、PcbOutlineMech1 设置和旧工程层映射")
     by_ref = {}
     for i, fp in enumerate(footprints):
         if not isinstance(fp, dict):

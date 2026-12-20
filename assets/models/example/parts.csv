@@ -1,0 +1,4 @@
+Designators,Manufacturer,MPN,InternalID,Value,Comment,Rating,PackageCode,Symbol,Footprint,LibraryRev,DatasheetRevPage,LandPatternPage,PinCheck,STEPSourceRev,BodyMaxZ_mm,OrientationDatum,ClearanceResult,SupplyRisk,Status
+J1,,DEMO-J,,,,,,,DEMO_CONN,B,,,,,7.0,Pin1 left,,,
+R1 R2,,DEMO-R,,,,,,,DEMO_0603,A,,,,,0.55,Pad1 left,,,
+TP1,,NO_PART,,,,,,,DEMO_PAD,A,,,,,,,,,

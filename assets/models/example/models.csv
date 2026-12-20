@@ -1,0 +1,4 @@
+Footprint,LibraryRev,MPN,BodyKind,ModelRef,Source,SizeX_mm,SizeY_mm,MinZ_mm,MaxZ_mm,OrientationDatum,ADCheck,Evidence
+DEMO_CONN,B,DEMO-J,STEP,DemoJ.step,Demo drawing B,9,5,-2,7,Pin1 left,1,Mock review J1
+DEMO_0603,A,DEMO-R,BODY,R_body,Demo drawing A,1.65,0.85,0,0.55,Pad1 left,1,Mock review R1
+DEMO_PAD,A,NO_PART,BARE,,Copper test pad only,,,,,,1,Mock review TP1
