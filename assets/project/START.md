@@ -39,6 +39,7 @@
 - 驱动权、启动与掉电状态，详见 `Review/states.csv`。最坏边界与裕量入 `Review/budget.csv`
 - 独立预期端点填 `Review/{{rev}}/{{variant}}/expected.csv`。导出实际网表另存，不从实际结果反推预期
 - 若含 rf 模块，先画分层净空图，再填同一变体目录中的 `clearance/`、`rf/paths.csv` 和 `rf/tuning.csv`。原始测量另存输出目录的 RF 子目录
+- 普通机械通孔默认采用 **0.30 / 0.50 mm**（AD 孔径 / 焊盘外径），两项都是设计下限。优先选板厂常规无附加费工艺，板厂要求更大时从严。 核单边名义孔环至少 0.10 mm，复查实际过孔清单、钻孔文件与板厂报价
 - 层叠候选、规则和可制造性，详见 `Review/rules.csv`
 - 先在 `Review/layout.csv` 记录固定件、分区、朝向、近邻、返回路径、热源和试布顺序。将独立目标和实际坐标分别写入变体目录中的 `placement/constraints.csv` 与 `placement/actual.csv`
 - 变体目录中的 `routing/pads.csv` 和 `routing/tracks.csv` 分别记录独立出线目标与实际线段。`routing/vias.csv` 对比孔组，`routing/review.csv` 记录改前改后及保留绕行的原因。复核两端中心直出、电源首宽和最窄位置

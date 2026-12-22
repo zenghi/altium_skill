@@ -54,6 +54,9 @@ class Workflow(unittest.TestCase):
         self.assertEqual((root / "Review/library-layers.csv").read_bytes(),
                          (ASSETS / "project/layers.csv").read_bytes())
         self.run_script(2, "check_layers.py", root / "Review/layers.csv")
+        rules = (root / "Review/rules.csv").read_text(encoding="utf-8")
+        for field, size in (("ViaHole", "0.30"), ("ViaDiameter", "0.50"), ("ViaRing", "0.10")):
+            self.assertIn(f"{field},普通镀通孔,待核,{size},{size},", rules)
         start.write_text("keep", encoding="utf-8")
         self.run_script(2, *args)
         self.assertEqual(start.read_text(encoding="utf-8"), "keep")

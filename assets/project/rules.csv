@@ -1,1 +1,4 @@
 Rule,Scope,Priority,Min,Preferred,Max,Unit,LayerOrReference,SourceAndRevision,ADImplementation,MustMatch,MustExclude,Result
+ViaHole,普通镀通孔,待核,0.30,0.30,,mm,通孔,项目默认下限与板厂要求取严,Routing Via Style / Hole Size,普通过孔,元件孔及机械孔,待验证
+ViaDiameter,普通镀通孔,待核,0.50,0.50,,mm,通孔,项目默认下限与板厂要求取严,Routing Via Style / Via Diameter,普通过孔,元件孔及机械孔,待验证
+ViaRing,普通镀通孔,待核,0.10,0.10,,mm,通孔,项目默认下限与板厂要求取严,Minimum Annular Ring,普通过孔,元件孔及机械孔,待验证

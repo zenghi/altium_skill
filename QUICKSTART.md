@@ -1,4 +1,4 @@
-# Altium PCB 中文 Skill 2.5 · 开工指南
+# Altium PCB 中文 Skill 2.5.1 · 开工指南
 
 用于 Codex，配合你已有的 Altium Designer 和 InteractiveHtmlBomForAD。可以从一句板卡需求、一个元件手册、一套已有工程或一份贴片图开始。
 
@@ -20,7 +20,7 @@ $skills = Join-Path $HOME '.agents\skills'
 $target = Join-Path $skills 'altium-pcb'
 if (Test-Path -LiteralPath $target) { throw '已有 altium-pcb，请检查并备份原版本' }
 New-Item -ItemType Directory -Force -Path $skills | Out-Null
-Expand-Archive -LiteralPath '.\altium-pcb-v2.5.zip' -DestinationPath $skills
+Expand-Archive -LiteralPath '.\altium-pcb-v2.5.1.zip' -DestinationPath $skills
 Test-Path -LiteralPath (Join-Path $target 'SKILL.md')
 ```
 
@@ -40,7 +40,7 @@ Test-Path -LiteralPath (Join-Path $target 'SKILL.md')
 
 **布线和丝印复核**　可提供走线端点与焊盘数据、顶底面丝印和阻焊、网表与排针针表。只有截图时先给局部建议。
 
-> $altium-pcb 把关键走线整理到最短可行路径。先沿芯片焊盘中心直出一段，普通信号按规则取宽，电源优先等宽引出。检查多余折角、偏移和缩颈，按电流比较并孔和加大孔径。逐点检查测试点、调试过孔和排针功能丝印，列出漏标、错针、装后遮挡及复测依据。
+> $altium-pcb 把关键走线整理到最短可行路径。先沿芯片焊盘中心直出一段，普通信号按规则取宽，电源优先等宽引出。检查多余折角、偏移和缩颈，普通通孔最低孔径 0.30 mm、外径 0.50 mm，按电流比较并孔和加大孔径。逐点检查测试点、调试过孔和排针功能丝印，列出漏标、错针、装后遮挡及复测依据。
 
 **电源芯片与走线**　提供芯片完整型号及后缀、工作电压、持续与峰值负载和板厂叠层。有板子时附局部铜层及相邻参考层。
 
@@ -81,7 +81,7 @@ py -3 -X utf8 scripts/check_nets.py assets/nets/expected.csv assets/nets/actual.
 py -3 -X utf8 scripts/check_placement.py assets/placement/example/constraints.csv assets/placement/example/actual.csv
 py -3 -X utf8 scripts/check_routing.py assets/routing/example/pads.csv assets/routing/example/tracks.csv
 py -3 -X utf8 scripts/check_feed.py assets/rf/example/feed_points.csv assets/rf/example/feed_tracks.csv
-py -3 -X utf8 scripts/via_calc.py --span-mm 1.6 --plating-um 20 --temp-c 80 --current-a 3 --via 0.20 1 --via 0.20 2 --via 0.30 1
+py -3 -X utf8 scripts/via_calc.py --span-mm 1.6 --plating-um 20 --temp-c 80 --current-a 3 --via 0.30 1 --via 0.30 2 --via 0.40 1
 py -3 -X utf8 scripts/check_silkscreen.py assets/silkscreen/example/expected.csv assets/silkscreen/example/actual.csv
 py -3 -X utf8 scripts/check_silkscreen.py --html assets/silkscreen/example/demo.html
 py -3 -X utf8 scripts/check_power_path.py assets/power/example/path.csv --current-a 2 --copper-c 85 --budget-mv 40
@@ -89,7 +89,7 @@ py -3 -X utf8 scripts/check_keepout.py assets/clearance/good
 py -3 -X utf8 scripts/check_s11.py assets/rf/demo.s1p --band-mhz 2400 2500 --limit-db -10 --max-step-mhz 25
 ```
 
-第一条会在指定位置建立新目录，已存在则拒绝覆盖。第二条只读显示组合检查清单。find_library 查询指定库的实际索引，其余示例使用合成数据。压降示例故意超标，预期往返 44.53 mV，返回 1。开工时按实际任务选择 `power` 电源、`mcu` 主控、`usb`、`bus` 总线、`analog` 模拟、`rf` 天线射频。通用项自动加入，`all` 选全部 86 项。默认含 51 项通用检查及机械层目标表、板与封装库清点表、板框孔槽、阻容感标准登记、3D 登记、布局、坐标、布线、过孔和丝印表。含 power 时加入换流和压降表，含 rf 时加入净空和射频记录表。示例数据单独保存。
+第一条会在指定位置建立新目录，已存在则拒绝覆盖。第二条只读显示组合检查清单。find_library 查询指定库的实际索引，其余示例使用合成数据。压降示例故意超标，预期往返 44.53 mV，返回 1。开工时按实际任务选择 `power` 电源、`mcu` 主控、`usb`、`bus` 总线、`analog` 模拟、`rf` 天线射频。通用项自动加入，`all` 选全部 87 项。默认含 52 项通用检查及机械层目标表、板与封装库清点表、板框孔槽、阻容感标准登记、3D 登记、布局、坐标、布线、过孔和丝印表。含 power 时加入换流和压降表，含 rf 时加入净空和射频记录表。示例数据单独保存。
 
 | 要解决的问题 | 读哪份说明 |
 |---|---|
