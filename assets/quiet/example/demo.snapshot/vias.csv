@@ -1,0 +1,3 @@
+﻿Id,Net,X_mm,Y_mm,Hole_mm,Diameter_mm,FromLayer,ToLayer
+1,GND,6,13,0.3,0.5,F,B
+2,GND,41,9,0.3,0.5,F,B

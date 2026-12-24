@@ -1,8 +1,28 @@
 # Altium PCB 中文 Skill
 
-**v2.5.1**　用于 Codex 和 Altium Designer。输入板卡需求、器件手册或已有工程，从原理图和封装开始，检查布局、供电、射频与装配数据。贴片图沿用 [InteractiveHtmlBomForAD](https://github.com/lianlian33/InteractiveHtmlBomForAD)。
+**v3.0**　用于 Codex 和 Altium Designer。输入板卡需求、器件手册或已有工程，从原理图和封装开始，检查布局、供电、射频与装配数据。贴片图沿用 [InteractiveHtmlBomForAD](https://github.com/lianlian33/InteractiveHtmlBomForAD)。
 
-[安装与提示词](QUICKSTART.md) · [Skill 入口](SKILL.md) · [87 项检查清单](assets/knowledge/checks.csv) · [参考资料与适用范围](references/sources.md)
+[安装与提示词](QUICKSTART.md) · [Skill 入口](SKILL.md) · [117 项检查清单](assets/knowledge/checks.csv) · [参考资料与适用范围](references/sources.md)
+
+## v3.0 · 默认静默处理
+
+先读已有资料，日常查库、审板、试排地孔和核对装配文件均可离线进行。仅需原生操作时复用已有 AD 会话。支持的子集、命令和限制见[静默工作流](references/quiet.md)。不自动启动 AD、打开报告、保存原工程或联网升级。
+
+| 规划阶段 | 本版合并交付 |
+|---|---|
+| 2.6 | [默认尺寸与布局](references/defaults.md)、[芯片居中等宽直出](references/launches.md)，核对偏心、过早转向、缩颈和绕行 |
+| 2.7 | [本地增量数据库](references/library-db.md)覆盖独立库和集成库，分开记录焊盘、符号、模型与证据，支持[STEP 实测](references/step-probe.md) |
+| 2.8 | [离线读板和原理图清点](references/quiet.md)，从快照生成双面预览、坐标、端点和改版差异 |
+| 2.9 | [EMC、高速、模拟及安规](references/specialties.md)、[地缝合、铺铜、制造与装配成本](references/fabrication.md) |
+| 3.0 | 局部移动、清线、补孔建议，[试用中的 AD 工作副本桥接及贴片图导出](references/ad-bridge.md)，[正式输出离线核验](references/release-check.md) |
+
+工作流按 [Altium 26.12.2](https://www.altium.com/documentation/altium-designer/public-release-notes) 复核，标准版 build 9。原生 DelphiScript、OutJob 和 JScript 入口仍需 Windows AD 本机试验。脚本只在指定范围提议编辑，设计放行仍需核对真实重铺、网络、DRC、3D 和 CAM。
+
+```sh
+python -B scripts/quiet_board.py assets/quiet/example/demo.snapshot ../demo-check --intent assets/quiet/example/intent.json --quiet
+```
+
+在新目录生成 review.html 与 report.json。样板展示一处器件移动、两段线共缩短约 5.80 mm、36 个地孔候选和天线预留区。常规同域地先试 3 mm 中心距，局部可试 2 mm，普通孔径 / 外径最低 0.30 / 0.50 mm。实际间距由铜形、回流、隔离、结构和板厂能力决定。
 
 ## 开工
 
@@ -17,9 +37,9 @@
 - [紧凑单端射频匹配](references/rf.md)默认先评估英制 0402，沿信号焊盘直通，分别核对芯片必需网络和天线调谐件。可用 [check_feed.py](scripts/check_feed.py) 检查单层馈线的 T 接、十字、断点和未经过的焊盘。
 - [顶针接触区](references/silkscreen.md)按针头和套筒分别核余量。2.54 mm 针距、Ø1.60 mm 开窗是便于制作常见夹具的起点，实际尺寸以夹具和工艺要求为准。
 
-## v2.5 · 自有库与方向检查
+## 自有库与方向检查
 
-封装与 3D 模型优先使用 [zenghi/altium_lib](https://github.com/zenghi/altium_lib)，分别核对，有缺项时先查库内 IntLib，确认无适配项后才外查缺失部分。 运行 `python scripts/find_library.py RES_0603` 检索独立封装库。已建立 22 个 PcbLib 的 1,331 条记录索引，同名候选按来源分别列出。使用前核对正负极、首脚、编号绕向、3D、装配和贴片方向。
+封装与 3D 模型优先使用 [zenghi/altium_lib](https://github.com/zenghi/altium_lib)，分别核对，有缺项时先查库内 IntLib，确认无适配项后才外查缺失部分。优先查本地 SQLite 及对应源库。缺少数据库时运行 `python scripts/find_library.py RES_0603` 检索独立封装库。已建立 22 个 PcbLib 的 1,331 条记录索引，同名候选按来源分别列出。使用前核对正负极、首脚、编号绕向、3D、装配和贴片方向。
 
 [查库和方向验收](references/orientation.md) · [方向记录表](assets/project/orientation.csv) · [自有库索引](assets/knowledge/altium_lib.csv)
 
@@ -47,7 +67,7 @@
 
 ![焊盘出线与转角的正确和错误示例](assets/routing/example/exits.svg)
 
-- [布线规则与几何检查](references/routing.md) 让信号居中直出，电源优先等宽引出。按实际端点复查偏心、过早转向、缩颈和绕行。
+- [布线规则与几何检查](references/routing.md) 让普通芯片焊盘居中等宽直出，盘外至少 0.20 mm，优先 0.30 mm。按实际端点复查偏心、过早转向、缩颈和绕行。
 - 普通机械通孔默认采用 **0.30 / 0.50 mm**（AD 孔径 / 焊盘外径），两项都是设计下限。优先选板厂常规无附加费工艺，板厂要求更大时从严。
 - [电源过孔比较](references/power-vias.md) 用实际层跨与孔铜估算并孔、增径后的直流压降，并列出制造与温升复核项。
 - [测试点与排针丝印](references/silkscreen.md) 逐个核对调试孔和测试点，通孔排针逐针标功能。检查首针、TX/RX、供电和地，另查装后遮挡。支持从 InteractiveHtmlBomForAD 的 HTML 列出双面文字。
@@ -71,7 +91,7 @@
 
 ## 离线自测
 
-只需 Python 3.9 及以上版本的标准库。在本目录运行以下命令。Windows 上可将 `python` 换成 `py -3 -X utf8`。
+基础命令只需 Python 3.9+ 标准库。直接读二进制和同步自有库另需 olefile 0.47，测量 STEP 另需 CadQuery/OCP。在本目录运行以下命令。Windows 上可将 `python` 换成 `py -3 -X utf8`。
 
 ```sh
 python -B scripts/selftest.py

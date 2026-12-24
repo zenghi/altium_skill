@@ -2,6 +2,8 @@
 
 先确认本机脚本来源、版本或提交、AD 完整版本、板号、修订、装配变体及贴片图范围。沿用项目已验证的版本。以下行为来自 `lianlian33/InteractiveHtmlBomForAD` 两个代码快照的静态核对。其他分支先用小板复测。仅凭 HTML 内的 `ibom_version = v2.3` 无法区分这两个快照。
 
+**默认静默**。同修订、同变体、同配置的 HTML 可直接离线复用。需要重新导出时先核[低干扰入口](ad-bridge.md)。已核对的 c6a420df 版 main() 会尝试打开资源管理器。脚本工程副本可在本机验证 ExportQuietIBOM 后用于减少开窗。下文为传统入口和其输出行为，人工入口仅在确需交互时使用。
+
 ## 1. 先辨认插件，避免分错料
 
 | 核对项 | 发布版 [v0.3.17](https://github.com/lianlian33/InteractiveHtmlBomForAD/releases/tag/v0.3.17) · `6d86c471` | [master 快照](https://github.com/lianlian33/InteractiveHtmlBomForAD/tree/c6a420dfae0229e606df986e10aa06465374e591) · `c6a420df` |

@@ -1,0 +1,5 @@
+﻿Ref,Footprint,Side,X_mm,Y_mm,Rotation_deg,Locked
+U1,MOCK4,F,12,15,0,1
+C1,MOCK2,F,6,22,0,0
+J1,MOCK_CONN,F,39,13,0,1
+D1,MOCK_LED,B,25,20,0,1

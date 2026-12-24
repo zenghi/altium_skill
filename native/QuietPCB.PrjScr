@@ -1,0 +1,13 @@
+[Design]
+Version=1.0
+HierarchyMode=0
+OpenOutputs=0
+
+[Document1]
+DocumentPath=QuietPCB.pas
+AnnotationEnabled=0
+
+[PCBConfiguration1]
+Name=Default Configuration
+Variant=[No Variations]
+GenerateBOM=0

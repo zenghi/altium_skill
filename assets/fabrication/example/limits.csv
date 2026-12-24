@@ -1,0 +1,8 @@
+Item,Metric,Min,Max,Source
+GND-V01,VIA_RING_MM,0.10,,演示常规工艺 R1
+V1-V2,HOLE_GAP_MM,0.25,,演示钻孔规范 R1
+U1-P3,PASTE_AR,0.67,,演示钢网 A
+USB-GAP,MASK_MM,0.10,,演示工艺 R1
+GND-Z1,STITCH_PITCH_MM,,3,演示接地方案 A
+PWR1,NECK_MM,0.80,,演示热预算 A
+PAIR1,SKEW_PS,,20,演示链路 A

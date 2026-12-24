@@ -1,0 +1,8 @@
+Item,Metric,A,B,C,Evidence
+GND-V01,VIA_RING_MM,0.30,0.50,,合成通孔记录
+V1-V2,HOLE_GAP_MM,0.65,0.35,0.35,合成钻刀表
+U1-P3,PASTE_AR,0.25,0.50,0.10,合成钢网图
+USB-GAP,MASK_MM,0.12,,,合成阻焊图
+GND-Z1,STITCH_PITCH_MM,2.8,,,合成边缘段
+PWR1,NECK_MM,0.85,,,合成回程铜宽
+PAIR1,SKEW_PS,210,220,5,合成延迟表

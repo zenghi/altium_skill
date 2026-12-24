@@ -1,4 +1,4 @@
-# Altium PCB 中文 Skill 2.5.1 · 开工指南
+# Altium PCB 中文 Skill 3.0 · 开工指南
 
 用于 Codex，配合你已有的 Altium Designer 和 InteractiveHtmlBomForAD。可以从一句板卡需求、一个元件手册、一套已有工程或一份贴片图开始。
 
@@ -20,9 +20,21 @@ $skills = Join-Path $HOME '.agents\skills'
 $target = Join-Path $skills 'altium-pcb'
 if (Test-Path -LiteralPath $target) { throw '已有 altium-pcb，请检查并备份原版本' }
 New-Item -ItemType Directory -Force -Path $skills | Out-Null
-Expand-Archive -LiteralPath '.\altium-pcb-v2.5.1.zip' -DestinationPath $skills
+Expand-Archive -LiteralPath '.\altium-pcb-v3.0.zip' -DestinationPath $skills
 Test-Path -LiteralPath (Join-Path $target 'SKILL.md')
 ```
+
+## 默认不开 AD
+
+> $altium-pcb 静默检查当前板，先复用同版快照和已保存的文件。核芯片首段、正负极、1 脚和电源回流。在同网实铜的边界和换层处补地孔建议，避开天线和隔离带。给双面图、改前改后差异和待验证项。需要原生操作时集中使用已有 AD 工作副本。
+
+从 Skill 根目录试用合成板，不需要 AD。输出目录必须为新目录。
+
+```powershell
+py -3 -X utf8 -B scripts/quiet_board.py assets/quiet/example/demo.snapshot ../demo-check --intent assets/quiet/example/intent.json --quiet
+```
+
+看 [读板和候选](references/quiet.md)、[库缓存](references/library-db.md)、[工艺和加密地孔](references/fabrication.md)、[本机试用入口](references/ad-bridge.md)及[交付核验](references/release-check.md)。已有数据库可直接查，首次同步和读二进制需 olefile 0.47，STEP 几何实测需 CadQuery/OCP。仅有磁盘文档时先确认实际保存的修订。
 
 ## 直接复制到 Codex
 
@@ -40,7 +52,7 @@ Test-Path -LiteralPath (Join-Path $target 'SKILL.md')
 
 **布线和丝印复核**　可提供走线端点与焊盘数据、顶底面丝印和阻焊、网表与排针针表。只有截图时先给局部建议。
 
-> $altium-pcb 把关键走线整理到最短可行路径。先沿芯片焊盘中心直出一段，普通信号按规则取宽，电源优先等宽引出。检查多余折角、偏移和缩颈，普通通孔最低孔径 0.30 mm、外径 0.50 mm，按电流比较并孔和加大孔径。逐点检查测试点、调试过孔和排针功能丝印，列出漏标、错针、装后遮挡及复测依据。
+> $altium-pcb 把关键走线整理到最短可行路径。普通芯片焊盘先居中等宽直出，盘外至少 0.20 mm，优先 0.30 mm，电源优先等宽引出。检查多余折角、偏移和缩颈，普通通孔最低孔径 0.30 mm、外径 0.50 mm，按电流比较并孔和加大孔径。逐点检查测试点、调试过孔和排针功能丝印，列出漏标、错针、装后遮挡及复测依据。
 
 **电源芯片与走线**　提供芯片完整型号及后缀、工作电压、持续与峰值负载和板厂叠层。有板子时附局部铜层及相邻参考层。
 
@@ -89,7 +101,7 @@ py -3 -X utf8 scripts/check_keepout.py assets/clearance/good
 py -3 -X utf8 scripts/check_s11.py assets/rf/demo.s1p --band-mhz 2400 2500 --limit-db -10 --max-step-mhz 25
 ```
 
-第一条会在指定位置建立新目录，已存在则拒绝覆盖。第二条只读显示组合检查清单。find_library 查询指定库的实际索引，其余示例使用合成数据。压降示例故意超标，预期往返 44.53 mV，返回 1。开工时按实际任务选择 `power` 电源、`mcu` 主控、`usb`、`bus` 总线、`analog` 模拟、`rf` 天线射频。通用项自动加入，`all` 选全部 87 项。默认含 52 项通用检查及机械层目标表、板与封装库清点表、板框孔槽、阻容感标准登记、3D 登记、布局、坐标、布线、过孔和丝印表。含 power 时加入换流和压降表，含 rf 时加入净空和射频记录表。示例数据单独保存。
+第一条会在指定位置建立新目录，已存在则拒绝覆盖。第二条只读显示组合检查清单。find_library 查询指定库的实际索引，其余示例使用合成数据。压降示例故意超标，预期往返 44.53 mV，返回 1。开工时按实际任务选择 `power` 电源、`mcu` 主控、`usb`、`bus` 总线、`analog` 模拟、`rf` 天线射频、`emc` 干扰、`highspeed` 高速及 `safety` 安规。通用项自动加入，`all` 选全部 117 项。默认含 67 项通用检查、制造复核与交付清单及机械层目标表、板与封装库清点表、板框孔槽、阻容感标准登记、3D 登记、布局、坐标、布线、过孔和丝印表。含 power 时加入换流和压降表，含 rf 时加入净空和射频记录表。示例数据单独保存。
 
 | 要解决的问题 | 读哪份说明 |
 |---|---|
@@ -111,6 +123,6 @@ py -3 -X utf8 scripts/check_s11.py assets/rf/demo.s1p --band-mhz 2400 2500 --lim
 
 新板会有 `START.md`、`AD/`、`Library/`、`Review/`、`Outputs/`。设计依据、逐脚记录与变体清单放在 Review。正式图纸和导出按修订及变体区分。先看 [开工模板](assets/project/START.md)、[封装与 3D](references/library.md)、[贴片图操作](references/ibom.md) 和 [装配对账](references/assembly.md)。
 
-在能运行 Python 3.9+ 的机器上，Codex 可直接调用配套工具，无第三方依赖。手动自测可在 Skill 目录执行 `py -3 -X utf8 -B scripts/selftest.py`。内附两个版本的合成样本和故障测试，不包含真实生产资料或第三方插件。
+在能运行 Python 3.9+ 的机器上，基础检查无需第三方依赖。手动自测可在 Skill 目录执行 `py -3 -X utf8 -B scripts/selftest.py`。内附两个版本的合成样本和故障测试，不包含真实生产资料或第三方插件。
 
 **能力边界**　这是 Codex 工作流和检查工具。AD 原生编辑、运行插件、ERC、DRC 及 3D 实机验证需要相应的 Windows AD 环境与可用操作权限。未连接时仍能完成设计计算、工程资料、可执行操作步骤以及已有导出物的核对。交互贴片图用于辅助装配，生产放行要回到同版源工程、正式输出和实际复核证据。

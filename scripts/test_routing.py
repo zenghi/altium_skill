@@ -32,6 +32,13 @@ class Routing(unittest.TestCase):
         return analyze(self.save("目标.csv", PADS, [self.pad]),
                        self.save("铜.csv", TRACKS, tracks))[0][1]
 
+    def test_chip_exit(self):
+        self.pad.update(Kind="CHIP", Lead_mm="0.20")
+        self.assertIn("未等宽", str(self.check(self.track)["issues"]))
+        self.assertFalse(self.check(dict(self.track, Width_mm=".4"))["issues"])
+        self.pad.update(Lead_mm=".19")
+        self.assertIn("0.20", str(self.check(dict(self.track, Width_mm=".4"))["issues"]))
+
     def test_examples(self):
         a, b = [s for _, s in analyze(EX / "pads.csv", EX / "tracks.csv")]
         self.assertEqual(a["issues"] + b["issues"], [])

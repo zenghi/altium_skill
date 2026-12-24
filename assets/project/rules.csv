@@ -2,3 +2,11 @@ Rule,Scope,Priority,Min,Preferred,Max,Unit,LayerOrReference,SourceAndRevision,AD
 ViaHole,普通镀通孔,待核,0.30,0.30,,mm,通孔,项目默认下限与板厂要求取严,Routing Via Style / Hole Size,普通过孔,元件孔及机械孔,待验证
 ViaDiameter,普通镀通孔,待核,0.50,0.50,,mm,通孔,项目默认下限与板厂要求取严,Routing Via Style / Via Diameter,普通过孔,元件孔及机械孔,待验证
 ViaRing,普通镀通孔,待核,0.10,0.10,,mm,通孔,项目默认下限与板厂要求取严,Minimum Annular Ring,普通过孔,元件孔及机械孔,待验证
+SignalWidth,低压普通数字信号,待核,0.15,0.20,,mm,走线,项目起始值,Width,普通数字线,电源及专用网络,待验证
+CopperGap,低压普通异网铜,待核,0.15,0.20,,mm,所有铜层,项目起始值,Clearance,普通异网铜,安规及专用间距,待验证
+MilledEdge,常规铣边,待核,0.30,0.50,,mm,成品边界,项目起始值,Board Outline Clearance,铜到铣边,V割及特殊边,待验证
+ChipLead,普通芯片首段,待核,0.20,0.30,,mm,焊盘出线边,项目起始值,SMD To Corner,居中等宽直出,阻抗和特殊扇出,待验证
+SilkHeight,常规丝印,待核,,1.00,,mm,Overlay,项目起始值,文字属性,文字高度,特殊标志,待验证
+SilkStroke,常规丝印,待核,,0.15,,mm,Overlay,项目起始值,文字及线宽,笔画宽度,特殊标志,待验证
+SilkGap,丝印到开窗,待核,0.15,0.15,,mm,Overlay,项目起始值,Silk To Solder Mask,阻焊开窗,厂商特例,待验证
+Probe,普通顶针,待核,,1.60,,mm,测试面,夹具起评值,测试点开窗,接触区直径,专用夹具,待验证

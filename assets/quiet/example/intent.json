@@ -1,0 +1,17 @@
+{
+  "board":"DEMO.work.PcbDoc", "frame":"AD_ABSOLUTE_MM", "snapshot_id":"DEMO_A01",
+  "chips":["U1"],
+  "orientation":[{"ref":"U1","side":"F","footprint":"MOCK4","angle_deg":0,
+    "pins":{"1":{"net":"VCC","delta":[-2,2]},"2":{"net":"GND","delta":[-2,-2]},"3":{"net":"DATA","delta":[2,-2]}},
+    "marks":[{"kind":"3D Pin 1","expected":[-2,2],"actual":[-2,2],"source":"合成 STEP 基准"}],
+    "tolerance_mm":0.01,"evidence":"合成顶视图 A"}],
+  "blocked":[[18,22,34,28]], "edge_mm":0.5, "clearance_mm":0.2,
+  "moves":[{"ref":"C1","origins":[[9,20],[12,21],[13,14]],"links":[["1","U1","1"],["2","U1","2"]],"radius_mm":1.6,"evidence":"合成布局窗口"}],
+  "routes":[{"ids":["2","3"],"evidence":"合成普通信号，允许去掉绕行"}],
+  "stitch":[
+    {"net":"GND","start":[2,2],"end":[44,2],"pitch_mm":3,"evidence":"合成底边","copper_evidence":"示例两面同域实铜"},
+    {"net":"GND","start":[2,5],"end":[2,26],"pitch_mm":3,"evidence":"合成左边","copper_evidence":"示例两面同域实铜"},
+    {"net":"GND","start":[44,5],"end":[44,26],"pitch_mm":3,"evidence":"合成右边","copper_evidence":"示例两面同域实铜"},
+    {"net":"GND","start":[5,26],"end":[17,26],"pitch_mm":3,"evidence":"合成顶部避开天线","copper_evidence":"示例两面同域实铜"}
+  ]
+}

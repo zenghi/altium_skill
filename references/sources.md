@@ -1,8 +1,19 @@
-# 2.5 版整合说明
+# 3.0 版整合说明
 
-当前首选源为 [zenghi/altium_lib 固定快照](https://github.com/zenghi/altium_lib/tree/18d912dfd7383c6296cdac320efdc57bf455d167)。[检索与方向核查](orientation.md)优先于下文历史库记录。索引从 22 个独立 PcbLib 提取，包含重复名称，未展开 IntLib。只记录候选，不代表逐件验收。
+## AD 版本与适用范围
 
-这套工作流为 Altium Designer 与 InteractiveHtmlBomForAD 编写。参考下列公开项目的工程方法，检查脚本、表格和示例单独实现。没有安装、执行或打包这些第三方 Skill、EDA 插件、Gerber 和仿真环境。资料核对日期为 2026-12-20。
+2026-12-24 核对 [官方下载](https://www.altium.com/products/downloads)、[发行说明](https://www.altium.com/documentation/altium-designer/public-release-notes)和[新增功能](https://www.altium.com/documentation/altium-designer/new)。目前列出的正式版为 2026-11-19 发布的 26.12.2，标准版 build 9、Develop build 8、Agile build 42。27.0 在该说明中属于后续版本。每次遇到版本差异时先核实实际版本、构建、约束系统和扩展来源，不为检查版本单独启动 AD。
+
+- 26.12 将随附的 .NET 从 8 切换至 10，部分不兼容的第三方扩展被移除。发行说明记录扩展版本错配导致 Method not found。出现此类异常时保留日志，按正式说明核实所有扩展版本，在允许升级且已备份的测试环境按官方指引更新并重新验证。不要静默升级用户环境或将 DelphiScript、JScript 错误一概归因于 .NET。
+- [原生脚本及边界](ad-bridge.md)按 [Altium 脚本说明](https://www.altium.com/documentation/altium-designer/scripting) 和公开实例整理。宿主 API、已有插件和项目输出配置需在本机小板复验。
+- [离线读取](quiet.md)按实测数据结构独立实现，对照 [KiCad Altium 读取器](https://github.com/KiCad/kicad-source-mirror/blob/master/pcbnew/pcb_io/altium/altium_parser_pcb.cpp)复核部分记录语义。在 [Altium-Designer-addons 的公开样本](https://github.com/Altium-Designer-addons/scripts-libraries/tree/b491876499766563ac0cdd49b3a205e8bae3a753)上测试 5 份 PcbDoc、2 份 SchDoc 的提取与报告。样本不随包分发，不能推断最新格式全兼容。
+- [缝合、网格和可制造性](fabrication.md)参考 [Via Stitching / Shielding](https://www.altium.com/documentation/altium-designer/pcb/via-stitching-via-shielding)。3 mm 和局部 2 mm 为普通板试排值，电磁、阻抗和绝缘要求需按实际条件验证。
+
+## 库与既有资料
+
+当前首选源为 [zenghi/altium_lib 固定快照](https://github.com/zenghi/altium_lib/tree/18d912dfd7383c6296cdac320efdc57bf455d167)。[检索与方向核查](orientation.md)优先于下文历史库记录。内置静态索引从 22 个独立 PcbLib 提取，包含重复名称，未展开 IntLib。[本地增量库](library-db.md)另查集成库。只记录候选，不代表逐件验收。
+
+这套工作流为 Altium Designer 与 InteractiveHtmlBomForAD 编写。参考下列公开项目的工程方法，检查脚本、表格和示例单独实现。没有安装、执行或打包这些第三方 Skill、EDA 插件、Gerber 和仿真环境。下列历史资料核对日期为 2026-12-20。
 
 | 参考项目与阅读位置 | 采用的做法 | 本版本中的变化 |
 |---|---|---|

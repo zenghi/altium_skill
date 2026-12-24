@@ -4,7 +4,7 @@ import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OPTIONAL = ("power", "mcu", "usb", "bus", "analog", "rf")
+OPTIONAL = ("power", "mcu", "usb", "bus", "analog", "rf", "emc", "highspeed", "safety")
 FIELDS = ["ID", "Topic", "Stage", "DesignAction", "FailureExample", "Verification", "Guide"]
 NOTES = ["Target", "SourceAndRevision", "Observed", "Evidence", "Status", "Retest"]
 

@@ -38,7 +38,8 @@ def create(root, rev, variant, chosen):
         shutil.copyfile(src, pin_template / src.name)
     save(rows, release / "checks.csv")
     shutil.copyfile(ASSETS / "nets/endpoints.csv", release / "expected.csv")
-    folders = ["placement", "routing", "silkscreen"]
+    shutil.copyfile(ASSETS / "release/manifest.csv", release / "manifest.csv")
+    folders = ["placement", "routing", "silkscreen", "fabrication"]
     if "power" in chosen:
         folders.append("power")
     if "rf" in chosen:
@@ -63,7 +64,7 @@ def main():
     p.add_argument("--rev", type=component, default="A", help="硬件修订，默认 A")
     p.add_argument("--variant", type=component, default="Base", help="变体目录名，默认 Base")
     p.add_argument("--topics", type=topics, default="base",
-                   help="逗号分隔专项 power,mcu,usb,bus,analog,rf 或 all，默认 base")
+                   help="逗号分隔专项 power,mcu,usb,bus,analog,rf,emc,highspeed,safety 或 all，默认 base")
     args = p.parse_args()
     try:
         create(args.folder.expanduser().absolute(), args.rev, args.variant, args.topics)

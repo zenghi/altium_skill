@@ -48,8 +48,8 @@ def screen(pad, tracks):
     depth, face, lead, tol = (pad[k + "_mm"] for k in ("Depth", "Face", "Lead", "Tol"))
     if min(depth, face, lead) <= 0 or not 0 <= tol < min(depth/2, face/2, lead):
         raise ValueError(f"{name} 核查焊盘尺寸、有效盘外直段和坐标容差")
-    if pad["Kind"] not in ("POWER", "SIGNAL"):
-        raise ValueError(f"{name} Kind 需填 POWER 或 SIGNAL")
+    if pad["Kind"] not in ("POWER", "SIGNAL", "CHIP"):
+        raise ValueError(f"{name} Kind 需填 CHIP、POWER 或 SIGNAL")
     angle = math.radians(pad["Exit_deg"] % 360)
     axis = complex(math.cos(angle), math.sin(angle))
     center = complex(pad["X_mm"], pad["Y_mm"])
@@ -83,6 +83,11 @@ def screen(pad, tracks):
                 issues.append("起线偏心")
             elif abs(a-center) > tolerance:
                 issues.append("未从焊盘中心起线")
+            if pad["Kind"] == "CHIP":
+                if abs(first_width-face) > EPS:
+                    issues.append("芯片首段未等宽，核对特殊扇出依据")
+                if lead < 0.20 - EPS:
+                    issues.append("芯片盘外目标小于常规 0.20 mm")
             if pad["Kind"] == "POWER" and abs(first_width-face) > EPS:
                 issues.append("电源首段未等宽，核载流或记录例外")
         changed = t["Layer"] != old_layer
