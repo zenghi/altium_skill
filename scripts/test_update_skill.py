@@ -148,10 +148,16 @@ class Package(unittest.TestCase):
                 client.unpack(archive(bad), NEW)
 
     def test_archive_safety(self):
-        for name in ("../outside", "d/../../out", "/absolute", "C:/bad", "d\\file", "file:ads",
+        for name in ("../outside", "d/../../out", "/absolute", "C:/bad", "file:ads",
                      ".Git/HEAD", "NUL.txt", "name.", "skill.md", client.STATE):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 client.unpack(archive({**self.new, name: b"x"}), NEW)
+        # On Windows writestr normalizes backslashes. Set both filename fields
+        # after building the ZIP to exercise the same raw archive on every OS.
+        data = archive({**self.new, "raw@separator": b"x"})
+        self.assertEqual(data.count(b"raw@separator"), 2)
+        with self.assertRaises(ValueError):
+            client.unpack(data.replace(b"raw@separator", b"raw\\separator"), NEW)
         for data in (archive(self.new, link=True), archive(self.new, comment=OLD)):
             with self.assertRaises(ValueError):
                 client.unpack(data, NEW)
