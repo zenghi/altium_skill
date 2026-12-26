@@ -1,0 +1,4 @@
+[mcp_servers.coffeen_altium]
+command = 'D:\EDA\altium-mcp\.venv\Scripts\python.exe'
+args = ['D:\EDA\altium-mcp\server\main.py']
+enabled_tools = ["get_server_status", "check_schematic"]

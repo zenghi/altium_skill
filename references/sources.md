@@ -1,4 +1,4 @@
-# 3.0 版整合说明
+# 3.1 版整合说明
 
 ## AD 版本与适用范围
 
@@ -8,6 +8,10 @@
 - [原生脚本及边界](ad-bridge.md)按 [Altium 脚本说明](https://www.altium.com/documentation/altium-designer/scripting) 和公开实例整理。宿主 API、已有插件和项目输出配置需在本机小板复验。
 - [离线读取](quiet.md)按实测数据结构独立实现，对照 [KiCad Altium 读取器](https://github.com/KiCad/kicad-source-mirror/blob/master/pcbnew/pcb_io/altium/altium_parser_pcb.cpp)复核部分记录语义。在 [Altium-Designer-addons 的公开样本](https://github.com/Altium-Designer-addons/scripts-libraries/tree/b491876499766563ac0cdd49b3a205e8bae3a753)上测试 5 份 PcbDoc、2 份 SchDoc 的提取与报告。样本不随包分发，不能推断最新格式全兼容。
 - [缝合、网格和可制造性](fabrication.md)参考 [Via Stitching / Shielding](https://www.altium.com/documentation/altium-designer/pcb/via-stitching-via-shielding)。3 mm 和局部 2 mm 为普通板试排值，电磁、阻抗和绝缘要求需按实际条件验证。
+
+## 可选的 MCP 工具
+
+[eda-agent](eda-agent.md) 与 [altium-mcp](altium-mcp.md) 各自记录所核对的提交、工具签名与使用限制。工具数量和展示板来自上游演示，不能代表本机验证结果。[Skill 自更新](updates.md)只跟随 zenghi/altium_skill 的 main，不获取第三方 MCP 程序。
 
 ## 库与既有资料
 

@@ -1,17 +1,23 @@
 ---
 name: altium-pcb
-description: 使用 Altium Designer 规划、创建、修改或审查 PCB 工程。涵盖新板开工、器件选型、SchLib 符号、SchDoc 原理图、zenghi/altium_lib 首选库、正负极与首脚方向、PcbLib 焊盘封装、简化 3D 封装、STEP 与 3D Body、阻容感标准模型、机械层分配与顶底配对、封装外框、装配层、庭院和尺寸标注、机械层 1（Mechanical 1）板框和挖孔、PrjPcb、PcbDoc、叠层、约束、布局布线、最短可行路径、焊盘居中直出、电源并联过孔与增径、测试点和通孔信号排针逐针功能丝印、ERC、ECO、DRC、变体、OutJob、BOM、贴片坐标及 InteractiveHtmlBomForAD 交互贴片图导出与对账。用于 AD 设计、改板、建库与投板复核。包括 PCB 分区与元件摆放、芯片朝向、去耦与试布、DC-DC 电源芯片布局走线、Buck、Boost、Buck-Boost、LDO、换流回路、Kelvin 取样、压降与散热、MCU、USB-C、I²C、SAR ADC、原理图状态与网表审查、射频 RF、PCB 天线、阻抗匹配、微带、GCPW、分层及 3D 净空、VNA 与 S11 调谐。默认静默处理，支持离线快照、集成库 SQLite 检索、STEP 包络、GND 缝合孔、铺铜、EMC、高速、安规、制造装配及成本检查。
+description: 使用 Altium Designer 规划、创建、修改或审查 PCB 工程。涵盖新板开工、器件选型、SchLib 符号、SchDoc 原理图、zenghi/altium_lib 首选库、正负极与首脚方向、PcbLib 焊盘封装、简化 3D 封装、STEP 与 3D Body、阻容感标准模型、机械层分配与顶底配对、封装外框、装配层、庭院和尺寸标注、机械层 1（Mechanical 1）板框和挖孔、PrjPcb、PcbDoc、叠层、约束、布局布线、最短可行路径、焊盘居中直出、电源并联过孔与增径、测试点和通孔信号排针逐针功能丝印、ERC、ECO、DRC、变体、OutJob、BOM、贴片坐标及 InteractiveHtmlBomForAD 交互贴片图导出与对账。用于 AD 设计、改板、建库与投板复核。包括 PCB 分区与元件摆放、芯片朝向、去耦与试布、DC-DC 电源芯片布局走线、Buck、Boost、Buck-Boost、LDO、换流回路、Kelvin 取样、压降与散热、MCU、USB-C、I²C、SAR ADC、原理图状态与网表审查、射频 RF、PCB 天线、阻抗匹配、微带、GCPW、分层及 3D 净空、VNA 与 S11 调谐。默认静默处理，支持离线快照、集成库 SQLite 检索、STEP 包络、GND 缝合孔、铺铜、EMC、高速、安规、制造装配及成本检查。支持按需接入 eda-agent 或 altium-mcp，使用前检查 Skill 更新。
 ---
 
-# Altium PCB 设计工作流 · 3.0
+# Altium PCB 设计工作流 · 3.1
 
 默认以中文交付，保留实际 AD 英文菜单、参数和文件名。以电路能工作、板能制造、料能贴对、首板能测为目标。只做当前任务相关的步骤。用户说“直接开工”时，先给能画、能算、能检查的设计结果。
 
+## 每次调用先静默检查一次
+
+1. 每次开始使用本 Skill 时，先定位本文件所在的可信安装目录。从目录外执行一次 `py -3 -I -B "<安装目录>\scripts\update_skill.py" --before-use`。无 py 时用 Python 3.9+ 的 `python` 或 `python3`，非 Windows 使用正斜杠。只执行本次调用实际加载的安装副本，不从工作项目里搜索同名脚本。用户要求离线、固定版本、正在维护 Skill 本身、环境禁止联网或设置了 `ALTIUM_PCB_OFFLINE=1` 时跳过。
+2. 若返回 `updated`，立即重新读取原路径的 SKILL.md，按新版继续，本次不再触发更新。每次调用只检查一次，不在子任务和脚本之间更新。无变化、断网、无权限、有本地改动或缺 Python 时沿用现有版本，不弹窗、不反复尝试。仅需核实最新版本时明确说明检查结果。见[同步范围与诊断](references/updates.md)。
+
 ## 默认静默，尽量零次打开 AD
 
-- 优先复用同修订、同变体的现有资料、快照和本地库。可直接在后台执行 `python -B scripts/quiet_board.py "<已保存的文档或快照>" "<新目录>" --quiet`。按[静默流程](references/quiet.md)查新鲜度和覆盖范围。不主动拉起 AD、资源管理器、浏览器、预览窗口或在线服务，不自动升级软件、安装模块或重复导出。
+- 优先复用同修订、同变体的现有资料、快照和本地库。可直接在后台执行 `python -B scripts/quiet_board.py "<已保存的文档或快照>" "<新目录>" --quiet`。按[静默流程](references/quiet.md)查新鲜度和覆盖范围。除上述 Skill 自检外，不主动拉起 AD、资源管理器、浏览器、预览窗口或在线服务，不自动升级 AD、MCP、插件、安装依赖或重复导出。
 - 只有原生编辑、未保存状态取数、重铺、DRC、正式出图等确实需要 AD 时，优先复用已有会话，集中一次完成。仅查看板、查库、核 BOM 或准备方案时无需打开 AD。不要为读版本号启动软件。不能静默完成的授权、许可或异常提示要停在该步，不盲点、不反复重启。保持用户打开的工程和未保存改动。
-- 默认生成建议和差异文件。需要原生编辑时只针对已授权、隔离的工作副本。按[桥接指南](references/ad-bridge.md)先测试本机 Build，预检整批候选，显式应用，重铺并回读后再保存。原生脚本属于试用功能，当前未实机验证。离线报告不替代 DRC、CAM 或正式贴片图。
+- 默认生成建议和差异文件。需要原生编辑时只针对已授权、隔离的工作副本。按[原生操作选择](references/ad-bridge.md)先测试本机 Build，预检整批候选，显式应用，重铺并回读后再保存。原生脚本属于试用功能，当前未实机验证。离线报告不替代 DRC、CAM 或正式贴片图。
+- 需要原生操作时，按用户指定或已部署的工具选一个桥接服务。都可用时优先 [eda-agent](references/eda-agent.md)，也可按 [altium-mcp](references/altium-mcp.md) 做网表对比和局部试布。先查实际工具参数与副本路径。禁止并发控制、自动换桥重放写入或为探测服务而启动 AD。试布先预演，`route_connections` 必须先显式传 `dry_run=true`。超时或部分成功时先停写，回读差异。
 
 ## 先确定从哪里开始
 
@@ -24,6 +30,7 @@ description: 使用 Altium Designer 规划、创建、修改或审查 PCB 工程
 
 | 用户目标 | 按需读取 | 最少交付 |
 |---|---|---|
+| Codex 接 MCP、控制已有 AD | [选择和验收](references/ad-bridge.md)、[eda-agent](references/eda-agent.md) 或 [altium-mcp](references/altium-mcp.md) | 已验证的副本、工具版本、实际变更、回读与待核项 |
 | 静默审板、离线读取、缩短绕行或布地孔 | [离线读板](references/quiet.md)、[芯片首段](references/launches.md)和[受控工作副本](references/ad-bridge.md) | 双面预览、差异、候选坐标、跳过原因和未覆盖项 |
 | 库同步、集成库和 STEP | [库数据库](references/library-db.md)与[模型包络](references/step-probe.md) | 按路径、子库、摘要和料号区分的候选，实际尺寸与待核项 |
 | 铺铜、地缝合、可制造性、成本 | [普通规则](references/defaults.md)与[工艺和报价](references/fabrication.md) | 铜颈、回流、禁入区、最大空档、钻铣钢网与同口径报价 |

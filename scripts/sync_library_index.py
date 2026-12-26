@@ -1,6 +1,6 @@
 """Refresh both public footprint inventories from zenghi/altium_lib main.
 
-Only this maintenance command contacts GitHub. It never commits or pushes.
+This maintenance command reads the source library. It never commits or pushes.
 """
 import argparse
 from contextlib import closing

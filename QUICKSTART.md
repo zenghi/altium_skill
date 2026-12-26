@@ -1,28 +1,32 @@
-# Altium PCB 中文 Skill 3.0 · 开工指南
+# Altium PCB 中文 Skill 3.1 · 开工指南
 
 用于 Codex，配合你已有的 Altium Designer 和 InteractiveHtmlBomForAD。可以从一句板卡需求、一个元件手册、一套已有工程或一份贴片图开始。
 
 ## 安装或升级
 
-本版保留 `$altium-pcb` 调用名。上一版用户先将旧文件夹移动到所有 `.agents/skills` 目录以外留档，再解压新版。已有项目不需重建。保留自定义库、规则和项目资料，先检查本地修改再合并。
+1. Windows 先确认已有 Python 3.9+。把安装包或 [GitHub 源码 ZIP](https://github.com/zenghi/altium_skill/archive/refs/heads/main.zip) 解压到下载目录，进入含 `SKILL.md` 的那一层，双击 **install-windows.cmd**。不要在压缩包内直接运行。带版本清单的安装包可离线首次安装，源码 ZIP 安装时需联网。
+2. 默认安装至 `%USERPROFILE%\.agents\skills\altium-pcb`。只有旧式 `.codex\skills\altium-pcb` 时原位处理。已有未修改的旧安装包可直接升级。提示 `local` 会保留现场，先把原文件夹完整移到技能目录以外备份，再安装并单独保留个人资料。只保留一份生效的安装。
+3. 新开 Codex 会话，输入 `$altium-pcb`。未发现时重启客户端。首次装好后，每次使用前由 Skill 指示 Codex [静默检查 GitHub](references/updates.md)。历史版本需要先升级一次。参见 [Codex 官方安装位置](https://developers.openai.com/codex/skills/)。
 
-把压缩包内的整个 `altium-pcb` 文件夹放到以下任一位置，任选一种，避免重复安装。
-
-- 所有项目共用，放在 `%USERPROFILE%\.agents\skills\altium-pcb\`。
-- 只在某个工程使用，放在 `<工程根目录>\.agents\skills\altium-pcb\`。
-
-最终应能看到 `altium-pcb\SKILL.md`，旁边有 `agents`、`assets`、`references` 和 `scripts`。不要多套一层同名目录。在 Codex 新会话中输入 `$altium-pcb` 选择，未出现时重启客户端。也可以先把整个文件夹放在工作区，直接指示 Codex “读取 altium-pcb/SKILL.md 并按其中流程工作”。参见 [Codex 官方安装位置](https://developers.openai.com/codex/skills/)。
-
-Windows 上可在**压缩包所在目录**打开 PowerShell 执行以下命令，已有同名安装时先保留旧版。
+按工程安装时，在**解压后的目录**用以下命令指向原安装目录，跳过全局安装。
 
 ```powershell
-$skills = Join-Path $HOME '.agents\skills'
-$target = Join-Path $skills 'altium-pcb'
-if (Test-Path -LiteralPath $target) { throw '已有 altium-pcb，请检查并备份原版本' }
-New-Item -ItemType Directory -Force -Path $skills | Out-Null
-Expand-Archive -LiteralPath '.\altium-pcb-v3.0.zip' -DestinationPath $skills
-Test-Path -LiteralPath (Join-Path $target 'SKILL.md')
+.\install-windows.cmd --target "D:\PCB\采集板\.agents\skills\altium-pcb"
 ```
+
+其他系统可用 `python3 -I -B scripts/update_skill.py --install`。也可以直接用 Git 安装到空目录。已从官方仓库克隆的旧版先在干净的 main 分支运行一次 `git pull --ff-only origin main`。
+
+```sh
+git clone https://github.com/zenghi/altium_skill.git "$HOME/.agents/skills/altium-pcb"
+```
+
+## 在已有 AD 会话试用 MCP
+
+已部署可信工具时优先试 [eda-agent](references/eda-agent.md)。也可用 [altium-mcp](references/altium-mcp.md) 做局部修改。先从只读检查开始，按[副本流程](references/ad-bridge.md)选择一个服务。
+
+> $altium-pcb 只读检查当前工程副本。如果已有 eda-agent 桥接，先确认版本、活动板完整路径和未保存状态。比对 U3 供电和地的原理图端点与 PCB 焊盘，再量去耦回路和出线首段。不要保存、运行 DRC 或拉起 AD，缺项就标为待核。
+
+> $altium-pcb 用已有 altium-mcp 在指定工作副本预演 LED_EN 的顶层走线。只用 dry_run=true，列出每段线宽、盘外直出长度、绕行和失败原因。不写铜、不变更规则。
 
 ## 默认不开 AD
 

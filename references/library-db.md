@@ -43,7 +43,7 @@ mark 只登记当前条目最近一次受审料号的人工结论。状态有 pe
 
 ## 两份离线索引
 
-从 Skill 根目录执行。默认先列独立库，再列集成库。可按名称精确查找，也可查文件或成员路径。任一表缺失或两表的 SourceRev 不一致时应完整更新 Skill，避免混用不同版本。已下载的副本和个人 SQLite 需要分别更新。
+从 Skill 根目录执行。默认先列独立库，再列集成库。可按名称精确查找，也可查文件或成员路径。任一表缺失或两表的 SourceRev 不一致时应完整更新 Skill，避免混用不同版本。新版 Skill [随使用自动更新两表](updates.md)，实际库文件和个人 SQLite 另行同步。
 
 ```sh
 python -B scripts/find_library.py RES_0603
@@ -59,7 +59,7 @@ python -B scripts/find_library.py PCB_Passive --source standalone
 
 - 每小时第 17 分钟检查，调度可能延迟。只有源提交或索引摘要变化才下载。通过 [Actions](https://github.com/zenghi/altium_skill/actions/workflows/sync-library-index.yml) 的 Run workflow 选择 main 可立即请求完整重建。修改同步逻辑或索引文件并推送到 main 也会重建。
 - 通过自测后只提交 altium_lib.csv、altium_intlib.csv 和 altium_index.json，内容无差异时不提交。发布前再次检查源版本。并发任务串行，不强推，推送遇到冲突时保留远端版本。失败可查看 Actions 日志，修正源库或同步脚本后再运行。
-- 使用目标仓库的临时 GITHUB_TOKEN，只申请 contents 写入权限。源库需公开可读，目标仓库需允许 Actions 写入 main。GitHub 可能暂停长期无活动的公开仓库定时任务，可在 Actions 中重新启用。个人 SQLite 和本机安装目录不会被远程修改。
+- 使用目标仓库的临时 GITHUB_TOKEN，只申请 contents 写入权限。源库需公开可读，目标仓库需允许 Actions 写入 main。GitHub 可能暂停长期无活动的公开仓库定时任务，可在 Actions 中重新启用。Actions 只更新 GitHub 仓库。本机下次使用 Skill 时再拉取已发布版本，不改个人 SQLite。
 
 ## 维护索引
 

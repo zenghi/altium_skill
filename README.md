@@ -1,12 +1,25 @@
 # Altium PCB 中文 Skill
 
-**v3.0**　用于 Codex 和 Altium Designer。输入板卡需求、器件手册或已有工程，从原理图和封装开始，检查布局、供电、射频与装配数据。贴片图沿用 [InteractiveHtmlBomForAD](https://github.com/lianlian33/InteractiveHtmlBomForAD)。
+**v3.1**　用于 Codex 和 Altium Designer。输入板卡需求、器件手册或已有工程，从原理图和封装开始，检查布局、供电、射频与装配数据。贴片图沿用 [InteractiveHtmlBomForAD](https://github.com/lianlian33/InteractiveHtmlBomForAD)。
 
 [安装与提示词](QUICKSTART.md) · [Skill 入口](SKILL.md) · [117 项检查清单](assets/knowledge/checks.csv) · [参考资料与适用范围](references/sources.md)
 
-## v3.0 · 默认静默处理
+## v3.1 · 使用前更新，按需连接 AD
 
-先读已有资料，日常查库、审板、试排地孔和核对装配文件均可离线进行。仅需原生操作时复用已有 AD 会话。支持的子集、命令和限制见[静默工作流](references/quiet.md)。不自动启动 AD、打开报告、保存原工程或联网升级。
+Windows 解压到下载目录，双击 [install-windows.cmd](install-windows.cmd) 一次。在 Codex 新会话使用 `$altium-pcb`。每次调用先[静默检查本仓库 main](references/updates.md)，有更新时同步整套 Skill 和两份封装索引。没有改动只查版本。断网或有个人修改时继续用本地副本，设置 `ALTIUM_PCB_OFFLINE=1` 可停用检查。
+
+需要操作已有 AD 时，Skill 负责设计约束、差异核查与验收，MCP 负责读写工作副本。两个社区项目均为可选接入，按上游源码核对，尚未在 AD 实机验证。
+
+| 选择 | 适用场景 | 第一次试用 |
+|---|---|---|
+| [salitronic/eda-agent](references/eda-agent.md) | 优先用于原理图、封装与 3D、布局布线、覆铜、DRC 和制造输出 | [只读配置](assets/mcp/eda-agent.toml)启用精简工具清单，先核桥接版本和活动板 |
+| [coffeenmusic/altium-mcp](references/altium-mcp.md) | 修改单页、放置器件、局部试布、编译网表比较及 DRC | [限制工具的配置](assets/mcp/altium-mcp.toml)先查环境。布线显式预演，DRC 可能弹窗 |
+
+[如何选择桥接和校验结果](references/ad-bridge.md) · 默认沿用 AD 和 InteractiveHtmlBomForAD，不自动安装第三方程序或更换 EDA 平台。
+
+## 默认静默处理
+
+先读已有资料，日常查库、审板、试排地孔和核对装配文件均可离线进行。仅需原生操作时复用已有 AD 会话。支持的子集、命令和限制见[静默工作流](references/quiet.md)。不自动启动 AD、打开报告、保存原工程或升级第三方软件。
 
 | 规划阶段 | 本版合并交付 |
 |---|---|
@@ -26,7 +39,7 @@ python -B scripts/quiet_board.py assets/quiet/example/demo.snapshot ../demo-chec
 
 ## 开工
 
-将含 `SKILL.md` 的目录命名为 `altium-pcb`，放到 `~/.agents/skills/` 或项目的 `.agents/skills/`。从 GitHub 下载源码 ZIP 时，先找到真正含有 `SKILL.md` 的那一层目录。已有版本先备份。新开 Codex 会话，输入以下需求并换成自己的参数。
+安装到用户目录或指定工程的方式见[开工指南](QUICKSTART.md)。新开 Codex 会话，输入以下需求并换成自己的参数。
 
 > $altium-pcb 做一块 12 V 输入的无线采集板，3.3 V 供电，有 USB、SPI 存储和模拟输入。先看当前目录的手册与结构图，算电源和采样误差，给首个单元的逐脚接线。画顶底面分区，比较主控朝向，先试电源换流和最难的通道，核天线与机壳净空。最后按变体导出并核对交互贴片图。
 
@@ -43,7 +56,7 @@ python -B scripts/quiet_board.py assets/quiet/example/demo.snapshot ../demo-chec
 
 [查库和方向验收](references/orientation.md) · [方向记录表](assets/project/orientation.csv) · [独立库索引](assets/knowledge/altium_lib.csv) · [集成库索引](assets/knowledge/altium_intlib.csv) · [当前索引版本与数量](assets/knowledge/altium_index.json) · [同步说明](references/library-db.md)
 
-[GitHub Actions 自动同步](https://github.com/zenghi/altium_skill/actions/workflows/sync-library-index.yml)每小时第 17 分钟检查一次源库 main，发现更新时重建两表，测试通过后提交到本仓库 main。可在 Actions 里选择 **Run workflow** 手动刷新。安装到本机的 Skill 需要另行更新。
+[GitHub Actions 自动同步](https://github.com/zenghi/altium_skill/actions/workflows/sync-library-index.yml)每小时第 17 分钟检查一次源库 main，发现更新时重建两表，测试通过后提交到本仓库 main。可在 Actions 里选择 **Run workflow** 手动刷新。新版 Skill 下次调用时拉取已发布的两份索引。源库原件和个人 SQLite 仍单独维护。
 
 ## 机械层和阻容感模型
 

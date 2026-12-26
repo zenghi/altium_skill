@@ -1,0 +1,10 @@
+[mcp_servers.eda_agent]
+command = "eda-agent"
+args = ["--no-dashboard"]
+
+[mcp_servers.eda_agent.env]
+EDA_AGENT_BACKEND = "altium"
+EDA_AGENT_TOOLSET = "minimal"
+EDA_AGENT_READONLY = "1"
+EDA_AGENT_UI_AUTOMATION = "0"
+EDA_AGENT_UPDATE_CHECK = "0"

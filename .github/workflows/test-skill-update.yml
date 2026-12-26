@@ -1,0 +1,25 @@
+name: Test local skill updates
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/test-skill-update.yml'
+      - 'install-windows.cmd'
+      - 'scripts/update_*.py'
+      - 'scripts/test_update_*.py'
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Verify ZIP install, recovery, offline operation and Git fast-forward
+        run: python -B -X utf8 -m unittest discover -s scripts -p "test_update_*.py" -v
