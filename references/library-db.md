@@ -53,6 +53,14 @@ python -B scripts/find_library.py PCB_Passive --source standalone
 
 独立表沿用 LibraryPath、Footprint、ModelIDMarkers、SourceRev 四列，集成库表在 LibraryPath 后增加 Member。区分同一 IntLib 的不同内嵌 PCB 库，例如 `电源芯片.IntLib` 的 `PCBLib/0.pcblib` 和 `PCBLib/1.pcblib`。ModelIDMarkers 按 3D Body 的非空 MODELID 计数，不能据此判断模型可用性。原理图符号、详细几何及人工复核记录保留在本地数据库。
 
+## GitHub 自动同步
+
+[工作流](../.github/workflows/sync-library-index.yml)运行在 zenghi/altium_skill 的 main 分支。通过 Git 只读检查公开源库，不需要跨仓库密钥或运行 AD。
+
+- 每小时第 17 分钟检查，调度可能延迟。只有源提交或索引摘要变化才下载。通过 [Actions](https://github.com/zenghi/altium_skill/actions/workflows/sync-library-index.yml) 的 Run workflow 选择 main 可立即请求完整重建。修改同步逻辑或索引文件并推送到 main 也会重建。
+- 通过自测后只提交 altium_lib.csv、altium_intlib.csv 和 altium_index.json，内容无差异时不提交。发布前再次检查源版本。并发任务串行，不强推，推送遇到冲突时保留远端版本。失败可查看 Actions 日志，修正源库或同步脚本后再运行。
+- 使用目标仓库的临时 GITHUB_TOKEN，只申请 contents 写入权限。源库需公开可读，目标仓库需允许 Actions 写入 main。GitHub 可能暂停长期无活动的公开仓库定时任务，可在 Actions 中重新启用。个人 SQLite 和本机安装目录不会被远程修改。
+
 ## 维护索引
 
 仅维护者运行 [sync_library_index.py](../scripts/sync_library_index.py)。该命令会连接 GitHub，读取固定的公开源 `zenghi/altium_lib` 的 `main`，在临时目录构建同一提交的两表。使用独立 Python 环境安装 [锁定的依赖](../scripts/requirements-index.txt)。默认检查版本和两表摘要，相同则跳过下载。加 `--probe` 仅输出 current 或 changed，加 `--force` 可强制重建。源库版本中途变化、解析失败、重复键或任一表为空时停止发布。删除和改名通过全量重建同步。脚本不修改源库或个人数据库，不自行提交。

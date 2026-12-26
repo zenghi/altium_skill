@@ -1,0 +1,69 @@
+name: Sync Altium footprint indexes
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-library-index.yml'
+      - 'scripts/sync_library_index.py'
+      - 'scripts/requirements-index.txt'
+      - 'scripts/library_db.py'
+      - 'scripts/find_library.py'
+      - 'assets/knowledge/altium_lib.csv'
+      - 'assets/knowledge/altium_intlib.csv'
+      - 'assets/knowledge/altium_index.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: altium-library-index
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'zenghi/altium_skill' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Check source revision and index digests
+        id: probe
+        run: |
+          state=$(python3 -B scripts/sync_library_index.py --probe)
+          echo "state=$state" >> "$GITHUB_OUTPUT"
+          echo "altium_lib/main — $state" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Build both inventories and run offline tests
+        if: steps.probe.outputs.state == 'changed' || github.event_name != 'schedule'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/index-env"
+          python="$RUNNER_TEMP/index-env/bin/python"
+          "$python" -m pip install --only-binary=:all: --require-hashes --no-deps -r scripts/requirements-index.txt
+          "$python" -B scripts/sync_library_index.py --force
+          "$python" -B scripts/selftest.py
+          cat assets/knowledge/altium_index.json >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish only the two CSVs and their manifest
+        if: steps.probe.outputs.state == 'changed' || github.event_name != 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- assets/knowledge/altium_lib.csv assets/knowledge/altium_intlib.csv assets/knowledge/altium_index.json
+          if git diff --cached --quiet; then
+            echo "No index changes." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git diff --cached --check
+          test "$(python3 -B scripts/sync_library_index.py --probe)" = current
+          sha=$(python3 -c 'import json; print(json.load(open("assets/knowledge/altium_index.json"))["revision"][:12])')
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "同步 altium_lib $sha 的独立与集成封装索引"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main

@@ -43,6 +43,8 @@ python -B scripts/quiet_board.py assets/quiet/example/demo.snapshot ../demo-chec
 
 [查库和方向验收](references/orientation.md) · [方向记录表](assets/project/orientation.csv) · [独立库索引](assets/knowledge/altium_lib.csv) · [集成库索引](assets/knowledge/altium_intlib.csv) · [当前索引版本与数量](assets/knowledge/altium_index.json) · [同步说明](references/library-db.md)
 
+[GitHub Actions 自动同步](https://github.com/zenghi/altium_skill/actions/workflows/sync-library-index.yml)每小时第 17 分钟检查一次源库 main，发现更新时重建两表，测试通过后提交到本仓库 main。可在 Actions 里选择 **Run workflow** 手动刷新。安装到本机的 Skill 需要另行更新。
+
 ## 机械层和阻容感模型
 
 | 板级单层或顶 / 底层对 | 用途 |
