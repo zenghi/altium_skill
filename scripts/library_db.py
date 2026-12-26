@@ -344,6 +344,33 @@ def report(db):
     return summary
 
 
+def export_index(db, dest):
+    """Rebuild the four-column standalone inventory from parsed 3D bodies."""
+    revisions = [row[0] for row in db.execute("SELECT DISTINCT revision FROM files")]
+    if len(revisions) != 1 or not re.fullmatch(r"[0-9a-f]{40}", revisions[0]):
+        raise ValueError("发布索引需要单一完整的源库 Git 提交号")
+    if db.execute("SELECT 1 FROM issues LIMIT 1").fetchone():
+        raise ValueError("库读取有错误，请先用 report 核对")
+    rows = []
+    files = set()
+    for path, name, details, gaps in db.execute("""
+            SELECT path,name,details,gaps FROM items
+            WHERE kind='pcb' AND member='' AND path LIKE '%.pcblib' ORDER BY path,id"""):
+        if "未知实体格式" in gaps or "字符编码待核" in gaps:
+            raise ValueError(f"封装未可靠解析 {path} / {name}")
+        # Text primitives can contain leftover MODELID bytes. Only count body fields.
+        markers = sum(bool(m.get("MODELID")) for m in json.loads(details)["models"])
+        rows.append((path, name, markers, revisions[0]))
+        files.add(path)
+    if not rows:
+        raise ValueError("未找到独立 PcbLib 封装")
+    with dest.open("x", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(("LibraryPath", "Footprint", "ModelIDMarkers", "SourceRev"))
+        writer.writerows(rows)
+    return dict(files=len(files), footprints=len(rows), revision=revisions[0])
+
+
 def m1_review(db, dest):
     def cell(value):
         value = str(value)
@@ -388,6 +415,9 @@ def main(argv=None):
     query.add_argument("--kind", choices=["pcb", "sch"])
     query.add_argument("--details", action="store_true")
     cmds.add_parser("report", help="显示覆盖情况与读取错误").add_argument("db", type=Path)
+    index = cmds.add_parser("export-index", help="从同一提交的数据库另存独立封装库索引")
+    index.add_argument("db", type=Path)
+    index.add_argument("output", type=Path)
     m1 = cmds.add_parser("m1", help="另存可能占用 Mechanical 1 的 3D 实体清单")
     m1.add_argument("db", type=Path)
     m1.add_argument("output", type=Path)
@@ -428,6 +458,9 @@ def main(argv=None):
                 stats = report(db)
                 emit(stats)
                 return int(bool(stats["issues"]))
+            if args.action == "export-index":
+                emit(export_index(db, args.output))
+                return 0
             if args.action == "m1":
                 emit(m1_review(db, args.output))
                 return 0

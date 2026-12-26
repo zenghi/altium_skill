@@ -39,7 +39,7 @@ python -B scripts/quiet_board.py assets/quiet/example/demo.snapshot ../demo-chec
 
 ## 自有库与方向检查
 
-封装与 3D 模型优先使用 [zenghi/altium_lib](https://github.com/zenghi/altium_lib)，分别核对，有缺项时先查库内 IntLib，确认无适配项后才外查缺失部分。优先查本地 SQLite 及对应源库。缺少数据库时运行 `python scripts/find_library.py RES_0603` 检索独立封装库。已建立 22 个 PcbLib 的 1,331 条记录索引，同名候选按来源分别列出。使用前核对正负极、首脚、编号绕向、3D、装配和贴片方向。
+封装与 3D 模型优先使用 [zenghi/altium_lib](https://github.com/zenghi/altium_lib)，分别核对，有缺项时先查库内 IntLib，确认无适配项后才外查缺失部分。优先查本地 SQLite 及对应源库。缺少数据库时运行 `python scripts/find_library.py RES_0603` 检索独立封装库。内置索引基于 [altium_lib b76d1b5](https://github.com/zenghi/altium_lib/tree/b76d1b57d833b94b385e87554d1594b5d633676b)，覆盖 22 个独立 PcbLib 的 1,331 条记录，同名候选按来源分别列出。完整数据库另含 1,663 条 IntLib 封装记录，详见[同步与实测](references/library-db.md)。使用前核对正负极、首脚、编号绕向、3D、装配和贴片方向。
 
 [查库和方向验收](references/orientation.md) · [方向记录表](assets/project/orientation.csv) · [自有库索引](assets/knowledge/altium_lib.csv)
 

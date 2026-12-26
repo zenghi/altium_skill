@@ -41,6 +41,18 @@ python scripts/library_db.py mark $db $id verified --mpn $mpn --sha256 $sha256 -
 
 mark 只登记当前条目最近一次受审料号的人工结论。状态有 pending 待核、verified 已验证、error 存在错误、fixed 已修复待复验、blocked 禁用。先完成手册、尺寸、极性及 1 脚、翻面和装配检查，才可以登记 verified。对比 reviewed_mpn、reviewed_revision 与 evidence 不同的对象必须重新复核。证据路径和复核真实性由项目负责，脚本不会代签。多料号、历史结论在项目复核表中分开保存。
 
+## 更新内置封装索引
+
+在已核对来源、无本地改动的源库上，按上文运行 sync，传入完整 Git 提交号。先核对 report 的文件数和读取错误，再生成独立 PcbLib 的四列 CSV。输出必须为新文件。
+
+```powershell
+python scripts/library_db.py export-index $db D:/PCB/altium_lib-new.csv
+```
+
+核对路径、封装名、模型 ID 数及 SourceRev 后再更新 `assets/knowledge/altium_lib.csv`。ModelIDMarkers 只统计 3D Body 记录中的非空 MODELID，按实体计数，同一个模型被多次使用时分别计入。IntLib 内的封装保留在 SQLite 中，按路径、成员和封装名区分。数据库和库文件不随 Skill 发布。
+
 ## 快照实测
 
-在 [18d912d 版本](https://github.com/zenghi/altium_lib/tree/18d912dfd7383c6296cdac320efdc57bf455d167) 上扫描 88 个源文件。独立库有 1,331 个封装，IntLib 中另读到 1,663 个封装。合计 2,994 个封装和 1,276 个符号，保留重名。读取到 43,701 个焊盘、19,749 条引脚记录及 5,316 条实体记录。1,499 个封装条目含占用 M1 的 3D 层标志，需复核实际映射。RES_0603 的 RES0603.STEP 原始包络为 1.60 × 0.82 × 0.45 mm。全部初始状态为 pending。复跑同一修订时 88 份文件均复用缓存。
+[altium_lib 提交 b76d1b5](https://github.com/zenghi/altium_lib/tree/b76d1b57d833b94b385e87554d1594b5d633676b) 共读取 88 份库文件。22 个独立 PcbLib 有 1,331 条封装记录，IntLib 内另有 1,663 条。合计 2,994 条封装、1,276 条符号、43,701 个焊盘、19,749 条引脚和 5,316 条 3D 实体记录。重复同步时 88 份文件均复用缓存。
+
+[PR #1](https://github.com/zenghi/altium_lib/pull/1) 已将 1,499 条封装记录中的 3,664 个 M1 实体迁至 M13。合并后全库回读，M1 上有 0 个 3D 实体，M13 上有 5,196 个。其他层的 120 个实体保留原层。M1 上仍可能有非 3D 图元，贴片图需另核板框。RES_0603 的 RES0603.STEP 位于 M13，原始包络为 1.60 × 0.82 × 0.45 mm。查到候选后仍需核实模型链接、方向、极性及翻面。新建数据库的条目初始状态均为 pending。

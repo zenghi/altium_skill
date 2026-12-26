@@ -82,6 +82,29 @@ class LibraryDB(unittest.TestCase):
         self.assertEqual(payload["pins"][0]["x_raw"], -30)
         self.assertEqual(payload["pins"][0]["number"], "11")
 
+    def test_export_index(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.dict("sys.modules", olefile=Source):
+            path = Path(tmp)
+            root = path / "source"
+            root.mkdir()
+            (root / "other.PcbLib").write_bytes(b"chip")
+            (root / "demo.IntLib").write_bytes(b"bundle")
+            db = str(path / "test.sqlite")
+            out = path / "index.csv"
+            revision = "a" * 40
+            args = ["export-index", db, str(out)]
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(lib.main(["sync", str(root), db, "--revision", "local"]), 0)
+                self.assertRaises(SystemExit, lib.main, args)
+                self.assertFalse(out.exists())
+                self.assertEqual(lib.main(["sync", str(root), db, "--revision", revision]), 0)
+                self.assertEqual(lib.main(args), 0)
+                self.assertRaises(SystemExit, lib.main, args)
+            # The demo has a spurious text MODELID and a same-name copy inside an IntLib.
+            self.assertEqual(out.read_bytes(),
+                             ("LibraryPath,Footprint,ModelIDMarkers,SourceRev\n"
+                              f"other.PcbLib,DEMO,1,{revision}\n").encode())
+
     def test_update_and_review(self):
         with tempfile.TemporaryDirectory() as tmp, patch.dict("sys.modules", olefile=Source):
             path = Path(tmp)
