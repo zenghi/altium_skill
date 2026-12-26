@@ -3,6 +3,7 @@ import contextlib
 import io
 import json
 from pathlib import Path
+import sqlite3
 import struct
 import tempfile
 import unittest
@@ -33,9 +34,12 @@ def demo():
 
 class Fake:
     def __init__(self, stream):
-        self.bundle = stream.read().startswith(b"bundle")
+        content = stream.read()
+        self.bundle = content.startswith(b"bundle")
         self.records = {"Parameters": record(b"|PATTERN=DEMO"), "Data": demo(),
                         "Header": b"\x03", "0.pcblib": b"\x02" + zlib.compress(b"chip")}
+        if content in (b"bundle-multi", b"bundle-damaged"):
+            self.records["1.pcblib"] = b"\0chip" if content == b"bundle-multi" else b"\x02bad"
 
     def __enter__(self):
         return self
@@ -44,7 +48,9 @@ class Fake:
         pass
 
     def listdir(self):
-        return [["PCBLib", "0.pcblib"]] if self.bundle else [["DEMO", "Parameters"]]
+        if self.bundle:
+            return [["PCBLib", name] for name in reversed(self.records) if name.endswith(".pcblib")]
+        return [["DEMO", "Parameters"]]
 
     def openstream(self, stream):
         return io.BytesIO(self.records[stream[-1]])
@@ -104,6 +110,48 @@ class LibraryDB(unittest.TestCase):
             self.assertEqual(out.read_bytes(),
                              ("LibraryPath,Footprint,ModelIDMarkers,SourceRev\n"
                               f"other.PcbLib,DEMO,1,{revision}\n").encode())
+
+    def test_integrated_index(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.dict("sys.modules", olefile=Source):
+            path = Path(tmp)
+            root = path / "source"
+            root.mkdir()
+            (root / "other.PcbLib").write_bytes(b"chip")
+            (root / "电源.IntLib").write_bytes(b"bundle-multi")
+            db = str(path / "cache.sqlite")
+            out = path / "integrated.csv"
+            revision = "b" * 40
+            with contextlib.redirect_stdout(io.StringIO()) as stdout:
+                self.assertEqual(lib.main(["sync", str(root), db, "--revision", revision]), 0)
+                self.assertEqual(lib.main(["export-index", db, str(out), "--integrated"]), 0)
+            self.assertEqual(json.loads(stdout.getvalue().splitlines()[-1]),
+                             dict(files=1, members=2, footprints=2, revision=revision))
+            self.assertEqual(out.read_bytes(),
+                             ("LibraryPath,Member,Footprint,ModelIDMarkers,SourceRev\n"
+                              f"电源.IntLib,PCBLib/0.pcblib,DEMO,1,{revision}\n"
+                              f"电源.IntLib,PCBLib/1.pcblib,DEMO,1,{revision}\n").encode())
+
+    def test_invalid_integrated_index_does_not_publish(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.closing(sqlite3.connect(":memory:")) as db:
+            path = Path(tmp)
+            bundle = path / "test.IntLib"
+            out = path / "index.csv"
+            bundle.write_bytes(b"bundle-damaged")
+            lib.sync(db, path, "c" * 40, module=Source)
+            with self.assertRaisesRegex(ValueError, "库读取有错误"):
+                lib.export_index(db, out, integrated=True)
+            self.assertFalse(out.exists())
+            bundle.write_bytes(b"bundle-multi")
+            db.execute("PRAGMA foreign_keys=ON")
+            lib.sync(db, path, "d" * 40, module=Source)
+            for column, value in [("member", ""), ("name", ""), ("gaps", "未知实体格式"),
+                                  ("details", "{}"), ("member", "PCBLib/0.pcblib")]:
+                with self.subTest(column=column, value=value):
+                    db.execute(f"UPDATE items SET {column}=?", (value,))
+                    with self.assertRaises(ValueError):
+                        lib.export_index(db, out, integrated=True)
+                    db.rollback()
+                    self.assertFalse(out.exists())
 
     def test_update_and_review(self):
         with tempfile.TemporaryDirectory() as tmp, patch.dict("sys.modules", olefile=Source):

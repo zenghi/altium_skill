@@ -11,7 +11,7 @@
 
 ## 库与既有资料
 
-当前首选源为 [zenghi/altium_lib 固定快照](https://github.com/zenghi/altium_lib/tree/b76d1b57d833b94b385e87554d1594b5d633676b)。[检索与方向核查](orientation.md)优先于下文历史库记录。内置静态索引从 22 个独立 PcbLib 提取，包含重复名称，未展开 IntLib。[本地增量库](library-db.md)另查集成库。只记录候选，不代表逐件验收。
+当前首选源为 [zenghi/altium_lib](https://github.com/zenghi/altium_lib)。[版本清单](../assets/knowledge/altium_index.json)记录两份封装索引共同使用的源提交、各自数量和摘要。[检索与方向核查](orientation.md)优先于下文历史库记录。独立库和 IntLib 的封装按来源分别列出，完整参数与符号另查[本地增量库](library-db.md)。候选仍需逐件验收。
 
 这套工作流为 Altium Designer 与 InteractiveHtmlBomForAD 编写。参考下列公开项目的工程方法，检查脚本、表格和示例单独实现。没有安装、执行或打包这些第三方 Skill、EDA 插件、Gerber 和仿真环境。下列历史资料核对日期为 2026-12-20。
 

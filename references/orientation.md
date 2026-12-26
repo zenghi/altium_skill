@@ -3,7 +3,7 @@
 ## 封装和 3D 分开查找
 
 1. 新建、替换、更新或复用元件，先在 [zenghi/altium_lib](https://github.com/zenghi/altium_lib) 查完整 MPN、后缀、封装代号、脚距、尺寸和别名。记录实际提交、文件路径、封装名和模型 ID。已有板保留原版，先做差异复核。厂商手册始终用于核实规格和方向。
-2. 优先查[本地独立库与 IntLib 数据库](library-db.md)。缺数据库时先筛[封装索引](../assets/knowledge/altium_lib.csv)，回到 `台湾封装/` 的 PcbLib 看焊盘和内嵌 3D Body，检查同名及带数字后缀的库。再查 `集成库文件/` 下对应 IntLib，离线未能确认时才在已有 AD 会话的副本中提取源库，检查其封装与模型链接。索引只覆盖独立 PcbLib，ModelIDMarkers 只计 3D 实体的非空模型 ID。零个标记仍可能有简化实体，多个标记也可能是组合模型。另查实际模型链接和层号。
+2. 优先查[本地独立库与 IntLib 数据库](library-db.md)。缺数据库时用 `find_library.py` 检索[独立库](../assets/knowledge/altium_lib.csv)与[集成库](../assets/knowledge/altium_intlib.csv)。同一 IntLib 内的同名封装也可能来自不同成员，逐一核对路径、Member 和实际焊盘。检查内嵌 3D Body 与外链，离线无法确认时再用现有 AD 会话的副本提取源库。ModelIDMarkers 只计 3D 实体的非空模型 ID。零个标记仍可能有简化实体，多个标记也可能是组合模型。
 3. **仅缺什么才外查什么**。有合格封装但少 3D 时保留焊盘，只找模型。反之复用合格模型并核实对齐。查遍自有库无适配项或候选经手册证实错误，记录检索范围和排除理由后，优先厂商推荐封装及官方 STEP，再考虑 KitSprout 等其他来源。外部仍缺时按手册自建。访问失败或只查过索引时标待核，不能据此断言库里没有。
 4. 在 [方向记录](../assets/project/orientation.csv) 按位号和基准特征分别记录。FootprintSource 和 ModelSource 分别写仓库、提交、路径和对象，SearchEvidence 记录搜索结果，外查填 FallbackReason。相同料号可共享库级证据，板面和旋转逐位号核对。无实物、无极性或无可见模型标记等在对应字段写明原因。
 

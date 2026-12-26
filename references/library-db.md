@@ -1,6 +1,6 @@
 # 离线封装库与符号库
 
-新项目先查 [zenghi/altium_lib](https://github.com/zenghi/altium_lib)。完整库和 SQLite 放在项目私有目录，不提交二进制、模型或内部复核记录。查库、同步与测量都不启动 AD。内置 [名称索引](../assets/knowledge/altium_lib.csv) 仍可快速初筛独立 PcbLib，集成库要继续检查。
+新项目先查 [zenghi/altium_lib](https://github.com/zenghi/altium_lib)。完整库和 SQLite 放在项目私有目录，不提交二进制、模型或内部复核记录。查库、同步与测量都不启动 AD。内置[独立封装表](../assets/knowledge/altium_lib.csv)和[集成库封装表](../assets/knowledge/altium_intlib.csv)共用[版本清单](../assets/knowledge/altium_index.json)。
 
 ## 一次建库，按变更同步
 
@@ -41,17 +41,38 @@ python scripts/library_db.py mark $db $id verified --mpn $mpn --sha256 $sha256 -
 
 mark 只登记当前条目最近一次受审料号的人工结论。状态有 pending 待核、verified 已验证、error 存在错误、fixed 已修复待复验、blocked 禁用。先完成手册、尺寸、极性及 1 脚、翻面和装配检查，才可以登记 verified。对比 reviewed_mpn、reviewed_revision 与 evidence 不同的对象必须重新复核。证据路径和复核真实性由项目负责，脚本不会代签。多料号、历史结论在项目复核表中分开保存。
 
-## 更新内置封装索引
+## 两份离线索引
 
-在已核对来源、无本地改动的源库上，按上文运行 sync，传入完整 Git 提交号。先核对 report 的文件数和读取错误，再生成独立 PcbLib 的四列 CSV。输出必须为新文件。
+从 Skill 根目录执行。默认先列独立库，再列集成库。可按名称精确查找，也可查文件或成员路径。任一表缺失或两表的 SourceRev 不一致时应完整更新 Skill，避免混用不同版本。已下载的副本和个人 SQLite 需要分别更新。
+
+```sh
+python -B scripts/find_library.py RES_0603
+python -B scripts/find_library.py SOP8 --exact --source integrated
+python -B scripts/find_library.py PCB_Passive --source standalone
+```
+
+独立表沿用 LibraryPath、Footprint、ModelIDMarkers、SourceRev 四列，集成库表在 LibraryPath 后增加 Member。区分同一 IntLib 的不同内嵌 PCB 库，例如 `电源芯片.IntLib` 的 `PCBLib/0.pcblib` 和 `PCBLib/1.pcblib`。ModelIDMarkers 按 3D Body 的非空 MODELID 计数，不能据此判断模型可用性。原理图符号、详细几何及人工复核记录保留在本地数据库。
+
+## 维护索引
+
+仅维护者运行 [sync_library_index.py](../scripts/sync_library_index.py)。该命令会连接 GitHub，读取固定的公开源 `zenghi/altium_lib` 的 `main`，在临时目录构建同一提交的两表。使用独立 Python 环境安装 [锁定的依赖](../scripts/requirements-index.txt)。默认检查版本和两表摘要，相同则跳过下载。加 `--probe` 仅输出 current 或 changed，加 `--force` 可强制重建。源库版本中途变化、解析失败、重复键或任一表为空时停止发布。删除和改名通过全量重建同步。脚本不修改源库或个人数据库，不自行提交。
+
+```sh
+python -m pip install --only-binary=:all: --require-hashes --no-deps -r scripts/requirements-index.txt
+python -B scripts/sync_library_index.py
+python -B scripts/selftest.py
+```
+
+完全离线时，已核对本地数据库与实际 Git 提交一致的维护者可分别导出两份候选 CSV 到新文件。发布时三份文件必须同版，禁止仅替换其中一份。
 
 ```powershell
 python scripts/library_db.py export-index $db D:/PCB/altium_lib-new.csv
+python scripts/library_db.py export-index $db D:/PCB/altium_intlib-new.csv --integrated
 ```
 
-核对路径、封装名、模型 ID 数及 SourceRev 后再更新 `assets/knowledge/altium_lib.csv`。ModelIDMarkers 只统计 3D Body 记录中的非空 MODELID，按实体计数，同一个模型被多次使用时分别计入。IntLib 内的封装保留在 SQLite 中，按路径、成员和封装名区分。数据库和库文件不随 Skill 发布。
+## 历史迁移基线
 
-## 快照实测
+以下为 PR #1 合并当时的检查结果。当前版本与数量以[索引清单](../assets/knowledge/altium_index.json)为准。
 
 [altium_lib 提交 b76d1b5](https://github.com/zenghi/altium_lib/tree/b76d1b57d833b94b385e87554d1594b5d633676b) 共读取 88 份库文件。22 个独立 PcbLib 有 1,331 条封装记录，IntLib 内另有 1,663 条。合计 2,994 条封装、1,276 条符号、43,701 个焊盘、19,749 条引脚和 5,316 条 3D 实体记录。重复同步时 88 份文件均复用缓存。
 

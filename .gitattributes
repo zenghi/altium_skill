@@ -1,0 +1,3 @@
+# Keep the tracked CSVs byte-identical to their SHA-256 digests on Windows.
+assets/knowledge/altium_lib.csv text eol=lf
+assets/knowledge/altium_intlib.csv text eol=lf

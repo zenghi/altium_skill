@@ -50,7 +50,7 @@ description: 使用 Altium Designer 规划、创建、修改或审查 PCB 工程
 
 - **新板 Mechanical 1 专放板框和贯穿挖孔轮廓**。外形与各内孔分别闭合，边缘缺口并入外环。落实 Board Shape 和 Board Cutout，钻孔及焊盘槽按钻铣属性处理。尺寸、封装图元、3D Body 和禁布另层。已有工程先核层映射，保护旧数据。按 [Mechanical 1 操作](references/mechanical.md)同步、核查和导出。
 - **新板和封装库共用[机械层表](references/layers.md)**。M2 板尺寸，M9/10 本体外框，M11/12 装配，M13/14 三维实体，M15/16 庭院，M17/18 位号，M19/20 参数，M21/22 封装尺寸。成对层先顶后底。按类型配对，库内只画顶面，测试板翻面复验。板和库分别用 `check_layers.py` 清点，库表加 `--library`。旧 M14/M15 的用途先按实际图元辨认。
-- **自有库优先**。封装与 3D 模型优先使用 [zenghi/altium_lib](https://github.com/zenghi/altium_lib)，分别核对，有缺项时先查库内 IntLib，确认无适配项后才外查缺失部分。优先用 `library_db.py` 按版本查询独立库和集成库，缺数据库时先用 `python scripts/find_library.py RES_0603` 初筛独立封装，再核集成库与实物方向。阻容感同样执行，登记用 `check_models.py parts.csv models.csv --rlc rlc.csv`。旧版 `--standard` 只用于历史三库。
+- **自有库优先**。封装与 3D 模型优先使用 [zenghi/altium_lib](https://github.com/zenghi/altium_lib)，分别核对，有缺项时先查库内 IntLib，确认无适配项后才外查缺失部分。优先用 `library_db.py` 按版本查询独立库和集成库，缺数据库时用 `python scripts/find_library.py RES_0603` 同时初筛独立库和 IntLib 封装。按[索引版本](assets/knowledge/altium_index.json)、文件路径、集成库成员和封装名区分候选，回读实物方向。仅做设计或查库时不调用联网维护命令。阻容感同样执行，登记用 `check_models.py parts.csv models.csv --rlc rlc.csv`。旧版 `--standard` 只用于历史三库。
 - **用前必须核方向**。按[方向验收](references/orientation.md)填 `Review/orientation.csv`。逐项核正负极、A/K、Pin 1 或 A1、编号绕向及插口方向。将厂家图纸与实际焊盘、映射、网络、丝印、装配标记、3D 及顶底贴片方向交叉核验。无法确认标待验证，冲突则阻止对应封装放行。
 - **每个实体封装至少有一个尺寸有据的 3D 模型**，小阻容、排针、手焊件和备选料均须覆盖。优先匹配的 STEP，否则建立 AD 简化 3D Body。简单矩形可用 `make_body_step.py` 生成包络。关键凸起、沉板与插拔空间按实物另建。纯铜无实体须说明。用 `python scripts/check_models.py parts.csv models.csv` 清点，再在 AD 核实模型、定位、板面和干涉。未完成的封装列为待补，不能按已建模交付。
 

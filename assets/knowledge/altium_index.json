@@ -1,0 +1,17 @@
+{
+  "source": "https://github.com/zenghi/altium_lib",
+  "branch": "main",
+  "revision": "b76d1b57d833b94b385e87554d1594b5d633676b",
+  "snapshot": "https://github.com/zenghi/altium_lib/tree/b76d1b57d833b94b385e87554d1594b5d633676b",
+  "standalone": {
+    "files": 22,
+    "footprints": 1331,
+    "sha256": "acb02b29b6da6a709d01a6e7b34c191eea060cfdd7acd80f0f7e6f0a19c60e86"
+  },
+  "integrated": {
+    "files": 52,
+    "footprints": 1663,
+    "members": 54,
+    "sha256": "85b6fdbf485dd0127157c19a9c54bb25c0ac275903e836f15fc377b00bb9a782"
+  }
+}
